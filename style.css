@@ -119,9 +119,9 @@ body.is-locked { overflow:hidden; height:100svh; }
 .deco.is-r { transform:scaleX(-1); }
 
 /* Kelapa: condong ke tengah, mengapit kapal */
-.palm { z-index:3; bottom:13%; width:58%; max-width:280px; }
+.palm { z-index:3; bottom:9%; width:58%; max-width:280px; }
 .palm-l { left:-14%; }
-.palm-r { right:-16%; }
+.palm-r { right:-11%; bottom:12%; width:46%; max-width:220px; }
 .palm img { transform-origin:50% 100%; animation:sway-palm 6.4s ease-in-out infinite alternate; }
 .palm-r img { animation-duration:7.3s; animation-delay:-2.6s; }
 
