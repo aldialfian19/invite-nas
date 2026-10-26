@@ -1,0 +1,239 @@
+/* =========================================================================
+   Undangan "Satu Pelayaran" — Nunu & Aldi
+   style.css — design system + Section 0 (Cover)
+   ========================================================================= */
+
+:root {
+  /* Palet utama (dari undangan fisik) */
+  --navy-900:#14213D; --navy:#1D2F52; --navy-600:#2E4170;
+  --gold:#C9A96E;     --gold-soft:#DCC79B;
+  --cream:#F5EEDC;    --ivory:#FBF7EC; --sea:#6F8FB0; --sand:#EBDCC3;
+
+  /* Palet aksen flora */
+  --flora-teal:#3AA6A1; --flora-blue:#2F4EA8; --flora-coral:#E8798F;
+  --flora-mustard:#D6B24A; --flora-mint:#A6DCCB;
+
+  /* Font */
+  --f-script:"Pinyon Script", cursive;
+  --f-title:"Cinzel", serif;
+  --f-body:"Cormorant Garamond", Georgia, serif;
+  --f-lontara:"Noto Sans Buginese", serif;
+
+  --maxw:480px;
+}
+
+* { box-sizing:border-box; }
+
+html, body { margin:0; padding:0; }
+
+body {
+  background:var(--navy-900);        /* letterbox di kiri-kanan pada desktop */
+  color:var(--cream);
+  font-family:var(--f-body);
+  font-size:17px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+/* Kunci scroll sampai undangan dibuka */
+body.is-locked { overflow:hidden; height:100svh; }
+
+#app {
+  position:relative;
+  max-width:var(--maxw);
+  margin-inline:auto;
+  min-height:100svh;
+  background:var(--navy);
+  overflow:hidden;              /* cegah scroll horizontal dari dekorasi */
+  box-shadow:0 0 60px rgba(0,0,0,.45);
+}
+
+.sprite { position:absolute; width:0; height:0; }
+
+.ico { width:1.25em; height:1.25em; display:inline-block; vertical-align:-.2em; }
+.ico-sm { width:1em; height:1em; }
+
+/* ============================ SECTION 0 — COVER ========================== */
+#cover {
+  position:relative;
+  height:100svh;
+  overflow:hidden;
+  isolation:isolate;
+}
+
+.cover-bg {
+  position:absolute; inset:0;
+  width:100%; height:100%;
+  object-fit:cover; object-position:center 42%;
+  z-index:0;
+}
+
+/* Overlay: langit malam-fajar gelap di atas, bening di area laut & pasir */
+.cover-overlay {
+  position:absolute; inset:0; z-index:1;
+  background:linear-gradient(
+    to bottom,
+    rgba(20,33,61,.88) 0%,
+    rgba(20,33,61,.72) 22%,
+    rgba(29,47,82,.50) 42%,
+    rgba(29,47,82,.12) 60%,
+    rgba(235,220,195,0) 72%
+  );
+}
+
+/* ---- Gerbang ---- */
+.gate {
+  position:absolute; z-index:2;
+  top:11%; left:50%; transform:translateX(-50%);
+  width:76%; max-width:365px;
+  aspect-ratio:860 / 1010;
+}
+.gate img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+.gate-fill  { opacity:.85; z-index:1; }
+.gate-frame { z-index:2; filter:drop-shadow(0 4px 10px rgba(0,0,0,.35)); }
+
+.gate-text {
+  position:absolute; z-index:3;
+  top:17%; left:50%; transform:translateX(-50%);
+  width:82%; text-align:center;
+  text-shadow:0 2px 10px rgba(10,18,38,.55);
+}
+.g-pre {
+  margin:0; font-family:var(--f-script); color:var(--cream);
+  font-size:clamp(20px,6.6vw,28px); line-height:1;
+}
+.g-names {
+  margin:.08em 0 .16em; font-family:var(--f-script); color:var(--gold);
+  font-weight:400; font-size:clamp(32px,11vw,56px); line-height:.98;
+  display:flex; align-items:center; justify-content:center; gap:.12em;
+  white-space:nowrap;
+}
+.g-names .amp { font-size:.56em; color:var(--gold-soft); }
+.g-date {
+  margin:0; font-family:var(--f-title); color:var(--cream);
+  font-size:clamp(12px,3.6vw,16px); letter-spacing:.3em; padding-left:.3em;
+}
+
+/* ---- Flora pesisir (bergoyang pelan seperti ditiup angin) ---- */
+.flora {
+  position:absolute; bottom:0; z-index:3;
+  width:50%; max-width:230px; height:auto;
+  pointer-events:none;
+  transform-origin:50% 100%;
+  will-change:transform;
+}
+.flora-left  { left:-6%;  animation:sway-l 6.2s ease-in-out infinite alternate; }
+.flora-right { right:-6%; transform:scaleX(-1); animation:sway-r 7.1s ease-in-out infinite alternate; }
+
+@keyframes sway-l {
+  from { transform:rotate(-2.2deg); }
+  to   { transform:rotate(2.4deg); }
+}
+@keyframes sway-r {
+  from { transform:scaleX(-1) rotate(-2.6deg); }
+  to   { transform:scaleX(-1) rotate(2.2deg); }
+}
+
+/* ---- Isi bawah: tiket + tombol ---- */
+.cover-bottom {
+  position:absolute; z-index:4; left:0; right:0; bottom:0;
+  padding:0 20px calc(30px + env(safe-area-inset-bottom));
+  display:flex; flex-direction:column; align-items:center; gap:18px;
+}
+
+/* Tiket penumpang — kartu kaca berbentuk tiket, sobekan di kiri-kanan */
+.ticket {
+  position:relative; width:min(84%,300px);
+  background:rgba(251,247,236,.72);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  border-radius:12px;
+  padding:14px 20px;
+  text-align:center; color:var(--navy);
+  box-shadow:0 10px 26px rgba(10,18,38,.32);
+  border-top:3px solid transparent; border-bottom:3px solid transparent;
+  border-image:var(--motif, none);
+  /* sobekan setengah lingkaran kiri & kanan */
+  -webkit-mask:
+    radial-gradient(9px at left center, transparent 98%, #000) left/51% 100% no-repeat,
+    radial-gradient(9px at right center, transparent 98%, #000) right/51% 100% no-repeat;
+          mask:
+    radial-gradient(9px at left center, transparent 98%, #000) left/51% 100% no-repeat,
+    radial-gradient(9px at right center, transparent 98%, #000) right/51% 100% no-repeat;
+}
+.ticket-kicker {
+  margin:0 0 8px; font-family:var(--f-title); font-weight:600;
+  font-size:9.5px; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--navy-600);
+}
+.ticket-to { margin:0; font-size:14px; color:var(--navy-600); }
+.ticket-name {
+  margin:3px 0 0; font-family:var(--f-body); font-weight:600;
+  font-size:24px; line-height:1.15; color:var(--navy);
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+}
+
+/* Pita motif di tepi atas & bawah tiket */
+.ticket::before, .ticket::after {
+  content:""; position:absolute; left:14px; right:14px; height:7px;
+  background-image:var(--motif-img); background-repeat:repeat-x;
+  background-size:auto 7px; opacity:.85;
+}
+.ticket::before { top:5px; }
+.ticket::after  { bottom:5px; }
+
+/* ---- Tombol ---- */
+.cover-actions { display:flex; flex-direction:column; align-items:center; gap:9px; }
+
+.btn-board {
+  display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  min-height:48px; padding:0 28px;
+  border:none; border-radius:999px; cursor:pointer;
+  background:linear-gradient(180deg,var(--gold-soft),var(--gold));
+  color:var(--navy-900); font-family:var(--f-title); font-weight:600;
+  font-size:15px; letter-spacing:.08em;
+  box-shadow:0 8px 20px rgba(201,169,110,.4), inset 0 1px 0 rgba(255,255,255,.5);
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.btn-board:hover { transform:translateY(-1px); }
+.btn-board:active { transform:translateY(1px); }
+
+.link-story {
+  display:inline-flex; align-items:center; gap:6px;
+  min-height:36px; padding:4px 10px;
+  background:none; border:none; cursor:pointer;
+  color:var(--cream); font-family:var(--f-body); font-size:15px;
+  opacity:.95; text-decoration:underline; text-underline-offset:3px;
+  text-decoration-color:rgba(245,238,220,.5);
+  text-shadow:0 1px 8px rgba(10,18,38,.85);
+}
+.link-story:hover { opacity:1; }
+
+/* ---- Tombol musik mengambang ---- */
+.music-toggle {
+  position:fixed; z-index:30; right:16px;
+  bottom:calc(16px + env(safe-area-inset-bottom));
+  width:46px; height:46px; border-radius:50%;
+  display:grid; place-items:center; cursor:pointer;
+  background:rgba(29,47,82,.82); color:var(--gold);
+  border:1px solid rgba(201,169,110,.5);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  box-shadow:0 6px 16px rgba(10,18,38,.4);
+}
+.music-toggle[hidden] { display:none; }
+
+/* Placeholder sementara untuk bagian berikutnya */
+.placeholder {
+  min-height:60svh; display:grid; place-items:center; padding:40px 20px;
+  background:linear-gradient(180deg,var(--navy),var(--navy-600));
+  color:rgba(245,238,220,.6); font-style:italic; text-align:center;
+}
+
+/* ---- Hormati prefers-reduced-motion: flora diam ---- */
+@media (prefers-reduced-motion: reduce) {
+  .flora { animation:none !important; }
+  .flora-right { transform:scaleX(-1); }
+  * { scroll-behavior:auto !important; }
+}
+
+/* Desktop: #app sudah dibatasi max-width 480px & ditengahkan, latar navy di sisi */
