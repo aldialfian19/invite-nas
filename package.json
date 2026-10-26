@@ -1,0 +1,14 @@
+{
+  "name": "invite-nas",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Undangan pernikahan digital Nunu & Aldi — konsep \"Satu Pelayaran\" (pinisi Bugis). Static HTML/CSS/JS, mobile-first.",
+  "type": "module",
+  "scripts": {
+    "optimize": "node tools/optimize.mjs",
+    "dev": "npx --yes serve ."
+  },
+  "devDependencies": {
+    "sharp": "^0.34.1"
+  }
+}

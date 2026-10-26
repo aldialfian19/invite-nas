@@ -1,0 +1,82 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project state
+
+This is a **greenfield, not-yet-built** project: a one-page digital wedding invitation
+for Nunu & Aldi (19 December 2026, Palopo), themed around a Bugis *pinisi* voyage
+("Satu Pelayaran"). There is no git repo, no `package.json`, and no code yet — only the
+build spec and the source image assets.
+
+The full, authoritative spec lives in
+[prompt-undangan-pinisi.md](prompt-undangan-pinisi.md).
+**Read it before writing any code or creating any asset** — it defines the data (CONFIG),
+the design system, the asset pipeline, every section (0–9), and the performance budget.
+It is written in Indonesian; all user-facing copy in the invitation is Indonesian too.
+
+Build the site incrementally, one section at a time, in the order laid out in the spec
+(BAGIAN 2). Start with the image-optimization script + base structure + Cover (Section 0).
+
+## Intended structure (to create)
+
+```
+index.html, style.css, script.js   — vanilla, no framework/libraries
+tools/optimize.mjs                  — image optimizer (sharp via npm), or optimize.py (Pillow)
+assets/source/                      — original large PNGs (DO NOT deploy, DO NOT use directly on the web)
+assets/img/                         — optimized WebP output
+assets/svg/gen/                     — SVGs you generate
+assets/audio/backsound.mp3          — optional
+assets/og-image.jpg                 — 1200×630 WhatsApp preview
+```
+
+## Build / tooling
+
+There is no build step yet — this is static HTML/CSS/JS served as files. The only tooling
+is the image optimizer you must create as the first task:
+
+- `tools/optimize.mjs` using the `sharp` npm package (preferred), run with `node tools/optimize.mjs`.
+- For each source PNG: trim transparent margins → resize to target → save WebP (quality 78–82,
+  alpha preserved) to `assets/img/` → print the resulting file size.
+- The exact source→output→target table is in the spec. Re-run it whenever a new source asset
+  is dropped into `assets/source/`, then update only the path in `CONFIG.assets`.
+
+## Non-obvious rules (easy to get wrong)
+
+- **One CONFIG object** at the top of `script.js` holds all data AND all asset paths
+  (`CONFIG.assets`). All other code reads paths only from `CONFIG.assets`, so swapping an
+  asset is a one-line change. Never hardcode asset paths elsewhere.
+- **Only Section 1 may have continuous/looping animation**, driven by a single
+  `requestAnimationFrame` loop that stops when Section 1 scrolls out of view and resumes when
+  it returns. Every other section is static except a one-time fade+translateY reveal via
+  `IntersectionObserver`. Animate `transform`/`opacity` only. Honor `prefers-reduced-motion`.
+- **Guest name** comes from the URL `?to=Nama+Tamu`, decoded and inserted via `textContent`
+  (never `innerHTML`) to prevent XSS. Default: "Tamu Undangan".
+- **No libraries on the page at all** — no framework, no animation lib, no jQuery. Skies,
+  gradients, sun, stars, light cones, and wood texture are CSS, not images. The "Save for Story"
+  share image is drawn with the Canvas API.
+- **Generated SVGs** (`assets/svg/gen/`): flat vector style matching the supplied illustrations,
+  2–3 tones per object, no thick black outlines, no embedded raster. Each < 15 KB
+  (flora-corner ≤ 25 KB). Before generating an asset listed as "Claude-made", check
+  `assets/source/` first — if an original already exists, use it.
+- **Cultural accuracy**: the pinisi is a Bugis ship (2 masts, 7 sails, curved wooden hull,
+  high stern — see `kapal-kiri.png`), not a European galleon. Do not generate human faces for
+  missing story/gallery photos; show those sections without photos / with an "menyusul" card.
+- **Performance budget**: initial load < 500 KB, total excluding photos < 1.5 MB, Lighthouse
+  Mobile Performance ≥ 90. Preload only Cover assets + the two primary fonts. Below the Cover,
+  every `<img>` needs `loading="lazy"`, `decoding="async"`, and explicit width/height.
+- **Mobile-first**, design width 360–430px; on desktop center content at max-width 480px with
+  navy letterbox sides. Must have no horizontal scroll at 360/390/430px. Tap targets ≥ 44×44px.
+
+## Design system
+
+Defined as CSS variables in the spec (navy/gold/cream palette + flora accent palette). Fonts
+(Google Fonts, `display=swap`, only used weights): Pinyon Script (names), Cinzel (caps
+titles/labels), Cormorant Garamond (body/full names), Noto Sans Buginese (small Lontara
+ornament text only).
+
+## Still needed from the couple (optional/incomplete data)
+
+Mappacci schedule (or omit), Google Maps link, bank/gift details, per-island story text,
+WhatsApp number for greetings, gallery/story photos, background music. The invitation must
+render fully even when these are absent.
