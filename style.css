@@ -86,49 +86,80 @@ body.is-locked { overflow:hidden; height:100svh; }
   );
 }
 
-/* ---- Pita motif lipa' sabbe, mengalir pelan ke atas ---- */
+/* ---- Pita motif lipa' sabbe ----
+   motif-border.webp (pita dari undangan fisik) diputar 90° jadi pita tegak dan
+   digeser sejauh satu panjang gambar per siklus (1642×48 → tinggi 22px = 752.6px). */
 .sabbe {
-  position:absolute; z-index:2; top:0; left:13%;
-  width:22px; height:64%;
-  overflow:hidden; opacity:.3;
-  -webkit-mask:linear-gradient(transparent, #000 14%, #000 62%, transparent);
-          mask:linear-gradient(transparent, #000 14%, #000 62%, transparent);
+  position:absolute; z-index:2; top:21%; left:6%;
+  width:22px; height:50%;
+  overflow:hidden; opacity:.88;
+  box-shadow:0 0 0 1px rgba(201,169,110,.35);
+  -webkit-mask:linear-gradient(transparent, #000 12%, #000 80%, transparent);
+          mask:linear-gradient(transparent, #000 12%, #000 80%, transparent);
 }
-.sabbe.is-r { left:auto; right:13%; }
+.sabbe.is-r { left:auto; right:6%; }
 .sabbe::before {
-  content:""; position:absolute; left:0; right:0; top:0;
-  height:calc(100% + 44px);
-  background:var(--sabbe-img) repeat-y center top / 22px 44px;
-  animation:sabbe-drift 9s linear infinite;
+  content:""; position:absolute; top:0; left:0;
+  width:2400px; height:22px;
+  background:var(--motif-img) repeat-x left center / auto 22px;
+  transform-origin:0 0;
+  transform:rotate(90deg) translateY(-100%);
+  animation:sabbe-drift 38s linear infinite;
 }
-@keyframes sabbe-drift { to { transform:translateY(-44px); } }
+@keyframes sabbe-drift {
+  to { transform:rotate(90deg) translateY(-100%) translateX(-752.6px); }
+}
 
-/* ---- Dekorasi bergoyang ---- */
+/* ---- Dekorasi melambai ----
+   Pembungkus .deco diposisikan (dan dicerminkan lewat .is-r); <img> di dalamnya
+   yang bergoyang dengan titik putar di pangkalnya. Tanpa rotasi statis, supaya
+   Canvas "Simpan untuk Story" bisa mengukur posisinya apa adanya. */
 .deco { position:absolute; pointer-events:none; }
 .deco img { display:block; width:100%; height:auto; will-change:transform; }
-.deco.is-r { transform:scaleX(-1); }          /* cermin di pembungkus */
+.deco.is-r { transform:scaleX(-1); }
 
-/* Pohon kelapa di sisi bawah */
-.palm { z-index:3; bottom:4%; left:-8%; width:46%; max-width:220px; }
-.palm.is-r { left:auto; right:-8%; }
-.palm img { transform-origin:50% 100%; animation:sway-palm 6.2s ease-in-out infinite alternate; }
-.palm.is-r img { animation-duration:7.1s; animation-delay:-2.4s; }
+/* Kelapa: condong ke tengah, mengapit kapal */
+.palm { z-index:3; bottom:13%; width:58%; max-width:280px; }
+.palm-l { left:-14%; }
+.palm-r { right:-16%; }
+.palm img { transform-origin:50% 100%; animation:sway-palm 6.4s ease-in-out infinite alternate; }
+.palm-r img { animation-duration:7.3s; animation-delay:-2.6s; }
 
-/* Buket bunga sudut bawah */
-.bloom-bot { z-index:5; bottom:0; left:-3%; width:46%; max-width:220px; }
-.bloom-bot.is-r { left:auto; right:-3%; }
-.bloom-bot img { transform-origin:0 100%; animation:sway-bloom 5.4s ease-in-out infinite alternate; }
-.bloom-bot.is-r img { animation-duration:6.3s; animation-delay:-1.7s; }
+/* Rumpun bawah */
+.leaf { z-index:5; bottom:3%; width:38%; max-width:180px; }
+.leaf-l { left:-9%; }
+.leaf-r { right:-9%; }
+.leaf img { transform-origin:10% 100%; animation:sway-bloom 6s ease-in-out infinite alternate; }
+.leaf-r img { animation-duration:6.8s; animation-delay:-2s; }
 
-/* Rumpun menjuntai sudut atas */
-.bloom-top { z-index:6; top:0; left:0; width:50%; max-width:240px; }
-.bloom-top.is-r { left:auto; right:0; }
-.bloom-top img { transform-origin:0 0; animation:sway-hang 7.4s ease-in-out infinite alternate; }
-.bloom-top.is-r img { animation-duration:8.2s; animation-delay:-3.1s; }
+.sprig { z-index:5; }
+.sprig-stem  { bottom:7%; left:17%;  width:17%; max-width:82px; }
+.sprig-berry { bottom:8%; right:18%; width:13%; max-width:62px; }
+.sprig-stem img, .sprig-berry img { transform-origin:50% 100%; animation:sway-palm 4.6s ease-in-out infinite alternate; }
+.sprig-berry img { animation-duration:5.2s; animation-delay:-1.4s; }
 
-@keyframes sway-palm  { from { transform:rotate(-2.2deg); } to { transform:rotate(2.4deg); } }
-@keyframes sway-bloom { from { transform:rotate(-1.8deg); } to { transform:rotate(1.6deg) scale(1.02); } }
-@keyframes sway-hang  { from { transform:rotate(1.6deg); }  to { transform:rotate(-1.4deg); } }
+.bloom { z-index:6; }
+.bloom-wide-l, .bloom-wide-r { bottom:-4%; width:44%; max-width:210px; }
+.bloom-wide-l { left:-10%; }
+.bloom-wide-r { right:-10%; }
+.bloom-wide-l img, .bloom-wide-r img { transform-origin:0 100%; animation:sway-bloom 5.4s ease-in-out infinite alternate; }
+.bloom-wide-r img { animation-duration:6.2s; animation-delay:-1.7s; }
+
+/* Rumpun atas */
+.sprig-branch-l, .sprig-branch-r { z-index:6; top:1%; width:30%; max-width:144px; }
+.sprig-branch-l { left:14%; }
+.sprig-branch-r { right:14%; }
+.sprig-branch-l img, .sprig-branch-r img { transform-origin:0 100%; animation:sway-hang 5.8s ease-in-out infinite alternate; }
+.sprig-branch-r img { animation-duration:6.6s; animation-delay:-2.2s; }
+
+.bloom-cascade { z-index:7; top:-3%; left:-7%; width:37%; max-width:176px; }
+.bloom-tall    { z-index:7; top:-5%; right:-6%; width:31%; max-width:150px; }
+.bloom-cascade img { transform-origin:0 0;    animation:sway-hang 7.4s ease-in-out infinite alternate; }
+.bloom-tall img    { transform-origin:100% 0; animation:sway-hang 8.2s ease-in-out infinite alternate-reverse; }
+
+@keyframes sway-palm  { from { transform:rotate(-2.4deg); } to { transform:rotate(2.6deg); } }
+@keyframes sway-bloom { from { transform:rotate(-2deg); } to { transform:rotate(1.8deg) scale(1.02); } }
+@keyframes sway-hang  { from { transform:rotate(2deg); }  to { transform:rotate(-1.8deg); } }
 
 /* ---- Tulisan ---- */
 .cover-top {
@@ -142,10 +173,24 @@ body.is-locked { overflow:hidden; height:100svh; }
   left:8%; right:8%; top:28%; bottom:-14%;
   background:radial-gradient(closest-side, rgba(20,33,61,.55), rgba(20,33,61,0));
 }
+/* Logo NA emas, disorot dengan pendar yang berdenyut pelan */
+.monogram-wrap {
+  position:relative; width:max-content; margin:0 auto 12px;
+}
+.monogram-wrap::before {
+  content:""; position:absolute; inset:-55% -110%;
+  background:radial-gradient(closest-side,
+    rgba(242,207,107,.42), rgba(242,207,107,.14) 55%, rgba(242,207,107,0) 78%);
+  animation:halo-pulse 4.4s ease-in-out infinite alternate;
+}
 .monogram {
-  display:block; margin:0 auto 10px;
-  height:clamp(44px,12vw,58px); width:auto;
-  filter:drop-shadow(0 2px 8px rgba(10,18,38,.6));
+  position:relative; display:block;
+  height:clamp(62px,18vw,84px); width:auto;
+  filter:drop-shadow(0 0 6px rgba(242,207,107,.55)) drop-shadow(0 3px 8px rgba(10,18,38,.6));
+}
+@keyframes halo-pulse {
+  from { opacity:.55; transform:scale(.94); }
+  to   { opacity:1;   transform:scale(1.05); }
 }
 .g-pre {
   margin:0; font-family:var(--f-script); color:var(--cream);
@@ -197,7 +242,11 @@ body.is-locked { overflow:hidden; height:100svh; }
 /* Hentikan semua gerak Cover saat tak terlihat (diatur script.js) */
 #cover.is-paused .deco img,
 #cover.is-paused .pinisi,
-#cover.is-paused .sabbe::before { animation-play-state:paused; }
+#cover.is-paused .sabbe::before,
+#cover.is-paused .monogram-wrap::before { animation-play-state:paused; }
+
+/* Dipakai saveStory(): bekukan gerak & paksa rasio 9:16 sesaat untuk diukur */
+#cover.is-measuring *, #cover.is-measuring *::before { animation:none !important; transition:none !important; }
 
 /* Tiket penumpang — kartu kaca berbentuk tiket, sobekan di kiri-kanan */
 .ticket {
@@ -257,8 +306,9 @@ body.is-locked { overflow:hidden; height:100svh; }
 
 .link-story {
   display:inline-flex; align-items:center; gap:6px;
-  min-height:36px; padding:4px 10px;
-  background:none; border:none; cursor:pointer;
+  min-height:36px; padding:4px 14px;
+  background:rgba(20,33,61,.55); border:none; border-radius:999px; cursor:pointer;
+  -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
   color:var(--cream); font-family:var(--f-body); font-size:15px;
   opacity:.95; text-decoration:underline; text-underline-offset:3px;
   text-decoration-color:rgba(245,238,220,.5);
@@ -288,7 +338,7 @@ body.is-locked { overflow:hidden; height:100svh; }
 
 /* ---- Hormati prefers-reduced-motion: Cover diam ---- */
 @media (prefers-reduced-motion: reduce) {
-  .deco img, .pinisi, .sabbe::before { animation:none !important; }
+  .deco img, .pinisi, .sabbe::before, .monogram-wrap::before { animation:none !important; }
   * { scroll-behavior:auto !important; }
 }
 

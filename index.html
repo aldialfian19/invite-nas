@@ -13,7 +13,7 @@
   <meta property="og:description" content="Sabtu, 19 Desember 2026 · Gedung SCC, Palopo">
   <meta property="og:image" content="assets/og-image.jpg">
 
-  <link rel="icon" href="assets/img/monogram-na.webp" type="image/webp">
+  <link rel="icon" href="assets/img/monogram-na-gold.webp" type="image/webp">
 
   <!-- Fonts: preconnect + single stylesheet (display=swap, only used weights) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,10 +24,12 @@
   <!-- Preload Cover assets only -->
   <link rel="preload" as="image" href="assets/img/cover-bg-navy.webp">
   <link rel="preload" as="image" href="assets/img/pinisi-side.webp">
-  <link rel="preload" as="image" href="assets/img/monogram-na.webp">
-  <link rel="preload" as="image" href="assets/svg/gen/flora-top.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="assets/svg/gen/flora-bottom.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="assets/svg/gen/flora-corner.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/img/monogram-na-gold.webp">
+  <link rel="preload" as="image" href="assets/img/palm-lean.webp">
+  <link rel="preload" as="image" href="assets/img/palm-curve.webp">
+  <link rel="preload" as="image" href="assets/img/bloom-cascade.webp">
+  <link rel="preload" as="image" href="assets/img/bloom-tall.webp">
+  <link rel="preload" as="image" href="assets/img/bloom-wide.webp">
 
   <link rel="stylesheet" href="style.css">
 </head>
@@ -53,17 +55,20 @@
         <img class="cover-bg" data-asset="coverBg" alt="" aria-hidden="true" decoding="async">
         <div class="cover-overlay" aria-hidden="true"></div>
 
-        <!-- Pita motif lipa' sabbe (mengalir pelan ke atas) -->
+        <!-- Pita motif lipa' sabbe (motif-border diputar tegak, mengalir pelan ke atas) -->
         <div class="sabbe" aria-hidden="true"></div>
         <div class="sabbe is-r" aria-hidden="true"></div>
 
-        <!-- Dekorasi bergoyang. Pembungkus .is-r = cermin; <img> di dalamnya yang bergoyang. -->
-        <div class="deco palm" aria-hidden="true"><img data-asset="floraCorner" alt="" decoding="async"></div>
-        <div class="deco palm is-r" aria-hidden="true"><img data-asset="floraCorner" alt="" decoding="async"></div>
+        <!-- Dekorasi melambai. Pembungkus .is-r = cermin; <img> di dalamnya yang bergoyang.
+             width/height = ukuran file, supaya tata letak (dan ukuran Canvas story) benar sebelum gambar termuat. -->
+        <div class="deco palm palm-l" aria-hidden="true"><img data-asset="palmLean" alt="" width="360" height="447" decoding="async"></div>
+        <div class="deco palm palm-r is-r" aria-hidden="true"><img data-asset="palmCurve" alt="" width="360" height="466" decoding="async"></div>
 
         <!-- Tulisan -->
         <div class="cover-top">
-          <img class="monogram" data-asset="monogram" alt="" aria-hidden="true" width="169" height="282" decoding="async">
+          <div class="monogram-wrap">
+            <img class="monogram" data-asset="monogram" alt="" aria-hidden="true" width="144" height="240" decoding="async">
+          </div>
           <p class="g-pre">The Wedding Of</p>
           <h1 class="g-names"><span id="nameBride">Nunu</span><span class="amp">&amp;</span><span id="nameGroom">Aldi</span></h1>
           <p class="g-date" id="coverDate">19 · 12 · 2026</p>
@@ -71,13 +76,22 @@
 
         <!-- Kapal pinisi berlayar di depan cahaya cakrawala -->
         <div class="cover-mid" aria-hidden="true">
-          <img class="pinisi" data-asset="pinisiSide" alt="" width="900" height="635" decoding="async">
+          <img class="pinisi" data-asset="pinisiSide" alt="" width="680" height="480" decoding="async">
         </div>
 
-        <div class="deco bloom-bot" aria-hidden="true"><img data-asset="floraBottom" alt="" decoding="async"></div>
-        <div class="deco bloom-bot is-r" aria-hidden="true"><img data-asset="floraBottom" alt="" decoding="async"></div>
-        <div class="deco bloom-top" aria-hidden="true"><img data-asset="floraTop" alt="" decoding="async"></div>
-        <div class="deco bloom-top is-r" aria-hidden="true"><img data-asset="floraTop" alt="" decoding="async"></div>
+        <!-- Rumpun bawah: daun, tangkai, buket -->
+        <div class="deco leaf leaf-l" aria-hidden="true"><img data-asset="leafBush" alt="" width="280" height="284" decoding="async"></div>
+        <div class="deco leaf leaf-r is-r" aria-hidden="true"><img data-asset="leafBush" alt="" width="280" height="284" decoding="async"></div>
+        <div class="deco sprig sprig-stem" aria-hidden="true"><img data-asset="sprigStem" alt="" width="220" height="427" decoding="async"></div>
+        <div class="deco sprig sprig-berry" aria-hidden="true"><img data-asset="sprigBerry" alt="" width="160" height="413" decoding="async"></div>
+        <div class="deco bloom bloom-wide-l" aria-hidden="true"><img data-asset="bloomWide" alt="" width="400" height="366" decoding="async"></div>
+        <div class="deco bloom bloom-wide-r is-r" aria-hidden="true"><img data-asset="bloomWide" alt="" width="400" height="366" decoding="async"></div>
+
+        <!-- Rumpun atas: tangkai menjulur + buket menjuntai -->
+        <div class="deco sprig sprig-branch-l" aria-hidden="true"><img data-asset="sprigBranch" alt="" width="300" height="257" decoding="async"></div>
+        <div class="deco sprig sprig-branch-r is-r" aria-hidden="true"><img data-asset="sprigBranch" alt="" width="300" height="257" decoding="async"></div>
+        <div class="deco bloom bloom-cascade" aria-hidden="true"><img data-asset="bloomCascade" alt="" width="380" height="461" decoding="async"></div>
+        <div class="deco bloom bloom-tall" aria-hidden="true"><img data-asset="bloomTall" alt="" width="340" height="505" decoding="async"></div>
 
         <!-- Isi bawah: tiket penumpang + tombol -->
         <div class="cover-bottom">

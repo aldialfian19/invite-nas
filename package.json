@@ -5,7 +5,9 @@
   "description": "Undangan pernikahan digital Nunu & Aldi — konsep \"Satu Pelayaran\" (pinisi Bugis). Static HTML/CSS/JS, mobile-first.",
   "type": "module",
   "scripts": {
+    "slice": "node tools/slice.mjs assets/source/kumpulan-pohon-kelapa.png --merge 2 --export assets/source/cut --pick 3,14 && node tools/slice.mjs assets/source/bunga-biru-emas.png --merge 10 --export assets/source/cut --pick 1,2,3 && node tools/slice.mjs assets/source/tangkai-biru.png --merge 10 --export assets/source/cut --pick 4,7,11 && node tools/slice.mjs assets/source/daun-hijau.png --merge 3 --export assets/source/cut --pick 7",
     "optimize": "node tools/optimize.mjs",
+    "assets": "npm run slice && npm run optimize",
     "dev": "npx --yes serve ."
   },
   "devDependencies": {

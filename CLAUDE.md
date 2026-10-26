@@ -34,7 +34,12 @@ assets/og-image.jpg                 — 1200×630 WhatsApp preview
 There is no build step yet — this is static HTML/CSS/JS served as files. The only tooling
 is the image optimizer you must create as the first task:
 
-- `tools/optimize.mjs` using the `sharp` npm package (preferred), run with `node tools/optimize.mjs`.
+- `tools/optimize.mjs` using the `sharp` npm package, run with `npm run optimize`.
+- `tools/slice.mjs` cuts single elements out of multi-element asset sheets. `npm run slice`
+  re-creates the picked cut-outs in `assets/source/cut/` (gitignored); `npm run assets` runs
+  slice then optimize. To pick a different element, run
+  `node tools/slice.mjs <sheet.png> --merge N --preview <dir>`, read the numbered contact sheet,
+  then update the `--pick` list in the `slice` script and the matching job in `optimize.mjs`.
 - For each source PNG: trim transparent margins → resize to target → save WebP (quality 78–82,
   alpha preserved) to `assets/img/` → print the resulting file size.
 - The exact source→output→target table is in the spec. Re-run it whenever a new source asset
@@ -53,8 +58,17 @@ is the image optimizer you must create as the first task:
   drifting sabbe bands; `#cover.is-paused` (toggled by an IntersectionObserver) pauses them.
 - **The Cover deliberately diverges from the spec**: no gate (arch assets are kept in
   `CONFIG.assets` for Section 9), a navy duotone backdrop (`cover-bg-navy.webp`, made by the
-  `duotone` option in `tools/optimize.mjs`), and a frame of coloured flora around the names.
-  Keep the Canvas "Simpan untuk Story" drawing in `saveStory()` in sync with any Cover layout change.
+  `duotone` option in `tools/optimize.mjs`), a gold NA logo with a pulsing halo, `motif-border`
+  rotated into vertical sabbe ribbons, and a frame of the owner's own art around the names.
+- **Owner-supplied art replaces the Claude-made flora.** Palms, blue-gold bouquets, blue sprigs
+  and green leaves are cut from sheets in `assets/source/` with `tools/slice.mjs`
+  (masked exports land in `assets/source/cut/`, then `optimize.mjs` jobs with `cleanAlpha`
+  turn them into `palm-*`, `bloom-*`, `sprig-*`, `leaf-*` WebPs). Reuse those in later sections
+  where the spec says `flora-corner.svg`. The sheets have noisy alpha; never use sharp's
+  `trim()` on cut art (it guesses the background from the top-left pixel).
+- `saveStory()` measures the Cover in a 9:16 box (`#cover.is-measuring`) and redraws each layer
+  from its CSS position, so layout changes flow into the story image automatically; a new
+  layer type still needs a drawing step there.
 - **Guest name** comes from the URL `?to=Nama+Tamu`, decoded and inserted via `textContent`
   (never `innerHTML`) to prevent XSS. Default: "Tamu Undangan".
 - **No libraries on the page at all** — no framework, no animation lib, no jQuery. Skies,

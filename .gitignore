@@ -8,6 +8,9 @@ node_modules/
 assets/img/
 assets/og-image.jpg
 
+# Masked cut-outs of the asset sheets (regenerated via `npm run slice`)
+assets/source/cut/
+
 # Local env / editor
 .env
 .env.local

@@ -36,6 +36,9 @@ const Q_STEP = 2;
  *   trim            — trim transparent margins first (off for backgrounds & tiles)
  *   blur            — gaussian blur radius applied after resize
  *   duotone         — { lo, hi, contrast } maps luminance onto two hex colours
+ *   modulate        — { saturation, brightness } to settle bright art into the navy scene
+ *   alphaQuality    — WebP alpha quality (default 100); 80 is plenty for decoration
+ *   cleanAlpha      — snap noisy alpha after resizing (see snapAlpha)
  */
 const JOBS = [
   // Cover background: full-bleed photo, no trim, cover-crop to portrait.
@@ -43,7 +46,7 @@ const JOBS = [
   // Soft/blurred derivative of the same source (Sections 1 & 9 backdrop).
   { src: 'latar0.png', out: 'cover-bg-soft.webp', width: 720, capKB: 70, trim: false, blur: 3 },
   // Cover backdrop toned to a single navy duotone so coloured foreground assets pop.
-  { src: 'latar0.png', out: 'cover-bg-navy.webp', width: 1080, height: 1920, capKB: 200, trim: false,
+  { src: 'latar0.png', out: 'cover-bg-navy.webp', width: 900, height: 1600, capKB: 85, trim: false,
     duotone: { lo: '#14213D', hi: '#A9B8CF', contrast: 1.15 } },
 
   // Gate (transparent PNGs → trim).
@@ -54,7 +57,8 @@ const JOBS = [
   { src: 'icon-mempelai-NA.png', out: 'monogram-na.webp', height: 282, capKB: 10, trim: true },
 
   // Pinisi illustrations.
-  { src: 'kapal-kiri.png', out: 'pinisi-side.webp', width: 900, capKB: 100, trim: true },
+  // 680 (spec: 900): shown at most ~336 css px wide, and it is part of the Cover's initial load.
+  { src: 'kapal-kiri.png', out: 'pinisi-side.webp', width: 680, capKB: 75, trim: true },
   { src: 'kapal-serong.png', out: 'pinisi-angle.webp', width: 900, capKB: 100, trim: true },
   { src: 'kapal-depan.png', out: 'pinisi-front.webp', width: 800, capKB: 90, trim: true },
 
@@ -65,6 +69,22 @@ const JOBS = [
   // Bride & groom illustrations.
   { src: 'mempelai_wanita.png', out: 'bride-illust.webp', height: 1100, capKB: 80, trim: true },
   { src: 'mempelai_pria.png', out: 'groom-illust.webp', height: 1100, capKB: 80, trim: true },
+
+  // Cover frame, cut from the owner's sheets by tools/slice.mjs into assets/source/cut/.
+  // Palms & green leaves are toned down a touch so the lime green sits in the night scene.
+  { src: 'cut/kumpulan-pohon-kelapa-14.png', out: 'palm-lean.webp',  width: 360, capKB: 30, trim: false, cleanAlpha: true,
+    alphaQuality: 80, modulate: { saturation: 0.8, brightness: 0.92 } },
+  { src: 'cut/kumpulan-pohon-kelapa-03.png', out: 'palm-curve.webp', width: 360, capKB: 30, trim: false, cleanAlpha: true,
+    alphaQuality: 80, modulate: { saturation: 0.8, brightness: 0.92 } },
+  { src: 'cut/bunga-biru-emas-01.png', out: 'bloom-cascade.webp', width: 380, capKB: 24, trim: false, cleanAlpha: true, alphaQuality: 80 },
+  { src: 'cut/bunga-biru-emas-02.png', out: 'bloom-tall.webp',    width: 340, capKB: 32, trim: false, cleanAlpha: true, alphaQuality: 80 },
+  { src: 'cut/bunga-biru-emas-03.png', out: 'bloom-wide.webp',    width: 400, capKB: 24, trim: false, cleanAlpha: true, alphaQuality: 80 },
+  { src: 'cut/tangkai-biru-04.png', out: 'sprig-berry.webp',  width: 160, capKB: 15, trim: false, cleanAlpha: true, alphaQuality: 80 },
+  { src: 'cut/tangkai-biru-07.png', out: 'sprig-stem.webp',   width: 220, capKB: 17, trim: false, cleanAlpha: true, alphaQuality: 80 },
+  { src: 'cut/tangkai-biru-11.png', out: 'sprig-branch.webp', width: 300, capKB: 12, trim: false, cleanAlpha: true, alphaQuality: 80 },
+  { src: 'cut/daun-hijau-07.png', out: 'leaf-bush.webp', width: 280, capKB: 22, trim: false, cleanAlpha: true,
+    alphaQuality: 80, modulate: { saturation: 0.7, brightness: 0.85 } },
+  { src: 'NA-emas.png', out: 'monogram-na-gold.webp', height: 240, capKB: 12, trim: true },
 
   // Divider ribbon — tileable, so NO trim (trimming would break repeat-x).
   { src: 'motif-border.png', out: 'motif-border.webp', height: 48, capKB: 20, trim: false },
@@ -86,6 +106,7 @@ function buildPipeline(sharp, srcPath, job) {
     img = img.resize({ height: job.height, withoutEnlargement: true });
   }
   if (job.blur) img = img.blur(job.blur);
+  if (job.modulate) img = img.modulate(job.modulate);
   if (job.duotone) img = applyDuotone(img, job.duotone);
   return img;
 }
@@ -102,14 +123,31 @@ function applyDuotone(img, { lo, hi, contrast = 1 }) {
   return img.removeAlpha().recomb([L, L, L]).linear(a, b);
 }
 
+// Snap near-opaque alpha to 255 and near-clear to 0, keeping a (steeper) edge ramp.
+// Cut sheets carry noisy alpha that otherwise costs ~30% extra bytes.
+function snapAlpha(rgba) {
+  for (let i = 3; i < rgba.length; i += 4) {
+    const a = rgba[i];
+    rgba[i] = a < 24 ? 0 : a > 200 ? 255 : Math.round(((a - 24) * 255) / 176);
+  }
+}
+
 async function encode(sharp, srcPath, job) {
+  let source = () => buildPipeline(sharp, srcPath, job);
+  if (job.cleanAlpha) {
+    const { data, info } = await source().ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    snapAlpha(data);
+    const raw = { width: info.width, height: info.height, channels: 4 };
+    source = () => sharp(data, { raw });
+  }
+
   // Walk quality high→low and keep the best one that fits the cap. Higher quality
   // only ever means a larger file, so the first fit (from the top) is the best
   // quality within budget; if nothing fits, the last attempt is Q_MIN (smallest).
   let smallest = null;
   for (let q = Q_MAX; q >= Q_MIN; q -= Q_STEP) {
-    const { data, info } = await buildPipeline(sharp, srcPath, job)
-      .webp({ quality: q, alphaQuality: 100, effort: 6 })
+    const { data, info } = await source()
+      .webp({ quality: q, alphaQuality: job.alphaQuality ?? 100, effort: 6 })
       .toBuffer({ resolveWithObject: true });
     const attempt = { data, info, quality: q };
     if (info.size / 1024 <= job.capKB) return attempt; // best quality that fits
