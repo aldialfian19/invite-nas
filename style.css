@@ -173,24 +173,18 @@ body.is-locked { overflow:hidden; height:100svh; }
   left:8%; right:8%; top:28%; bottom:-14%;
   background:radial-gradient(closest-side, rgba(20,33,61,.55), rgba(20,33,61,0));
 }
-/* Logo NA emas, disorot dengan pendar yang berdenyut pelan */
+/* Logo NA emas di atas bayang navy tipis (emas di atas emas justru menyilaukan) */
 .monogram-wrap {
   position:relative; width:max-content; margin:0 auto 12px;
 }
 .monogram-wrap::before {
-  content:""; position:absolute; inset:-55% -110%;
-  background:radial-gradient(closest-side,
-    rgba(242,207,107,.42), rgba(242,207,107,.14) 55%, rgba(242,207,107,0) 78%);
-  animation:halo-pulse 4.4s ease-in-out infinite alternate;
+  content:""; position:absolute; inset:-35% -70%;
+  background:radial-gradient(closest-side, rgba(20,33,61,.55), rgba(20,33,61,0) 72%);
 }
 .monogram {
   position:relative; display:block;
   height:clamp(62px,18vw,84px); width:auto;
-  filter:drop-shadow(0 0 6px rgba(242,207,107,.55)) drop-shadow(0 3px 8px rgba(10,18,38,.6));
-}
-@keyframes halo-pulse {
-  from { opacity:.55; transform:scale(.94); }
-  to   { opacity:1;   transform:scale(1.05); }
+  filter:drop-shadow(0 0 1.5px rgba(242,207,107,.35)) drop-shadow(0 2px 6px rgba(10,18,38,.55));
 }
 .g-pre {
   margin:0; font-family:var(--f-script); color:var(--cream);
@@ -242,8 +236,7 @@ body.is-locked { overflow:hidden; height:100svh; }
 /* Hentikan semua gerak Cover saat tak terlihat (diatur script.js) */
 #cover.is-paused .deco img,
 #cover.is-paused .pinisi,
-#cover.is-paused .sabbe::before,
-#cover.is-paused .monogram-wrap::before { animation-play-state:paused; }
+#cover.is-paused .sabbe::before { animation-play-state:paused; }
 
 /* Dipakai saveStory(): bekukan gerak & paksa rasio 9:16 sesaat untuk diukur */
 #cover.is-measuring *, #cover.is-measuring *::before { animation:none !important; transition:none !important; }
@@ -338,7 +331,7 @@ body.is-locked { overflow:hidden; height:100svh; }
 
 /* ---- Hormati prefers-reduced-motion: Cover diam ---- */
 @media (prefers-reduced-motion: reduce) {
-  .deco img, .pinisi, .sabbe::before, .monogram-wrap::before { animation:none !important; }
+  .deco img, .pinisi, .sabbe::before { animation:none !important; }
   * { scroll-behavior:auto !important; }
 }
 

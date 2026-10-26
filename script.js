@@ -326,12 +326,12 @@ async function saveStory() {
     ellipseGlow(ctx, (hx0 + hx1) / 2, (hy0 + hy1) / 2, (hx1 - hx0) / 2, (hy1 - hy0) / 2,
       [[0, "rgba(20,33,61,.55)"], [1, "rgba(20,33,61,0)"]]);
 
-    // Logo NA emas + pendarnya (.monogram-wrap::before: inset -55% -110%)
+    // Logo NA emas di atas bayang navy (.monogram-wrap::before: inset -35% -70%)
     const mo = sc(L.mono);
-    ellipseGlow(ctx, mo.x + mo.w / 2, mo.y + mo.h / 2, mo.w * 1.6, mo.h * 1.05,
-      [[0, "rgba(242,207,107,.42)"], [0.55, "rgba(242,207,107,.14)"], [0.78, "rgba(242,207,107,0)"]]);
+    ellipseGlow(ctx, mo.x + mo.w / 2, mo.y + mo.h / 2, mo.w * 1.2, mo.h * 0.85,
+      [[0, "rgba(20,33,61,.55)"], [0.72, "rgba(20,33,61,0)"]]);
     ctx.save();
-    ctx.shadowColor = "rgba(242,207,107,.55)"; ctx.shadowBlur = 6 * S;
+    ctx.shadowColor = "rgba(242,207,107,.35)"; ctx.shadowBlur = 1.5 * S;
     ctx.drawImage(img[A.monogram], mo.x, mo.y, mo.w, mo.h);
     ctx.restore();
 
