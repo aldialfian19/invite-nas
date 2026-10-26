@@ -55,97 +55,154 @@ body.is-locked { overflow:hidden; height:100svh; }
 .ico-sm { width:1em; height:1em; }
 
 /* ============================ SECTION 0 — COVER ========================== */
+/* Lapisan (belakang → depan): latar duotone, overlay, pita sabbe, kelapa,
+   pinisi, buket bawah, rumpun atas, tulisan, tiket & tombol. */
 #cover {
   position:relative;
   height:100svh;
   overflow:hidden;
   isolation:isolate;
+  display:flex; flex-direction:column;
 }
 
 .cover-bg {
   position:absolute; inset:0;
   width:100%; height:100%;
-  object-fit:cover; object-position:center 42%;
+  object-fit:cover; object-position:center 45%;
   z-index:0;
 }
 
-/* Overlay: langit malam-fajar gelap di atas, bening di area laut & pasir */
+/* Gelap di atas (tulisan) & bawah (tiket), lega di tengah (laut & kapal) */
 .cover-overlay {
   position:absolute; inset:0; z-index:1;
   background:linear-gradient(
     to bottom,
-    rgba(20,33,61,.70) 0%,
-    rgba(20,33,61,.52) 20%,
-    rgba(29,47,82,.34) 40%,
-    rgba(29,47,82,.10) 58%,
-    rgba(235,220,195,0) 70%
+    rgba(20,33,61,.72) 0%,
+    rgba(20,33,61,.42) 26%,
+    rgba(20,33,61,.10) 46%,
+    rgba(20,33,61,0) 58%,
+    rgba(20,33,61,.30) 78%,
+    rgba(20,33,61,.66) 100%
   );
 }
 
-/* ---- Gerbang ---- */
-.gate {
-  position:absolute; z-index:2;
-  top:11%; left:50%; transform:translateX(-50%);
-  width:76%; max-width:365px;
-  aspect-ratio:860 / 1010;
+/* ---- Pita motif lipa' sabbe, mengalir pelan ke atas ---- */
+.sabbe {
+  position:absolute; z-index:2; top:0; left:13%;
+  width:22px; height:64%;
+  overflow:hidden; opacity:.3;
+  -webkit-mask:linear-gradient(transparent, #000 14%, #000 62%, transparent);
+          mask:linear-gradient(transparent, #000 14%, #000 62%, transparent);
 }
-.gate img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
-.gate-fill  { opacity:.60; z-index:1; }           /* biar langit/foto menembus */
-.gate-frame { z-index:2; filter:drop-shadow(0 1px 5px rgba(10,18,38,.28)); }
+.sabbe.is-r { left:auto; right:13%; }
+.sabbe::before {
+  content:""; position:absolute; left:0; right:0; top:0;
+  height:calc(100% + 44px);
+  background:var(--sabbe-img) repeat-y center top / 22px 44px;
+  animation:sabbe-drift 9s linear infinite;
+}
+@keyframes sabbe-drift { to { transform:translateY(-44px); } }
 
-.gate-text {
-  position:absolute; z-index:3;
-  top:14.5%; left:50%; transform:translateX(-50%);
-  width:70%; text-align:center;
-  text-shadow:0 2px 12px rgba(10,18,38,.72);
+/* ---- Dekorasi bergoyang ---- */
+.deco { position:absolute; pointer-events:none; }
+.deco img { display:block; width:100%; height:auto; will-change:transform; }
+.deco.is-r { transform:scaleX(-1); }          /* cermin di pembungkus */
+
+/* Pohon kelapa di sisi bawah */
+.palm { z-index:3; bottom:4%; left:-8%; width:46%; max-width:220px; }
+.palm.is-r { left:auto; right:-8%; }
+.palm img { transform-origin:50% 100%; animation:sway-palm 6.2s ease-in-out infinite alternate; }
+.palm.is-r img { animation-duration:7.1s; animation-delay:-2.4s; }
+
+/* Buket bunga sudut bawah */
+.bloom-bot { z-index:5; bottom:0; left:-3%; width:46%; max-width:220px; }
+.bloom-bot.is-r { left:auto; right:-3%; }
+.bloom-bot img { transform-origin:0 100%; animation:sway-bloom 5.4s ease-in-out infinite alternate; }
+.bloom-bot.is-r img { animation-duration:6.3s; animation-delay:-1.7s; }
+
+/* Rumpun menjuntai sudut atas */
+.bloom-top { z-index:6; top:0; left:0; width:50%; max-width:240px; }
+.bloom-top.is-r { left:auto; right:0; }
+.bloom-top img { transform-origin:0 0; animation:sway-hang 7.4s ease-in-out infinite alternate; }
+.bloom-top.is-r img { animation-duration:8.2s; animation-delay:-3.1s; }
+
+@keyframes sway-palm  { from { transform:rotate(-2.2deg); } to { transform:rotate(2.4deg); } }
+@keyframes sway-bloom { from { transform:rotate(-1.8deg); } to { transform:rotate(1.6deg) scale(1.02); } }
+@keyframes sway-hang  { from { transform:rotate(1.6deg); }  to { transform:rotate(-1.4deg); } }
+
+/* ---- Tulisan ---- */
+.cover-top {
+  position:relative; z-index:7;
+  padding:calc(env(safe-area-inset-top) + 7svh) 22px 0;
+  text-align:center;
+  text-shadow:0 2px 14px rgba(10,18,38,.75);
+}
+.cover-top::before {           /* halo gelap lembut di belakang tulisan */
+  content:""; position:absolute; z-index:-1;
+  left:8%; right:8%; top:28%; bottom:-14%;
+  background:radial-gradient(closest-side, rgba(20,33,61,.55), rgba(20,33,61,0));
+}
+.monogram {
+  display:block; margin:0 auto 10px;
+  height:clamp(44px,12vw,58px); width:auto;
+  filter:drop-shadow(0 2px 8px rgba(10,18,38,.6));
 }
 .g-pre {
   margin:0; font-family:var(--f-script); color:var(--cream);
-  font-size:clamp(15px,5vw,21px); line-height:1;
+  font-size:clamp(18px,5.8vw,25px); line-height:1;
 }
 .g-names {
-  margin:.06em 0 .18em; font-family:var(--f-script); color:var(--gold);
-  font-weight:400; font-size:clamp(27px,9vw,47px); line-height:.98;
-  display:flex; align-items:center; justify-content:center; gap:.08em;
+  margin:.06em 0 .16em; font-family:var(--f-script); color:var(--gold);
+  font-weight:400; font-size:clamp(38px,12.5vw,62px); line-height:1;
+  display:flex; align-items:center; justify-content:center; gap:.1em;
   white-space:nowrap;
 }
 .g-names .amp { font-size:.56em; color:var(--gold-soft); }
 .g-date {
   margin:0; font-family:var(--f-title); color:var(--cream);
-  font-size:clamp(11px,3.2vw,15px); letter-spacing:.28em; padding-left:.28em;
+  font-size:clamp(12px,3.5vw,16px); letter-spacing:.3em; padding-left:.3em;
 }
 
-/* ---- Flora pesisir (bergoyang pelan seperti ditiup angin) ---- */
-.flora {
-  position:absolute; bottom:0; z-index:3;
-  width:50%; max-width:230px; height:auto;
-  pointer-events:none;
-  transform-origin:50% 100%;
+/* ---- Pinisi ---- */
+.cover-mid {
+  position:relative; z-index:4;
+  flex:1; min-height:0;
+  display:flex; align-items:center; justify-content:center;
+}
+.cover-mid::before {           /* cahaya keemasan di cakrawala */
+  content:""; position:absolute; inset:0;
+  background:radial-gradient(ellipse 58% 34% at 50% 66%, rgba(242,207,107,.32), rgba(242,207,107,0) 72%);
+}
+.pinisi {
+  position:relative;
+  width:64%; max-width:300px; height:auto; max-height:92%;
+  object-fit:contain;
+  transform-origin:50% 90%;
+  filter:drop-shadow(0 8px 10px rgba(10,18,38,.35));
+  animation:pinisi-bob 5.2s ease-in-out infinite alternate;
   will-change:transform;
 }
-.flora-left  { left:-6%;  animation:sway-l 6.2s ease-in-out infinite alternate; }
-.flora-right { right:-6%; transform:scaleX(-1); animation:sway-r 7.1s ease-in-out infinite alternate; }
-
-@keyframes sway-l {
-  from { transform:rotate(-2.2deg); }
-  to   { transform:rotate(2.4deg); }
-}
-@keyframes sway-r {
-  from { transform:scaleX(-1) rotate(-2.6deg); }
-  to   { transform:scaleX(-1) rotate(2.2deg); }
+@keyframes pinisi-bob {
+  from { transform:translateY(-4px) rotate(-1.6deg); }
+  to   { transform:translateY(4px)  rotate(1.4deg); }
 }
 
 /* ---- Isi bawah: tiket + tombol ---- */
 .cover-bottom {
-  position:absolute; z-index:4; left:0; right:0; bottom:0;
-  padding:0 20px calc(30px + env(safe-area-inset-bottom));
-  display:flex; flex-direction:column; align-items:center; gap:18px;
+  position:relative; z-index:8;
+  padding:0 20px calc(26px + env(safe-area-inset-bottom));
+  display:flex; flex-direction:column; align-items:center; gap:16px;
 }
+
+/* Hentikan semua gerak Cover saat tak terlihat (diatur script.js) */
+#cover.is-paused .deco img,
+#cover.is-paused .pinisi,
+#cover.is-paused .sabbe::before { animation-play-state:paused; }
 
 /* Tiket penumpang — kartu kaca berbentuk tiket, sobekan di kiri-kanan */
 .ticket {
   position:relative; width:min(84%,300px);
-  background:rgba(251,247,236,.72);
+  background:rgba(251,247,236,.88);   /* lebih pekat: kini di atas latar navy */
   -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
   border-radius:12px;
   padding:14px 20px;
@@ -229,10 +286,9 @@ body.is-locked { overflow:hidden; height:100svh; }
   color:rgba(245,238,220,.6); font-style:italic; text-align:center;
 }
 
-/* ---- Hormati prefers-reduced-motion: flora diam ---- */
+/* ---- Hormati prefers-reduced-motion: Cover diam ---- */
 @media (prefers-reduced-motion: reduce) {
-  .flora { animation:none !important; }
-  .flora-right { transform:scaleX(-1); }
+  .deco img, .pinisi, .sabbe::before { animation:none !important; }
   * { scroll-behavior:auto !important; }
 }
 

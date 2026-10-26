@@ -35,12 +35,16 @@ const Q_STEP = 2;
  *   capKB           — budget from the spec
  *   trim            — trim transparent margins first (off for backgrounds & tiles)
  *   blur            — gaussian blur radius applied after resize
+ *   duotone         — { lo, hi, contrast } maps luminance onto two hex colours
  */
 const JOBS = [
   // Cover background: full-bleed photo, no trim, cover-crop to portrait.
   { src: 'latar0.png', out: 'cover-bg.webp', width: 1080, height: 1920, capKB: 200, trim: false },
   // Soft/blurred derivative of the same source (Sections 1 & 9 backdrop).
   { src: 'latar0.png', out: 'cover-bg-soft.webp', width: 720, capKB: 70, trim: false, blur: 3 },
+  // Cover backdrop toned to a single navy duotone so coloured foreground assets pop.
+  { src: 'latar0.png', out: 'cover-bg-navy.webp', width: 1080, height: 1920, capKB: 200, trim: false,
+    duotone: { lo: '#14213D', hi: '#A9B8CF', contrast: 1.15 } },
 
   // Gate (transparent PNGs → trim).
   { src: 'frame0.png', out: 'arch-frame.webp', width: 860, capKB: 70, trim: true },
@@ -82,7 +86,20 @@ function buildPipeline(sharp, srcPath, job) {
     img = img.resize({ height: job.height, withoutEnlargement: true });
   }
   if (job.blur) img = img.blur(job.blur);
+  if (job.duotone) img = applyDuotone(img, job.duotone);
   return img;
+}
+
+const hexToRgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+
+// Luminance into all three channels, then a per-channel linear map so that
+// black lands on `lo` and white on `hi` (contrast pivots around mid-grey).
+function applyDuotone(img, { lo, hi, contrast = 1 }) {
+  const L = [0.2126, 0.7152, 0.0722];
+  const [l, h] = [hexToRgb(lo), hexToRgb(hi)];
+  const a = l.map((lc, i) => ((h[i] - lc) / 255) * contrast);
+  const b = l.map((lc, i) => lc + ((h[i] - lc) / 255) * (128 - 128 * contrast));
+  return img.removeAlpha().recomb([L, L, L]).linear(a, b);
 }
 
 async function encode(sharp, srcPath, job) {

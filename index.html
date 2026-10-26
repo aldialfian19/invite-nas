@@ -22,10 +22,11 @@
     href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Noto+Sans+Buginese&family=Pinyon+Script&display=swap">
 
   <!-- Preload Cover assets only -->
-  <link rel="preload" as="image" href="assets/img/cover-bg.webp">
-  <link rel="preload" as="image" href="assets/img/arch-frame.webp">
-  <link rel="preload" as="image" href="assets/img/arch-fill.webp">
+  <link rel="preload" as="image" href="assets/img/cover-bg-navy.webp">
+  <link rel="preload" as="image" href="assets/img/pinisi-side.webp">
   <link rel="preload" as="image" href="assets/img/monogram-na.webp">
+  <link rel="preload" as="image" href="assets/svg/gen/flora-top.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/svg/gen/flora-bottom.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/svg/gen/flora-corner.svg" type="image/svg+xml">
 
   <link rel="stylesheet" href="style.css">
@@ -47,25 +48,36 @@
   <div id="app">
     <main>
 
-      <!-- ============ SECTION 0 — COVER: Gerbang Dermaga ============ -->
+      <!-- ============ SECTION 0 — COVER: Dermaga ============ -->
       <section id="cover" aria-label="Pembuka undangan">
-        <img class="cover-bg" id="coverBg" alt="" aria-hidden="true" decoding="async">
+        <img class="cover-bg" data-asset="coverBg" alt="" aria-hidden="true" decoding="async">
         <div class="cover-overlay" aria-hidden="true"></div>
 
-        <!-- Gerbang: isian navy di belakang, bingkai emas di depan -->
-        <div class="gate">
-          <img class="gate-fill" id="archFill" alt="" aria-hidden="true" decoding="async">
-          <img class="gate-frame" id="archFrame" alt="" aria-hidden="true" decoding="async">
-          <div class="gate-text">
-            <p class="g-pre">The Wedding Of</p>
-            <h1 class="g-names"><span id="nameBride">Nunu</span><span class="amp">&amp;</span><span id="nameGroom">Aldi</span></h1>
-            <p class="g-date" id="coverDate">19 · 12 · 2026</p>
-          </div>
+        <!-- Pita motif lipa' sabbe (mengalir pelan ke atas) -->
+        <div class="sabbe" aria-hidden="true"></div>
+        <div class="sabbe is-r" aria-hidden="true"></div>
+
+        <!-- Dekorasi bergoyang. Pembungkus .is-r = cermin; <img> di dalamnya yang bergoyang. -->
+        <div class="deco palm" aria-hidden="true"><img data-asset="floraCorner" alt="" decoding="async"></div>
+        <div class="deco palm is-r" aria-hidden="true"><img data-asset="floraCorner" alt="" decoding="async"></div>
+
+        <!-- Tulisan -->
+        <div class="cover-top">
+          <img class="monogram" data-asset="monogram" alt="" aria-hidden="true" width="169" height="282" decoding="async">
+          <p class="g-pre">The Wedding Of</p>
+          <h1 class="g-names"><span id="nameBride">Nunu</span><span class="amp">&amp;</span><span id="nameGroom">Aldi</span></h1>
+          <p class="g-date" id="coverDate">19 · 12 · 2026</p>
         </div>
 
-        <!-- Flora pesisir (bergoyang pelan). Kanan = cermin. -->
-        <img class="flora flora-left"  id="floraL" alt="" aria-hidden="true" decoding="async">
-        <img class="flora flora-right" id="floraR" alt="" aria-hidden="true" decoding="async">
+        <!-- Kapal pinisi berlayar di depan cahaya cakrawala -->
+        <div class="cover-mid" aria-hidden="true">
+          <img class="pinisi" data-asset="pinisiSide" alt="" width="900" height="635" decoding="async">
+        </div>
+
+        <div class="deco bloom-bot" aria-hidden="true"><img data-asset="floraBottom" alt="" decoding="async"></div>
+        <div class="deco bloom-bot is-r" aria-hidden="true"><img data-asset="floraBottom" alt="" decoding="async"></div>
+        <div class="deco bloom-top" aria-hidden="true"><img data-asset="floraTop" alt="" decoding="async"></div>
+        <div class="deco bloom-top is-r" aria-hidden="true"><img data-asset="floraTop" alt="" decoding="async"></div>
 
         <!-- Isi bawah: tiket penumpang + tombol -->
         <div class="cover-bottom">

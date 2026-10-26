@@ -4,10 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project state
 
-This is a **greenfield, not-yet-built** project: a one-page digital wedding invitation
-for Nunu & Aldi (19 December 2026, Palopo), themed around a Bugis *pinisi* voyage
-("Satu Pelayaran"). There is no git repo, no `package.json`, and no code yet — only the
-build spec and the source image assets.
+A one-page digital wedding invitation for Nunu & Aldi (19 December 2026, Palopo), themed
+around a Bugis *pinisi* voyage ("Satu Pelayaran"), built section by section. Section 0
+(Cover) is done; the `#s1` block below it is a temporary placeholder until Section 1 exists.
 
 The full, authoritative spec lives in
 [prompt-undangan-pinisi.md](prompt-undangan-pinisi.md).
@@ -50,6 +49,12 @@ is the image optimizer you must create as the first task:
   `requestAnimationFrame` loop that stops when Section 1 scrolls out of view and resumes when
   it returns. Every other section is static except a one-time fade+translateY reveal via
   `IntersectionObserver`. Animate `transform`/`opacity` only. Honor `prefers-reduced-motion`.
+  **Exception (owner's decision): the Cover** has CSS-only swaying flora, a bobbing pinisi and
+  drifting sabbe bands; `#cover.is-paused` (toggled by an IntersectionObserver) pauses them.
+- **The Cover deliberately diverges from the spec**: no gate (arch assets are kept in
+  `CONFIG.assets` for Section 9), a navy duotone backdrop (`cover-bg-navy.webp`, made by the
+  `duotone` option in `tools/optimize.mjs`), and a frame of coloured flora around the names.
+  Keep the Canvas "Simpan untuk Story" drawing in `saveStory()` in sync with any Cover layout change.
 - **Guest name** comes from the URL `?to=Nama+Tamu`, decoded and inserted via `textContent`
   (never `innerHTML`) to prevent XSS. Default: "Tamu Undangan".
 - **No libraries on the page at all** — no framework, no animation lib, no jQuery. Skies,

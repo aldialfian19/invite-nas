@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 96" width="48" height="96">
+  <!-- Tile vertikal motif belah ketupat ala lipa' sabbe. Bersambung mulus ke atas/bawah
+       (tinggi tile 96), dipakai sebagai background-repeat: repeat-y. -->
+  <g fill="none" stroke="#C9A96E" stroke-width="1.4">
+    <path d="M24 4L44 24 24 44 4 24Z"/>
+    <path d="M24 13L35 24 24 35 13 24Z"/>
+    <path d="M24 52L44 72 24 92 4 72Z"/>
+    <path d="M24 61L35 72 24 83 13 72Z"/>
+    <path d="M4 46L12 48 4 50M44 46L36 48 44 50" stroke-width="1.2"/>
+  </g>
+  <g fill="#C9A96E">
+    <circle cx="24" cy="24" r="2.4"/>
+    <circle cx="24" cy="72" r="2.4"/>
+    <circle cx="24" cy="48" r="1.6"/>
+  </g>
+</svg>

@@ -54,7 +54,7 @@ const CONFIG = {
 
   /* ---- Semua path aset di satu tempat ---- */
   assets: {
-    coverBg:     "assets/img/cover-bg.webp",
+    coverBg:     "assets/img/cover-bg-navy.webp",  // duotone navy; versi berwarna: cover-bg.webp
     coverBgSoft: "assets/img/cover-bg-soft.webp",
     archFrame:   "assets/img/arch-frame.webp",
     archFill:    "assets/img/arch-fill.webp",
@@ -68,6 +68,9 @@ const CONFIG = {
     brideIllust: "assets/img/bride-illust.webp",
     groomIllust: "assets/img/groom-illust.webp",
     floraCorner: "assets/svg/gen/flora-corner.svg",
+    floraTop:    "assets/svg/gen/flora-top.svg",
+    floraBottom: "assets/svg/gen/flora-bottom.svg",
+    sabbeBand:   "assets/svg/gen/sabbe-band.svg",
     icons:       "assets/svg/gen/icons.svg",
     music:       "assets/audio/backsound.mp3",
   },
@@ -104,15 +107,22 @@ const guestName = guestNameFromURL();
 function initCover() {
   const A = CONFIG.assets;
 
-  // Path aset dari CONFIG.assets
-  $("#coverBg").src  = A.coverBg;
-  $("#archFill").src = A.archFill;
-  $("#archFrame").src = A.archFrame;
-  $("#floraL").src   = A.floraCorner;
-  $("#floraR").src   = A.floraCorner;
+  // Path aset dari CONFIG.assets: <img data-asset="kunci">
+  document.querySelectorAll("#cover [data-asset]").forEach((img) => {
+    img.src = A[img.dataset.asset];
+  });
 
-  // Pita motif untuk tepi tiket (dibaca di ::before/::after)
-  document.documentElement.style.setProperty("--motif-img", `url("${A.motifBorder}")`);
+  // Gambar latar CSS (pita motif tiket & pita sabbe)
+  const root = document.documentElement.style;
+  root.setProperty("--motif-img", `url("${A.motifBorder}")`);
+  root.setProperty("--sabbe-img", `url("${A.sabbeBand}")`);
+
+  // Hentikan animasi Cover saat tidak terlihat
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      $("#cover").classList.toggle("is-paused", !entry.isIntersecting);
+    }).observe($("#cover"));
+  }
 
   // Teks — selalu via textContent (anti-XSS untuk nama tamu)
   $("#nameBride").textContent = CONFIG.bride.panggilan;
@@ -200,18 +210,23 @@ function drawCover(ctx, img, dx, dy, dw, dh, posY = 0.42) {
   ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
 }
 
+// Rasio viewBox SVG (Image SVG tanpa atribut width/height tak punya ukuran intrinsik yang andal)
+const RATIO = { floraCorner: 520 / 380, floraTop: 380 / 300, floraBottom: 280 / 300 };
+
 async function saveStory() {
   const btn = $("#btnStory");
-  const original = btn.querySelector("span").textContent;
-  btn.disabled = true; btn.querySelector("span").textContent = "Menyiapkan…";
+  const label = btn.querySelector("span");
+  const original = label.textContent;
+  btn.disabled = true; label.textContent = "Menyiapkan…";
 
   try {
     const A = CONFIG.assets;
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
 
-    const [bg, fill, frame, flora] = await Promise.all([
-      loadImage(A.coverBg), loadImage(A.archFill),
-      loadImage(A.archFrame), loadImage(A.floraCorner),
+    const [bg, palm, top, bottom, sabbe, pinisi, mono, motif] = await Promise.all([
+      loadImage(A.coverBg), loadImage(A.floraCorner), loadImage(A.floraTop),
+      loadImage(A.floraBottom), loadImage(A.sabbeBand), loadImage(A.pinisiSide),
+      loadImage(A.monogram), loadImage(A.motifBorder),
     ]);
 
     const W = 1080, H = 1920;
@@ -219,50 +234,87 @@ async function saveStory() {
     const ctx = canvas.getContext("2d");
     ctx.clearRect(0, 0, W, H);
 
-    // Latar
-    drawCover(ctx, bg, 0, 0, W, H, 0.42);
-
-    // Overlay gradasi (samakan dengan CSS)
+    // Latar duotone + overlay (samakan dengan CSS)
+    drawCover(ctx, bg, 0, 0, W, H, 0.45);
     const grad = ctx.createLinearGradient(0, 0, 0, H);
-    grad.addColorStop(0.00, "rgba(20,33,61,.88)");
-    grad.addColorStop(0.22, "rgba(20,33,61,.72)");
-    grad.addColorStop(0.42, "rgba(29,47,82,.50)");
-    grad.addColorStop(0.60, "rgba(29,47,82,.12)");
-    grad.addColorStop(0.72, "rgba(235,220,195,0)");
+    [[0, .72], [.26, .42], [.46, .10], [.58, 0], [.78, .30], [1, .66]]
+      .forEach(([stop, a]) => grad.addColorStop(stop, `rgba(20,33,61,${a})`));
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, W, H);
 
-    // Gerbang (contain, lebar 76%)
-    const gW = W * 0.76, gH = gW * (1010 / 860);
-    const gX = (W - gW) / 2, gY = H * 0.11;
-    ctx.globalAlpha = 0.85; ctx.drawImage(fill, gX, gY, gW, gH); ctx.globalAlpha = 1;
-    ctx.drawImage(frame, gX, gY, gW, gH);
+    // Pita sabbe kiri & kanan, memudar di kedua ujung
+    const tileW = 60, tileH = 120, bandH = H * 0.6;
+    for (const x of [W * 0.13, W * 0.87 - tileW]) {
+      for (let y = 0; y < bandH; y += tileH) {
+        const t = (y + tileH / 2) / bandH;
+        ctx.globalAlpha = 0.3 * Math.max(0, Math.min(1, t / 0.14, (1 - t) / 0.38));
+        ctx.drawImage(sabbe, x, y, tileW, tileH);
+      }
+    }
+    ctx.globalAlpha = 1;
 
-    // Teks di dalam gerbang
-    ctx.textAlign = "center";
-    const cx = W / 2, tTop = gY + gH * 0.17;
-    ctx.fillStyle = "#F5EEDC";
-    ctx.font = '54px "Pinyon Script", cursive';
-    ctx.fillText("The Wedding Of", cx, tTop + 44);
-    ctx.fillStyle = "#C9A96E";
-    ctx.font = '126px "Pinyon Script", cursive';
-    ctx.fillText(`${CONFIG.bride.panggilan}  &  ${CONFIG.groom.panggilan}`, cx, tTop + 176);
-    ctx.fillStyle = "#F5EEDC";
-    ctx.font = '30px "Cinzel", serif';
-    ctx.save(); ctx.translate(cx, tTop + 248);
-    drawSpaced(ctx, CONFIG.tanggalCover.toUpperCase(), 10); ctx.restore();
+    // Gambar di kiri lalu cerminannya di kanan
+    const pair = (img, ratio, x, y, w) => {
+      const h = w * ratio;
+      ctx.drawImage(img, x, y(h), w, h);
+      ctx.save(); ctx.translate(W, 0); ctx.scale(-1, 1);
+      ctx.drawImage(img, x, y(h), w, h);
+      ctx.restore();
+    };
 
-    // Flora kiri + kanan (cermin)
-    const fW = W * 0.52, fH = fW * (flora.height / flora.width);
-    const fY = H - fH;
-    ctx.drawImage(flora, -W * 0.06, fY, fW, fH);
+    pair(palm, RATIO.floraCorner, -W * 0.08, (h) => H * 0.96 - h, W * 0.46);
+
+    // Cahaya cakrawala + pinisi
     ctx.save();
-    ctx.translate(W, 0); ctx.scale(-1, 1);
-    ctx.drawImage(flora, -W * 0.06, fY, fW, fH);
+    ctx.translate(W / 2, H * 0.53); ctx.scale(1, 0.55);
+    const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, W * 0.6);
+    glow.addColorStop(0, "rgba(242,207,107,.32)");
+    glow.addColorStop(1, "rgba(242,207,107,0)");
+    ctx.fillStyle = glow; ctx.fillRect(-W, -W, W * 2, W * 2);
+    ctx.restore();
+
+    const pw = W * 0.64, ph = pw * (pinisi.height / pinisi.width);
+    ctx.save();
+    ctx.shadowColor = "rgba(10,18,38,.35)"; ctx.shadowBlur = 24; ctx.shadowOffsetY = 18;
+    ctx.drawImage(pinisi, (W - pw) / 2, H * 0.5 - ph / 2, pw, ph);
+    ctx.restore();
+
+    pair(bottom, RATIO.floraBottom, -W * 0.03, (h) => H - h, W * 0.46);
+    pair(top, RATIO.floraTop, 0, () => 0, W * 0.5);
+
+    // Halo gelap di belakang tulisan
+    ctx.save();
+    ctx.translate(W / 2, 420); ctx.scale(1, 0.5);
+    const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, 470);
+    halo.addColorStop(0, "rgba(20,33,61,.55)");
+    halo.addColorStop(1, "rgba(20,33,61,0)");
+    ctx.fillStyle = halo; ctx.fillRect(-W, -W, W * 2, W * 2);
+    ctx.restore();
+
+    // Monogram + tulisan
+    const mh = 130, mw = mh * (mono.width / mono.height);
+    ctx.save();
+    ctx.shadowColor = "rgba(10,18,38,.6)"; ctx.shadowBlur = 20;
+    ctx.drawImage(mono, (W - mw) / 2, 120, mw, mh);
+    ctx.restore();
+
+    ctx.save();
+    ctx.shadowColor = "rgba(10,18,38,.75)"; ctx.shadowBlur = 30; ctx.shadowOffsetY = 4;
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#F5EEDC";
+    ctx.font = '62px "Pinyon Script", cursive';
+    ctx.fillText("The Wedding Of", W / 2, 336);
+    ctx.fillStyle = "#C9A96E";
+    ctx.font = '138px "Pinyon Script", cursive';
+    ctx.fillText(`${CONFIG.bride.panggilan}  &  ${CONFIG.groom.panggilan}`, W / 2, 486);
+    ctx.fillStyle = "#F5EEDC";
+    ctx.font = '38px "Cinzel", serif';
+    ctx.translate(W / 2, 572);
+    drawSpaced(ctx, CONFIG.tanggalCover, 12);
     ctx.restore();
 
     // Tiket penumpang
-    drawTicket(ctx, W, H);
+    drawTicket(ctx, W, 1330, motif);
 
     // Unduh
     const url = canvas.toDataURL("image/png");
@@ -273,7 +325,7 @@ async function saveStory() {
     console.error(e);
     alert("Maaf, gambar gagal dibuat. Coba lagi ya.");
   } finally {
-    btn.disabled = false; btn.querySelector("span").textContent = original;
+    btn.disabled = false; label.textContent = original;
   }
 }
 
@@ -300,48 +352,67 @@ function roundRect(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
-function drawTicket(ctx, W, H) {
-  const tw = W * 0.62, th = 190;
-  const tx = (W - tw) / 2, ty = H * 0.80;
+// Tiket digambar di kanvas terpisah dulu, supaya lubang sobekan
+// tidak ikut melubangi gambar latar di kanvas utama.
+function drawTicket(ctx, W, ty, motif) {
+  const tw = Math.round(W * 0.72), th = 270, pad = 40;
+  const off = document.createElement("canvas");
+  off.width = tw + pad * 2; off.height = th + pad * 2;
+  const c = off.getContext("2d");
 
-  ctx.save();
-  ctx.shadowColor = "rgba(10,18,38,.32)";
-  ctx.shadowBlur = 36; ctx.shadowOffsetY = 18;
-  ctx.fillStyle = "rgba(251,247,236,.92)";
-  roundRect(ctx, tx, ty, tw, th, 18); ctx.fill();
-  ctx.restore();
+  c.fillStyle = "rgba(251,247,236,.94)";
+  roundRect(c, pad, pad, tw, th, 22); c.fill();
+
+  // pita motif di tepi atas & bawah
+  const stripH = 16, stripW = motif.width * (stripH / motif.height);
+  for (const y of [pad + 14, pad + th - 14 - stripH]) {
+    c.save();
+    c.beginPath(); c.rect(pad + 28, y, tw - 56, stripH); c.clip();
+    c.globalAlpha = 0.85;
+    for (let x = pad + 28; x < pad + tw - 28; x += stripW) c.drawImage(motif, x, y, stripW, stripH);
+    c.restore();
+  }
 
   // sobekan setengah lingkaran kiri & kanan
-  ctx.save();
-  ctx.globalCompositeOperation = "destination-out";
-  ctx.beginPath(); ctx.arc(tx, ty + th / 2, 20, 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.arc(tx + tw, ty + th / 2, 20, 0, Math.PI * 2); ctx.fill();
-  ctx.restore();
+  c.globalCompositeOperation = "destination-out";
+  for (const x of [pad, pad + tw]) { c.beginPath(); c.arc(x, pad + th / 2, 22, 0, Math.PI * 2); c.fill(); }
+  c.globalCompositeOperation = "source-over";
 
-  // garis motif tipis (sederhana) di tepi atas & bawah
-  ctx.strokeStyle = "rgba(201,169,110,.8)"; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(tx + 26, ty + 16); ctx.lineTo(tx + tw - 26, ty + 16); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(tx + 26, ty + th - 16); ctx.lineTo(tx + tw - 26, ty + th - 16); ctx.stroke();
+  // teks
+  const cx = pad + tw / 2;
+  c.textAlign = "center";
+  c.fillStyle = "#2E4170";
+  c.font = '600 24px "Cinzel", serif';
+  c.save(); c.translate(cx, pad + 72); drawSpaced(c, "TIKET PELAYARAN · PINISI NA", 4); c.restore();
+  c.font = '34px "Cormorant Garamond", serif';
+  c.fillText("Kepada Yth. Bapak/Ibu/Saudara/i", cx, pad + 124);
 
-  const cx = W / 2;
-  ctx.textAlign = "center";
-  ctx.fillStyle = "#2E4170";
-  ctx.font = '600 20px "Cinzel", serif';
-  ctx.save(); ctx.translate(cx, ty + 50);
-  drawSpaced(ctx, "TIKET PELAYARAN · PINISI NA", 3); ctx.restore();
-
-  ctx.fillStyle = "#2E4170";
-  ctx.font = '30px "Cormorant Garamond", serif';
-  ctx.fillText("Kepada Yth. Bapak/Ibu/Saudara/i", cx, ty + 96);
-
-  ctx.fillStyle = "#1D2F52";
-  ctx.font = '600 48px "Cormorant Garamond", serif';
-  // auto-shrink nama panjang
-  let size = 48;
-  while (size > 26 && ctx.measureText(guestName).width > tw - 56) {
-    size -= 2; ctx.font = `600 ${size}px "Cormorant Garamond", serif`;
+  c.fillStyle = "#1D2F52";
+  const maxW = tw - 70;
+  const setSize = (s) => { c.font = `600 ${s}px "Cormorant Garamond", serif`; };
+  let size = 56;
+  setSize(size);
+  while (size > 40 && c.measureText(guestName).width > maxW) setSize(size -= 2);
+  if (c.measureText(guestName).width <= maxW) {
+    c.fillText(guestName, cx, pad + 200);
+  } else {
+    // dua baris, dipotong di spasi yang paling seimbang
+    const words = guestName.split(" ");
+    let best = 1, bestDiff = Infinity;
+    for (let i = 1; i < words.length; i++) {
+      const d = Math.abs(c.measureText(words.slice(0, i).join(" ")).width - c.measureText(words.slice(i).join(" ")).width);
+      if (d < bestDiff) { bestDiff = d; best = i; }
+    }
+    const lines = [words.slice(0, best).join(" "), words.slice(best).join(" ")];
+    while (size > 28 && Math.max(...lines.map((l) => c.measureText(l).width)) > maxW) setSize(size -= 2);
+    c.fillText(lines[0], cx, pad + 182);
+    c.fillText(lines[1], cx, pad + 182 + size * 1.1);
   }
-  ctx.fillText(guestName, cx, ty + 150);
+
+  ctx.save();
+  ctx.shadowColor = "rgba(10,18,38,.32)"; ctx.shadowBlur = 36; ctx.shadowOffsetY = 18;
+  ctx.drawImage(off, (W - tw) / 2 - pad, ty - pad);
+  ctx.restore();
 }
 
 /* ------------------------------ boot ------------------------------------ */
