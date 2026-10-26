@@ -42,7 +42,6 @@
       .sprite symbol{stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none}
     </style></defs>
     <symbol id="i-anchor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v13"/><path d="M5 12H3a9 9 0 0 0 18 0h-2"/><path d="M8 11H16"/></symbol>
-    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 20h16"/></symbol>
     <symbol id="i-music-on" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></symbol>
     <symbol id="i-music-off" viewBox="0 0 24 24"><path d="M9 18V6l10-2v4"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/><path d="M3 3l18 18"/></symbol>
   </svg>
@@ -60,7 +59,7 @@
         <div class="sabbe is-r" aria-hidden="true"></div>
 
         <!-- Dekorasi melambai. Pembungkus .is-r = cermin; <img> di dalamnya yang bergoyang.
-             width/height = ukuran file, supaya tata letak (dan ukuran Canvas story) benar sebelum gambar termuat. -->
+             width/height = ukuran file, supaya tata letak benar sebelum gambar termuat. -->
         <div class="deco palm palm-l" aria-hidden="true"><img data-asset="palmLean" alt="" width="360" height="447" decoding="async"></div>
         <div class="deco palm palm-r is-r" aria-hidden="true"><img data-asset="palmCurve" alt="" width="360" height="466" decoding="async"></div>
 
@@ -95,8 +94,7 @@
 
         <!-- Isi bawah: tiket penumpang + tombol -->
         <div class="cover-bottom">
-          <div class="ticket" role="group" aria-label="Tiket pelayaran">
-            <p class="ticket-kicker">Tiket Pelayaran · Pinisi NA</p>
+          <div class="ticket" role="group" aria-label="Nama tamu undangan">
             <p class="ticket-to">Kepada Yth. Bapak/Ibu/Saudara/i</p>
             <p class="ticket-name" id="guestName">Tamu Undangan</p>
           </div>
@@ -104,11 +102,7 @@
           <div class="cover-actions">
             <button type="button" class="btn-board" id="btnBoard">
               <svg class="ico" aria-hidden="true"><use href="#i-anchor"/></svg>
-              <span>Naik ke Kapal</span>
-            </button>
-            <button type="button" class="link-story" id="btnStory">
-              <svg class="ico ico-sm" aria-hidden="true"><use href="#i-download"/></svg>
-              <span>Simpan untuk Story</span>
+              <span>Buka Undangan</span>
             </button>
           </div>
         </div>
@@ -128,9 +122,6 @@
   </div>
 
   <audio id="bgAudio" loop preload="none"></audio>
-
-  <!-- Kanvas tersembunyi untuk "Simpan untuk Story" -->
-  <canvas id="storyCanvas" width="1080" height="1920" hidden></canvas>
 
   <script src="script.js"></script>
 </body>

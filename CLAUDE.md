@@ -66,14 +66,13 @@ is the image optimizer you must create as the first task:
   turn them into `palm-*`, `bloom-*`, `sprig-*`, `leaf-*` WebPs). Reuse those in later sections
   where the spec says `flora-corner.svg`. The sheets have noisy alpha; never use sharp's
   `trim()` on cut art (it guesses the background from the top-left pixel).
-- `saveStory()` measures the Cover in a 9:16 box (`#cover.is-measuring`) and redraws each layer
-  from its CSS position, so layout changes flow into the story image automatically; a new
-  layer type still needs a drawing step there.
+- The spec's "Simpan untuk Story" (Canvas share image) and the ticket kicker line were removed
+  at the owner's request; the Cover button reads "Buka Undangan". The Canvas implementation
+  lives in git history (commit 3a72530) if it is ever wanted back.
 - **Guest name** comes from the URL `?to=Nama+Tamu`, decoded and inserted via `textContent`
   (never `innerHTML`) to prevent XSS. Default: "Tamu Undangan".
 - **No libraries on the page at all** — no framework, no animation lib, no jQuery. Skies,
-  gradients, sun, stars, light cones, and wood texture are CSS, not images. The "Save for Story"
-  share image is drawn with the Canvas API.
+  gradients, sun, stars, light cones, and wood texture are CSS, not images.
 - **Generated SVGs** (`assets/svg/gen/`): flat vector style matching the supplied illustrations,
   2–3 tones per object, no thick black outlines, no embedded raster. Each < 15 KB
   (flora-corner ≤ 25 KB). Before generating an asset listed as "Claude-made", check

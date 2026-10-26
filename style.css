@@ -112,8 +112,7 @@ body.is-locked { overflow:hidden; height:100svh; }
 
 /* ---- Dekorasi melambai ----
    Pembungkus .deco diposisikan (dan dicerminkan lewat .is-r); <img> di dalamnya
-   yang bergoyang dengan titik putar di pangkalnya. Tanpa rotasi statis, supaya
-   Canvas "Simpan untuk Story" bisa mengukur posisinya apa adanya. */
+   yang bergoyang dengan titik putar di pangkalnya. */
 .deco { position:absolute; pointer-events:none; }
 .deco img { display:block; width:100%; height:auto; will-change:transform; }
 .deco.is-r { transform:scaleX(-1); }
@@ -238,9 +237,6 @@ body.is-locked { overflow:hidden; height:100svh; }
 #cover.is-paused .pinisi,
 #cover.is-paused .sabbe::before { animation-play-state:paused; }
 
-/* Dipakai saveStory(): bekukan gerak & paksa rasio 9:16 sesaat untuk diukur */
-#cover.is-measuring *, #cover.is-measuring *::before { animation:none !important; transition:none !important; }
-
 /* Tiket penumpang — kartu kaca berbentuk tiket, sobekan di kiri-kanan */
 .ticket {
   position:relative; width:min(84%,300px);
@@ -259,11 +255,6 @@ body.is-locked { overflow:hidden; height:100svh; }
           mask:
     radial-gradient(9px at left center, transparent 98%, #000) left/51% 100% no-repeat,
     radial-gradient(9px at right center, transparent 98%, #000) right/51% 100% no-repeat;
-}
-.ticket-kicker {
-  margin:0 0 8px; font-family:var(--f-title); font-weight:600;
-  font-size:9.5px; letter-spacing:.18em; text-transform:uppercase;
-  color:var(--navy-600);
 }
 .ticket-to { margin:0; font-size:14px; color:var(--navy-600); }
 .ticket-name {
@@ -296,18 +287,6 @@ body.is-locked { overflow:hidden; height:100svh; }
 }
 .btn-board:hover { transform:translateY(-1px); }
 .btn-board:active { transform:translateY(1px); }
-
-.link-story {
-  display:inline-flex; align-items:center; gap:6px;
-  min-height:36px; padding:4px 14px;
-  background:rgba(20,33,61,.55); border:none; border-radius:999px; cursor:pointer;
-  -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
-  color:var(--cream); font-family:var(--f-body); font-size:15px;
-  opacity:.95; text-decoration:underline; text-underline-offset:3px;
-  text-decoration-color:rgba(245,238,220,.5);
-  text-shadow:0 1px 8px rgba(10,18,38,.85);
-}
-.link-story:hover { opacity:1; }
 
 /* ---- Tombol musik mengambang ---- */
 .music-toggle {
