@@ -1,0 +1,196 @@
+#!/usr/bin/env node
+/**
+ * optimize.mjs — Image optimizer for the "Satu Pelayaran" digital invitation.
+ *
+ * For every source asset it: (1) trims empty transparent margins where relevant,
+ * (2) resizes to the target dimension, (3) writes WebP (quality 78–82, alpha kept)
+ * into assets/img/, and (4) prints the resulting file size against its budget.
+ *
+ * Source→output→target follows prompt-undangan-pinisi.md (BAGIAN 1).
+ * assets/source/ is never deployed; this script is the only thing that reads it.
+ *
+ * Run:  npm run optimize   (= node tools/optimize.mjs)
+ * Needs: the "sharp" package (npm install).
+ */
+
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+import fs from 'node:fs/promises';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+const SRC_DIR = path.join(ROOT, 'assets', 'source');
+const OUT_DIR = path.join(ROOT, 'assets', 'img');
+
+// WebP quality is kept inside the spec's 78–82 band. The encoder tries the
+// smallest quality in that band that meets the size cap; if even 78 is over,
+// it keeps 78 and flags the file rather than dropping quality further.
+const Q_MAX = 82;
+const Q_MIN = 78;
+const Q_STEP = 2;
+
+/**
+ * Jobs. Each: src (file in assets/source), out (file in assets/img), and a target.
+ *   width / height  — target size in px (both ⇒ cover-crop, otherwise keep aspect)
+ *   capKB           — budget from the spec
+ *   trim            — trim transparent margins first (off for backgrounds & tiles)
+ *   blur            — gaussian blur radius applied after resize
+ */
+const JOBS = [
+  // Cover background: full-bleed photo, no trim, cover-crop to portrait.
+  { src: 'latar0.png', out: 'cover-bg.webp', width: 1080, height: 1920, capKB: 200, trim: false },
+  // Soft/blurred derivative of the same source (Sections 1 & 9 backdrop).
+  { src: 'latar0.png', out: 'cover-bg-soft.webp', width: 720, capKB: 70, trim: false, blur: 3 },
+
+  // Gate (transparent PNGs → trim).
+  { src: 'frame0.png', out: 'arch-frame.webp', width: 860, capKB: 70, trim: true },
+  { src: 'latar-frame0.png', out: 'arch-fill.webp', width: 860, capKB: 20, trim: true },
+
+  // Monogram (favicon + accents).
+  { src: 'icon-mempelai-NA.png', out: 'monogram-na.webp', height: 282, capKB: 10, trim: true },
+
+  // Pinisi illustrations.
+  { src: 'kapal-kiri.png', out: 'pinisi-side.webp', width: 900, capKB: 100, trim: true },
+  { src: 'kapal-serong.png', out: 'pinisi-angle.webp', width: 900, capKB: 100, trim: true },
+  { src: 'kapal-depan.png', out: 'pinisi-front.webp', width: 800, capKB: 90, trim: true },
+
+  // Bugis houses.
+  { src: 'rumah-adat1.png', out: 'house-1.webp', width: 800, capKB: 80, trim: true },
+  { src: 'rumah-adat2.png', out: 'house-2.webp', width: 800, capKB: 80, trim: true },
+
+  // Bride & groom illustrations.
+  { src: 'mempelai_wanita.png', out: 'bride-illust.webp', height: 1100, capKB: 80, trim: true },
+  { src: 'mempelai_pria.png', out: 'groom-illust.webp', height: 1100, capKB: 80, trim: true },
+
+  // Divider ribbon — tileable, so NO trim (trimming would break repeat-x).
+  { src: 'motif-border.png', out: 'motif-border.webp', height: 48, capKB: 20, trim: false },
+];
+
+// referensi-section0.png and referensi-undangan-fisik.png are layout references
+// only and are intentionally NOT optimized or deployed.
+
+const GALLERY_RE = /^gallery-.+\.(png|jpe?g|webp)$/i;
+
+function buildPipeline(sharp, srcPath, job) {
+  let img = sharp(srcPath, { failOn: 'none' });
+  if (job.trim) img = img.trim();
+  if (job.width && job.height) {
+    img = img.resize(job.width, job.height, { fit: 'cover', position: job.position ?? 'centre' });
+  } else if (job.width) {
+    img = img.resize({ width: job.width, withoutEnlargement: true });
+  } else if (job.height) {
+    img = img.resize({ height: job.height, withoutEnlargement: true });
+  }
+  if (job.blur) img = img.blur(job.blur);
+  return img;
+}
+
+async function encode(sharp, srcPath, job) {
+  // Walk quality high→low and keep the best one that fits the cap. Higher quality
+  // only ever means a larger file, so the first fit (from the top) is the best
+  // quality within budget; if nothing fits, the last attempt is Q_MIN (smallest).
+  let smallest = null;
+  for (let q = Q_MAX; q >= Q_MIN; q -= Q_STEP) {
+    const { data, info } = await buildPipeline(sharp, srcPath, job)
+      .webp({ quality: q, alphaQuality: 100, effort: 6 })
+      .toBuffer({ resolveWithObject: true });
+    const attempt = { data, info, quality: q };
+    if (info.size / 1024 <= job.capKB) return attempt; // best quality that fits
+    smallest = attempt; // ends as the Q_MIN (smallest) attempt
+  }
+  return smallest; // nothing fit the cap; smallest available
+}
+
+function fmtKB(bytes) {
+  return (bytes / 1024).toFixed(1).padStart(7) + ' KB';
+}
+
+async function run() {
+  let sharp;
+  try {
+    ({ default: sharp } = await import('sharp'));
+  } catch {
+    console.error('✗ The "sharp" package is not installed.\n  Run:  npm install\n');
+    process.exitCode = 1;
+    return;
+  }
+
+  await fs.mkdir(OUT_DIR, { recursive: true });
+
+  // Discover any gallery photos dropped into assets/source/.
+  let galleryFiles = [];
+  try {
+    galleryFiles = (await fs.readdir(SRC_DIR)).filter((f) => GALLERY_RE.test(f)).sort();
+  } catch { /* source dir missing — handled per-job below */ }
+
+  const galleryJobs = galleryFiles.flatMap((f) => {
+    const base = f.replace(/\.[^.]+$/, '');
+    return [
+      { src: f, out: `${base}.webp`, width: 1200, capKB: 180, trim: false },
+      { src: f, out: `${base}-thumb.webp`, width: 400, capKB: 35, trim: false },
+    ];
+  });
+
+  const jobs = [...JOBS, ...galleryJobs];
+
+  console.log(`\nOptimizing ${jobs.length} asset(s) → assets/img/\n`);
+  console.log(
+    '  ' +
+      'output'.padEnd(24) +
+      'size'.padEnd(12) +
+      'cap'.padEnd(10) +
+      'dims'.padEnd(13) +
+      'q',
+  );
+  console.log('  ' + '-'.repeat(62));
+
+  let total = 0;
+  let overBudget = 0;
+  let missing = 0;
+
+  for (const job of jobs) {
+    const srcPath = path.join(SRC_DIR, job.src);
+    try {
+      await fs.access(srcPath);
+    } catch {
+      console.log(`  ${job.out.padEnd(24)}— source not found (${job.src}), skipped`);
+      missing++;
+      continue;
+    }
+
+    const { data, info, quality } = await encode(sharp, srcPath, job);
+    await fs.writeFile(path.join(OUT_DIR, job.out), data);
+    total += info.size;
+
+    const over = info.size / 1024 > job.capKB;
+    if (over) overBudget++;
+    const flag = over ? ' ⚠ over' : '';
+    console.log(
+      '  ' +
+        job.out.padEnd(24) +
+        fmtKB(info.size).padEnd(12) +
+        `≤${job.capKB}KB`.padEnd(10) +
+        `${info.width}×${info.height}`.padEnd(13) +
+        `${quality}${flag}`,
+    );
+  }
+
+  console.log('  ' + '-'.repeat(62));
+  console.log(`  total written: ${fmtKB(total).trim()} across ${jobs.length - missing} file(s)\n`);
+  if (missing) console.log(`  ${missing} source file(s) missing (see above).`);
+  if (overBudget) {
+    console.log(
+      `  ⚠ ${overBudget} file(s) exceed their size cap at quality ${Q_MIN}. ` +
+        `Consider a smaller target dimension or a tighter source crop.\n`,
+    );
+  }
+
+  // NOTE: og-image.jpg (1200×630, cover-bg + arch + names) is NOT produced here —
+  // it needs the couple's names rendered with the display fonts, so it is generated
+  // alongside the Cover (Section 0) work, not by this image pass.
+}
+
+run().catch((err) => {
+  console.error(err);
+  process.exitCode = 1;
+});
