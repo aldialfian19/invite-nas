@@ -64,7 +64,7 @@ const CONFIG = {
   assets: {
     coverBg:     "assets/img/cover-bg-navy.webp",  // duotone navy; versi berwarna: cover-bg.webp
     coverBgSoft: "assets/img/cover-bg-soft.webp",
-    s1Bg:        "assets/img/s1-bg.webp",          // latar1 dengan grade fajar
+    dockBg:      "assets/img/dock-bg.webp",        // latar1 (dermaga), grade fajar — untuk Section 4
     archFrame:   "assets/img/arch-frame.webp",
     archFill:    "assets/img/arch-fill.webp",
     monogram:    "assets/img/monogram-na-gold.webp",
@@ -87,6 +87,9 @@ const CONFIG = {
     sprigStem:    "assets/img/sprig-stem.webp",
     sprigBranch:  "assets/img/sprig-branch.webp",
     leafBush:     "assets/img/leaf-bush.webp",
+    waveBack:    "assets/svg/gen/wave-back.svg",   // ombak Section 1 (tools/make-waves.mjs)
+    waveMid:     "assets/svg/gen/wave-mid.svg",
+    waveFront:   "assets/svg/gen/wave-front.svg",
     icons:       "assets/svg/gen/icons.svg",
     music:       "assets/audio/backsound.mp3",
   },
@@ -188,24 +191,27 @@ function setMusicIcon(playing) {
   $("#musicIconUse").setAttribute("href", playing ? "#i-music-on" : "#i-music-off");
 }
 
-// Durasi transisi (samakan dengan CSS #cover.is-opening & #app.is-arriving):
-// Cover keluar + kamera mendorong, layar meredup ke gelap (0,6 dtk), lalu dermaga
-// Section 1 terang dari gelap sambil mundur dari zoom sampai END_MS, saat panggung
-// dilepas di atas Section 1 asli.
-const ARRIVE_MS = 2200;   // #app.is-arriving: layar mulai meredup
-const SWAP_MS   = 2800;   // gelap penuh → Cover disembunyikan di baliknya
-const END_MS    = 4800;   // terang & zoom selesai, bar letterbox sudah ditarik → panggung dilepas
-const FADE_MS   = 600;    // tirai navy (reduced-motion / latar1 belum termuat)
+// Durasi transisi (samakan dengan CSS #cover.is-opening, .cin-fade & #app.is-arriving):
+// Cover keluar + kamera mendorong; layar meredup ke gelap (0,6 dtk); di balik gelap
+// Cover diganti Section 1 asli, lalu gelap tersingkap pelan (1,4 dtk) sementara
+// adegan laut mundur dari zoom dan bar letterbox ditarik.
+const DIM_MS  = 2200;   // tirai gelap mulai menutup
+const SWAP_MS = 2800;   // gelap penuh → Cover disembunyikan, Section 1 di baliknya
+const END_MS  = 4800;   // adegan terang & menetap, letterbox sudah ditarik
 
-let s1Ready = null;       // Promise<boolean>: latar Section 1 siap ditampilkan
+let s1Ready = null;     // Promise: latar jauh Section 1 sudah ter-decode
 
-// Gambar di bawah Cover dimuat setelah halaman selesai, di luar muatan awal.
+// Aset di bawah Cover dimuat setelah halaman selesai, di luar muatan awal.
 function loadDeferred() {
   const A = CONFIG.assets;
   document.querySelectorAll("[data-defer]").forEach((img) => { img.src = A[img.dataset.defer]; });
+  const root = document.documentElement.style;
+  root.setProperty("--wave-back-img",  `url("${A.waveBack}")`);
+  root.setProperty("--wave-mid-img",   `url("${A.waveMid}")`);
+  root.setProperty("--wave-front-img", `url("${A.waveFront}")`);
   const probe = new Image();
-  probe.src = A.s1Bg;
-  s1Ready = probe.decode().then(() => true, () => false);
+  probe.src = A.coverBgSoft;
+  s1Ready = probe.decode().catch(() => {});
 }
 
 function openInvitation() {
@@ -221,6 +227,7 @@ function openInvitation() {
 
   const app = $("#app");
   const cover = $("#cover");
+  const s1 = $("#s1");
   const curtain = $("#cinFade");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -228,36 +235,39 @@ function openInvitation() {
   cover.classList.add("is-opening");
   app.classList.add("is-opening");
 
-  const finish = () => {
+  // Di balik layar gelap: Cover diganti Section 1, adegan laut mulai hidup
+  const swap = () => {
     cover.hidden = true;                          // undangan "sudah terbuka"
-    app.classList.remove("is-opening", "is-arriving");
-    document.body.classList.remove("is-locked");
     window.scrollTo(0, 0);
-    $("#s1").focus({ preventScroll: true });      // pembaca layar ikut pindah
-    S1.live = true;                               // adegan tiba → lapisan hidup & kartu muncul
-    $("#s1").classList.add("is-in");
+    S1.live = true;
     startS1();
+  };
+  const finish = () => {
+    app.classList.remove("is-opening", "is-arriving");
+    s1.classList.remove("is-arriving");
+    document.body.classList.remove("is-locked");
+    s1.focus({ preventScroll: true });            // pembaca layar ikut pindah
+    s1.classList.add("is-in");                    // kartu salam muncul
   };
 
   (async () => {
-    if (!reduce) await wait(ARRIVE_MS);
-    // Latar1 harus sudah ter-decode saat muncul; beri tambahan waktu maks. 2,5 dtk.
-    const ready = !reduce && await Promise.race([s1Ready, wait(2500).then(() => false)]);
-
-    if (!ready) {                                 // tanpa gerak, atau latar belum siap
+    if (reduce) {                                 // tanpa gerak: tirai cepat, langsung pindah
       curtain.classList.add("is-on");
-      await wait(reduce ? 320 : FADE_MS);
-      finish();
+      await wait(320);
+      swap(); finish();
       curtain.classList.remove("is-on");
       return;
     }
-
-    app.classList.add("is-arriving");             // latar1 muncul & mundur dari zoom
-    await wait(SWAP_MS - ARRIVE_MS);
-    cover.hidden = true;                          // tersembunyi di balik latar1
-    window.scrollTo(0, 0);                        // Section 1 asli kini tepat di bawahnya
+    await wait(DIM_MS);
+    await Promise.race([s1Ready, wait(2500)]);    // latar jauh Section 1 sempat ter-decode
+    curtain.classList.add("is-on");               // meredup ke gelap
+    await wait(SWAP_MS - DIM_MS);
+    swap();
+    s1.classList.add("is-arriving");              // adegan mundur dari zoom
+    app.classList.add("is-arriving");             // vignette mereda, letterbox ditarik
+    curtain.classList.remove("is-on");            // gelap tersingkap pelan
     await wait(END_MS - SWAP_MS);
-    finish();                                     // panggung dilepas: tampilan identik
+    finish();
   })();
 }
 
@@ -278,9 +288,10 @@ const S1 = {
   cur: { x: 0, y: 0 },     // arah yang dihaluskan (lerp 0.08)
   gyro: false,             // true begitu event gyro pertama masuk
   beta0: null,             // kemiringan genggam awal = posisi netral
-  live: false,             // true setelah transisi Buka Undangan selesai
+  live: false,             // true begitu Section 1 menggantikan Cover
   visible: false,
   raf: 0,
+  ship: null,
 };
 
 function initS1() {
@@ -292,6 +303,7 @@ function initS1() {
 
   S1.layers = [...document.querySelectorAll("#s1 [data-depth]")]
     .map((el) => ({ el, depth: parseFloat(el.dataset.depth) }));
+  S1.ship = $("#s1 .s1-ship");
 
   const sec = $("#s1");
   new IntersectionObserver(([entry]) => {
@@ -323,8 +335,9 @@ function enableGyro() {
 }
 
 // Satu loop rAF untuk seluruh Section 1: tiap lapisan bergeser sejauh data-depth
-// (px) mengikuti arah gyro/pointer plus ayunan otomatis pelan; berhenti sendiri saat
-// Section 1 tak terlihat, dan tidak jalan sama sekali bila prefers-reduced-motion.
+// (px) mengikuti arah gyro/pointer plus ayunan otomatis pelan, dan pinisi terayun
+// ombak (±6px, ±2°, ±5 dtk) serta miring ±4° mengikuti kemiringan ponsel. Berhenti
+// sendiri saat Section 1 tak terlihat; tak jalan sama sekali bila prefers-reduced-motion.
 function startS1() {
   if (!S1.live || !S1.visible || S1.raf) return;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -339,6 +352,9 @@ function startS1() {
     for (const { el, depth } of S1.layers) {
       el.style.translate = `${(x * depth).toFixed(2)}px ${(y * depth * 0.6).toFixed(2)}px`;
     }
+    const bob = Math.sin((t * 2 * Math.PI) / 5);
+    const roll = clamp(Math.sin((t * 2 * Math.PI) / 5 + 0.8) * 2 + S1.cur.x * 4, -6, 6);
+    S1.ship.style.transform = `translateY(${(bob * 6).toFixed(2)}px) rotate(${roll.toFixed(2)}deg)`;
     S1.raf = requestAnimationFrame(tick);
   };
   S1.raf = requestAnimationFrame(tick);

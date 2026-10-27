@@ -113,41 +113,42 @@
       </section>
 
       <!-- ============ SECTION 1 — Laut yang Hidup ============
-           Lapisan parallax (data-depth = geseran maks. dalam px; negatif = melayang di depan).
-           .s1-back harus identik dengan panggung .cin-next saat transisi dilepas. -->
+           Parallax (belakang → depan, data-depth = geseran maks. dalam px, negatif = melayang
+           di depan): langit fajar CSS, latar0 blur, camar, ombak belakang, pinisi, ombak
+           tengah, ombak depan, flora sudut, lalu kartu salam. Satu loop rAF di script.js. -->
       <section id="s1" class="s1" aria-label="Laut yang Hidup" tabindex="-1">
-        <div class="s1-layer s1-back" data-depth="4" aria-hidden="true">
-          <img class="s1-bg" data-defer="s1Bg" alt="" width="900" height="1600" decoding="async">
+        <!-- .s1-scene di-zoom sesaat saat adegan tiba dari transisi Cover (#s1.is-arriving) -->
+        <div class="s1-scene" aria-hidden="true">
           <div class="s1-sky"></div>
-        </div>
-
-        <!-- Kehidupan di atas lukisan: muncul setelah adegan tiba (#s1.is-in) -->
-        <div class="s1-layer s1-clouds" data-depth="9" aria-hidden="true">
-          <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
-        </div>
-        <div class="s1-layer s1-glints" data-depth="5" aria-hidden="true">
-          <i class="glint" style="--x:58%;--y:49%;--s:.8;--d:0s"></i>
-          <i class="glint" style="--x:79%;--y:53%;--s:1.1;--d:.9s"></i>
-          <i class="glint" style="--x:91%;--y:58%;--s:.9;--d:1.7s"></i>
-          <i class="glint" style="--x:70%;--y:61%;--s:.7;--d:2.4s"></i>
-          <i class="glint" style="--x:86%;--y:65%;--s:1;--d:.4s"></i>
-          <i class="glint" style="--x:47%;--y:55%;--s:.6;--d:3s"></i>
-          <i class="glint" style="--x:95%;--y:50%;--s:.75;--d:1.3s"></i>
-        </div>
-        <div class="s1-layer s1-gulls" data-depth="13" aria-hidden="true">
-          <div class="gull-path p1">
-            <svg class="gull" viewBox="-30 -14 60 28" width="30" height="14">
-              <path class="wing w-l" d="M0 0Q-8-8-16-5Q-22-3-28-8Q-20 2-10 3Q-4 3 0 1Z"/>
-              <path class="wing w-r" d="M0 0Q8-8 16-5Q22-3 28-8Q20 2 10 3Q4 3 0 1Z"/>
-              <ellipse cx="0" cy="1.5" rx="6" ry="2.4"/>
-            </svg>
+          <div class="s1-layer s1-far" data-depth="4">
+            <img class="s1-soft" data-defer="coverBgSoft" alt="" width="720" height="1280" decoding="async">
+            <div class="s1-dawn"></div>
           </div>
-          <div class="gull-path p2">
-            <svg class="gull" viewBox="-30 -14 60 28" width="22" height="10">
-              <path class="wing w-l" d="M0 0Q-8-8-16-5Q-22-3-28-8Q-20 2-10 3Q-4 3 0 1Z"/>
-              <path class="wing w-r" d="M0 0Q8-8 16-5Q22-3 28-8Q20 2 10 3Q4 3 0 1Z"/>
-              <ellipse cx="0" cy="1.5" rx="6" ry="2.4"/>
-            </svg>
+          <div class="s1-layer s1-gulls" data-depth="6">
+            <div class="gull-path p1">
+              <svg class="gull" viewBox="-30 -14 60 28" width="30" height="14">
+                <path class="wing w-l" d="M0 0Q-8-8-16-5Q-22-3-28-8Q-20 2-10 3Q-4 3 0 1Z"/>
+                <path class="wing w-r" d="M0 0Q8-8 16-5Q22-3 28-8Q20 2 10 3Q4 3 0 1Z"/>
+                <ellipse cx="0" cy="1.5" rx="6" ry="2.4"/>
+              </svg>
+            </div>
+            <div class="gull-path p2">
+              <svg class="gull" viewBox="-30 -14 60 28" width="22" height="10">
+                <path class="wing w-l" d="M0 0Q-8-8-16-5Q-22-3-28-8Q-20 2-10 3Q-4 3 0 1Z"/>
+                <path class="wing w-r" d="M0 0Q8-8 16-5Q22-3 28-8Q20 2 10 3Q4 3 0 1Z"/>
+                <ellipse cx="0" cy="1.5" rx="6" ry="2.4"/>
+              </svg>
+            </div>
+          </div>
+          <div class="s1-layer" data-depth="8"><div class="wave wave-back"></div></div>
+          <div class="s1-layer" data-depth="12">
+            <img class="s1-ship" data-defer="pinisiSide" alt="" width="680" height="480" decoding="async">
+          </div>
+          <div class="s1-layer" data-depth="16"><div class="wave wave-mid"></div></div>
+          <div class="s1-layer" data-depth="22"><div class="wave wave-front"></div></div>
+          <div class="s1-layer s1-flora" data-depth="26">
+            <div class="deco s1-bloom-l"><img data-defer="bloomWide" alt="" width="400" height="366" decoding="async"></div>
+            <div class="deco s1-bloom-r is-r"><img data-defer="bloomWide" alt="" width="400" height="366" decoding="async"></div>
           </div>
         </div>
 
@@ -167,20 +168,14 @@
 
     </main>
 
-    <!-- ===== Transisi sinematik "Buka Undangan" (di atas semua section) =====
-         .cin-next  = salinan persis tampilan awal Section 1, muncul menimpa Cover lalu dilepas
-         .cin-frame = vignette + bar letterbox yang tetap terlihat sepanjang pergantian adegan -->
-    <div class="cin-next" aria-hidden="true">
-      <img class="s1-bg" data-defer="s1Bg" alt="" width="900" height="1600" decoding="async">
-      <div class="s1-sky"></div>
-    </div>
+    <!-- ===== Transisi sinematik "Buka Undangan": vignette + bar letterbox di atas semua section ===== -->
     <div class="cin-frame" aria-hidden="true">
       <div class="cin-vignette"></div>
       <div class="cin-bar is-top"></div>
       <div class="cin-bar is-bottom"></div>
     </div>
 
-    <!-- Layar navy: hanya untuk prefers-reduced-motion atau bila latar Section 1 belum siap -->
+    <!-- Layar gelap: Cover meredup ke sini, lalu Section 1 terang dari baliknya -->
     <div class="cin-fade" id="cinFade" aria-hidden="true"></div>
 
     <!-- Tombol musik mengambang (muncul setelah undangan dibuka) -->

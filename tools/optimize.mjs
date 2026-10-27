@@ -48,9 +48,9 @@ const JOBS = [
   // Soft/blurred derivative of the same source (Sections 1 & 9 backdrop).
   { src: 'latar0.png', out: 'cover-bg-soft.webp', width: 720, capKB: 70, trim: false, blur: 3 },
   // Cover backdrop toned to a single navy duotone so coloured foreground assets pop.
-  // Section 1 backdrop: the owner's dock scene with a "dawn" grade (variant B) so it
-  // follows the navy Cover without a jump; the warm horizon glow is added in CSS.
-  { src: 'latar1.png', out: 's1-bg.webp', width: 900, height: 1600, capKB: 140, trim: false,
+  // The owner's dock scene (latar1) with a "dawn" grade, kept for Section 4 (dock &
+  // boarding); Section 1 follows the spec's layered sea instead.
+  { src: 'latar1.png', out: 'dock-bg.webp', width: 900, height: 1600, capKB: 140, trim: false,
     modulate: { saturation: 0.7, brightness: 0.88 },
     tone: { lo: '#14213D', hi: '#F3E3C2', amount: 0.5, contrast: 1.05 } },
   { src: 'latar0.png', out: 'cover-bg-navy.webp', width: 900, height: 1600, capKB: 85, trim: false,
