@@ -532,15 +532,14 @@ body.is-locked { overflow:hidden; height:100svh; }
 }
 .s1-logo {
   display:block; height:clamp(46px,13vw,60px); width:auto;
-  filter:drop-shadow(0 0 1.5px rgba(242,207,107,.35)) drop-shadow(0 2px 6px rgba(10,18,38,.55));
 }
 .s1-basmalah {
-  margin:10px 0 0; font-family:"Amiri", "Traditional Arabic", serif;
+  margin:20px 0 0; font-family:"Amiri", "Traditional Arabic", serif;
   font-size:clamp(22px,6.6vw,28px); line-height:1.5; color:var(--gold);
   text-shadow:0 2px 10px rgba(10,18,38,.7);
 }
 .s1-salam {
-  margin:2px 0 0; max-width:300px; font-family:var(--f-title); font-weight:600;
+  margin:12px 0 0; max-width:300px; font-family:var(--f-title); font-weight:600;
   font-size:clamp(10px,2.9vw,11.5px); letter-spacing:.14em; line-height:1.55; text-transform:uppercase;
   color:var(--cream); text-shadow:0 1px 8px rgba(10,18,38,.8);
 }
@@ -562,15 +561,6 @@ body.is-locked { overflow:hidden; height:100svh; }
   content:""; position:absolute; inset:6px;
   border:1px solid rgba(201,169,110,.55); border-radius:10px;
 }
-.s1-divider {
-  display:block; width:72px; height:9px; margin:0 auto 8px;
-  background:
-    linear-gradient(45deg, transparent 42%, var(--gold) 42% 58%, transparent 58%) center / 9px 9px no-repeat,
-    linear-gradient(-45deg, transparent 42%, var(--gold) 42% 58%, transparent 58%) center / 9px 9px no-repeat,
-    linear-gradient(var(--gold), var(--gold)) left center / 28px 1px no-repeat,
-    linear-gradient(var(--gold), var(--gold)) right center / 28px 1px no-repeat;
-  opacity:.8;
-}
 .s1-verse p {
   margin:0; font-family:var(--f-body); font-style:italic;
   font-size:clamp(13.5px,3.75vw,15.5px); line-height:1.42; color:var(--cream);
@@ -585,8 +575,8 @@ body.is-locked { overflow:hidden; height:100svh; }
   .s1-head { padding-top:calc(env(safe-area-inset-top) + 13vw + 4px); }
   .s1-quote { padding-bottom:calc(env(safe-area-inset-bottom) + 46px); }
   .s1-logo { height:44px; }
-  .s1-basmalah { font-size:21px; margin-top:6px; }
-  .s1-salam { font-size:9.5px; letter-spacing:.1em; }
+  .s1-basmalah { font-size:21px; margin-top:14px; }
+  .s1-salam { font-size:9.5px; letter-spacing:.1em; margin-top:8px; }
   .s1-verse { padding:11px 16px 10px; }
   .s1-verse p { font-size:13px; line-height:1.36; }
   .s1-verse cite { margin-top:5px; font-size:9.5px; }
