@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Mawar mata angin garis emas (Section 6). -->
+  <g fill="none" stroke="#C9A96E">
+    <circle cx="60" cy="60" r="55" stroke-width="1.6"/>
+    <circle cx="60" cy="60" r="47" stroke-width=".9"/>
+    <circle cx="60" cy="60" r="20" stroke-width=".9"/>
+    <path d="M60 5v8M60 107v8M5 60h8M107 60h8" stroke-width="1.6"/>
+    <path d="M21 21l5 5M94 94l5 5M99 21l-5 5M26 94l-5 5" stroke-width="1"/>
+  </g>
+  <!-- titik arah sekunder (diagonal) -->
+  <g fill="#C9A96E">
+    <path d="M60 60L83 37 66 60Z"/><path d="M60 60L83 83 60 66Z"/>
+    <path d="M60 60L37 83 54 60Z"/><path d="M60 60L37 37 60 54Z"/>
+  </g>
+  <g fill="#E2C88F">
+    <path d="M60 60L83 37 60 54Z"/><path d="M60 60L83 83 66 60Z"/>
+    <path d="M60 60L37 83 60 66Z"/><path d="M60 60L37 37 54 60Z"/>
+  </g>
+  <!-- titik arah utama -->
+  <g fill="#C9A96E">
+    <path d="M60 10L67 60H53Z"/><path d="M60 110L53 60H67Z"/>
+    <path d="M10 60L60 53V67Z"/><path d="M110 60L60 67V53Z"/>
+  </g>
+  <g fill="#F5EEDC">
+    <path d="M60 10L67 60H60Z"/><path d="M60 110L53 60H60Z"/>
+    <path d="M10 60L60 53V60Z"/><path d="M110 60L60 67V60Z"/>
+  </g>
+  <circle cx="60" cy="60" r="4.5" fill="#1D2F52" stroke="#C9A96E" stroke-width="1.4"/>
+  <path d="M56 0h8l-4 4Z" fill="#C9A96E"/>
+</svg>

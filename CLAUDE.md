@@ -5,8 +5,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Project state
 
 A one-page digital wedding invitation for Nunu & Aldi (19 December 2026, Palopo), themed
-around a Bugis *pinisi* voyage ("Satu Pelayaran"), built section by section. Section 0
-(Cover) and Section 1 (Laut yang Hidup) are done; Section 2 onward is not built yet.
+around a Bugis *pinisi* voyage ("Satu Pelayaran"), built section by section. All sections
+(0–9) exist; Sections 3 (Kisah) and 8 (Hadiah) stay hidden until the couple's data is in `CONFIG`.
 
 The full, authoritative spec lives in
 [prompt-undangan-pinisi.md](prompt-undangan-pinisi.md).
@@ -50,7 +50,7 @@ is the image optimizer you must create as the first task:
 - **One CONFIG object** at the top of `script.js` holds all data AND all asset paths
   (`CONFIG.assets`). All other code reads paths only from `CONFIG.assets`, so swapping an
   asset is a one-line change. Never hardcode asset paths elsewhere.
-- **Only Section 1 may have continuous/looping animation**, driven by a single
+- **Only the Cover and Section 1 may have continuous/looping animation**, driven by a single
   `requestAnimationFrame` loop that stops when Section 1 scrolls out of view and resumes when
   it returns. Every other section is static except a one-time fade+translateY reveal via
   `IntersectionObserver`. Animate `transform`/`opacity` only. Honor `prefers-reduced-motion`.
@@ -83,8 +83,23 @@ is the image optimizer you must create as the first task:
   stops while Section 1 is off screen. Waves extend 24px below the edge so parallax never
   opens a gap. Texts come from `CONFIG.s1`; the Basmalah font is an Amiri subset whose
   `text=` parameter in `index.html` must be regenerated if the Basmalah string changes.
-- `latar1.png` (dock scene) is optimized to `dock-bg.webp` with a dawn `tone` grade and kept
-  in `CONFIG.assets.dockBg` for Section 4; it is not used in Section 1.
+- **Sections 2–9 are a normal scrolling page** (owner's decision, revised spec BAGIAN 2) over
+  four background zones in `index.html`: `.zone-a` `bg-pesisir` (S2–3), `.zone-b` `bg-dermaga`
+  (S4–5), `.zone-c` `bg-sunset` (S6–7), `.zone-d` plain CSS night sky (S8–9). Each zone has a
+  sticky `.zone-bg` 124svh tall with a faded top 24svh, stuck at `top:-24svh`, and zones overlap
+  by 24svh: the next background slides up over the previous one like a comic panel, and the
+  faded strip is off screen once stuck. This needs `#app { overflow:clip }` — `overflow:hidden`
+  makes `#app` a scroll container and silently breaks sticky. Section themes come from front
+  assets (houses + couple in S2, lighthouse + compass in S6, chest in S8), not extra backgrounds.
+  Text nodes are filled from `CONFIG` via `data-text="bride.nama"` paths; optional sections
+  and their menu items are hidden while their data is empty.
+- **Floating menu** `#fnav` (bottom centre) appears when the opening finishes (`showNav()` in
+  `finish()`); items map to sections by `data-to` ↔ `data-nav` (Section 4 counts as Acara, the
+  closing section has no item). The music button sits above it. The countdown only ticks while
+  Section 5 is visible.
+- `latar1.png` was replaced by `latardermaga.png`. `tools/optimize.mjs` has a `recolor` option
+  (pulls pixels darker than `maxLum` inside a fractional box toward a colour), used to turn a
+  pasted black slab under the house in `latar-pesisir.png` into grass shadow.
 - **The Cover deliberately diverges from the spec**: no gate (arch assets are kept in
   `CONFIG.assets` for Section 9), a navy duotone backdrop (`cover-bg-navy.webp`, made by the
   `duotone` option in `tools/optimize.mjs`), a gold NA logo with a pulsing halo, `motif-border`

@@ -144,358 +144,179 @@ di dalamnya, ATAU latar ivory semi-transparan untuk kartu di atas area terang.
 Radius 14px, ornament-corner di sudut. motif-border.webp dipakai sebagai pita
 pembatas antar section (background-repeat: repeat-x) dan di tepi atas/bawah kartu penting.
 
-=== ATURAN PERFORMA (WAJIB) ===
-1. ANIMASI BERGERAK HANYA DI SECTION 1. Section lain diam, hanya efek muncul pelan
-   (fade + translateY 16px, 600ms) via IntersectionObserver, sekali saja.
-2. Animasi hanya memakai transform dan opacity.
-3. Section 1 memakai satu loop requestAnimationFrame yang BERHENTI saat section 1 keluar
+=== ATURAN PERFORMA (WAJIB) — revisi 28 Okt 2026 ===
+1. GERAK TERUS-MENERUS HANYA DI COVER & SECTION 1 (keputusan pemilik). Section 2–9 adalah
+   halaman web biasa: diam, hanya efek muncul pelan (fade + translateY 16px, 600ms) via
+   IntersectionObserver, sekali saja. Semua gerak berhenti saat bagiannya tak terlihat.
+2. Animasi hanya memakai transform dan opacity (termasuk properti translate/scale/rotate).
+3. Section 1 memakai satu loop requestAnimationFrame yang BERHENTI saat Section 1 keluar
    layar, dan jalan lagi saat terlihat.
 4. Hormati prefers-reduced-motion.
-5. Semua gambar di bawah Cover: loading="lazy", decoding="async", width/height eksplisit.
-6. Preload hanya aset Cover: cover-bg.webp, arch-frame.webp, arch-fill.webp,
-   monogram-na.webp, flora-corner.svg, font Pinyon Script + Cinzel.
-7. Langit, gradasi, matahari, bintang, sorot cahaya, tekstur kayu: CSS, bukan gambar.
-8. Pakai ulang file yang sama di beberapa section (cache browser), jangan membuat
-   versi baru tanpa perlu.
-9. Target: muatan awal < 500 KB, total di luar foto < 1,5 MB,
-   Lighthouse Mobile Performance ≥ 90.
-10. Tidak ada library tambahan di halaman. Simpan gambar story memakai Canvas API bawaan.
+5. Semua gambar di bawah Cover: dimuat setelah halaman selesai (data-defer) atau
+   loading="lazy", decoding="async", width/height eksplisit.
+6. Preload hanya aset Cover + font Pinyon Script & Cinzel.
+7. Langit, gradasi, matahari, bintang, sorot cahaya, latar polos: CSS, bukan gambar.
+8. Pakai ulang file yang sama di beberapa section (cache browser).
+9. Target: muatan awal < 500 KB, total di luar foto < 1,5 MB, Lighthouse Mobile ≥ 90.
+10. Tidak ada library tambahan di halaman.
 
 === PERILAKU UMUM ===
 - Saat dibuka hanya Cover yang tampil, scroll dikunci.
-- Tombol "Naik ke Kapal": (a) membuka kunci scroll, (b) meminta izin DeviceOrientation
-  (iOS, dari ketukan), (c) memutar musik bila ada, (d) scroll halus ke Section 1.
-- Tombol musik mengambang di kanan bawah, muncul setelah undangan dibuka.
+- Tombol "Buka Undangan": meminta izin DeviceOrientation (iOS) dan memutar musik LANGSUNG
+  di ketukan, lalu transisi sinematik ke Section 1; scroll dibuka setelah salam tampil.
+- Lanjut ke section berikutnya cukup dengan scroll biasa. Menu mengambang (lihat BAGIAN 2)
+  untuk lompat cepat antar-section.
+- Tombol musik mengambang, muncul setelah undangan dibuka (hanya bila file musik ada).
 - Semua teks Bahasa Indonesia. Alt text untuk gambar konten, aria-hidden untuk dekorasi,
   kontras memadai, tombol minimal 44×44px.
-
-Kerjakan bertahap. Langkah pertama: skrip optimasi lalu jalankan, kemudian struktur dasar
-(HTML, CSS variables, font, CONFIG + CONFIG.assets, kunci scroll, pita motif-border,
-gaya kartu, sprite ikon, paper-tile) dan Cover. Aset buatanmu yang lain dibuat saat
-section yang membutuhkannya dikerjakan. Saya akan mengirim prompt section berikutnya
-satu per satu.
+- Section yang datanya kosong (Kisah, Hadiah) tidak ditampilkan, begitu juga item menunya.
 ```
 
 ---
 
-## BAGIAN 2 — PROMPT PER SECTION
+## BAGIAN 2 — RENCANA PER SECTION (revisi 28 Okt 2026)
 
-Kalau ingin menegaskan, tambahkan kalimat ini di awal setiap prompt section:
+Rencana awal sudah banyak disesuaikan bersama pemilik. Bagian ini adalah acuan yang berlaku.
 
-```
-Aset yang dibutuhkan section ini dan belum ada, buat dulu sesuai ATURAN MEMBUAT ASET,
-daftarkan di CONFIG.assets, lalu kerjakan section-nya.
-```
+### ✅ SECTION 0 — Cover (sudah dibangun)
+Latar latar0 duotone navy; tanpa gerbang. Bingkai aset pemilik: kelapa, buket biru-emas,
+tangkai biru, daun; pita sabbe tegak (motif-border); pinisi terayun; logo NA emas; nama tamu
+di kartu tiket ("Kepada Yth." + nama + "Mohon maaf apabila ada kesalahan penulisan nama /
+gelar"); tombol "Buka Undangan". Tombol membuka transisi sinematik: tulisan & tumbuhan keluar,
+kamera mendorong, letterbox, kapal berlayar ke kiri, layar meredup ke gelap → Section 1.
 
----
-
-### SECTION 0 — Gerbang Dermaga (Cover / Buka Undangan)
-
-**Aset:** `cover-bg.webp` ✅ · `arch-frame.webp` ✅ · `arch-fill.webp` ✅ · `monogram-na.webp` ✅ · `motif-border.webp` ✅ · `flora-corner.svg` 🛠 · `icons.svg` 🛠
-*(✅ = dari kamu, 🛠 = dibuat Claude)*
-
-```
-Buat SECTION 0: COVER "Gerbang Dermaga". Ikuti tata letak referensi-section0.png.
-- Tinggi 100svh. Latar cover-bg.webp (object-fit: cover).
-- Overlay gradasi navy di atas latar: navy-900 85% di atas → navy 55% di tengah →
-  transparan di area pasir (±70%), supaya langit menjadi malam-fajar biru tua seperti
-  referensi, sementara laut dan pasir tetap terang.
-- GERBANG: arch-fill.webp (opacity 0.85) di belakang, arch-frame.webp emas di depan,
-  ditumpuk tepat di posisi yang sama. Lebar ±72% layar, posisi ±15–65% tinggi layar.
-  Di dalam lengkung gerbang:
-    "The Wedding Of" (Pinyon Script kecil, krem)
-    "Nunu & Aldi" (Pinyon Script besar, emas; "&" lebih kecil)
-    "19 · 12 · 2026" (Cinzel, krem, letter-spacing 0.3em)
-- FLORA: flora-corner.svg di kiri bawah dan cerminannya (scaleX(-1)) di kanan bawah,
-  menutupi kaki gerbang seperti di referensi.
-- KARTU PENUMPANG (di area pasir, ±68–80%, lebar 80%, di antara flora):
-  kartu kaca kecil berbentuk tiket: background rgba(251,247,236,0.7),
-  backdrop-filter: blur(10px), radius 12px, motif-border.webp tipis di tepi atas & bawah,
-  lekukan sobekan setengah lingkaran di kiri & kanan (CSS mask radial-gradient).
-  Isi: "TIKET PELAYARAN · PINISI NA" (Cinzel sangat kecil, navy),
-  "Kepada Yth. Bapak/Ibu/Saudara/i", NAMA TAMU dari URL
-  (Cormorant 600, navy, auto-shrink bila panjang, maks 2 baris).
-- Tombol "Naik ke Kapal" (±82–87%): pill emas, teks navy Cinzel, ikon jangkar.
-  Di bawahnya tautan kecil "Simpan untuk Story".
-- SIMPAN UNTUK STORY: gambar 1080×1920 dengan Canvas API berisi latar, overlay, gerbang,
-  teks, flora, dan kartu penumpang dengan nama tamu, TANPA tombol. Tunggu
-  document.fonts.ready. Unduh sebagai "undangan-nunu-aldi.png".
-- Kunci scroll sampai tombol ditekan.
-```
+### ✅ SECTION 1 — Laut yang Hidup (sudah dibangun)
+Lapisan laut fajar: langit CSS, latar0 blur, matahari terbit, awan, camar, 3 ombak, pinisi
+(masuk dari kanan), tirai lipa' sabbe dari sudut atas; logo NA + Bismillah + salam di atas
+kapal; QS Ar-Rum 21 muncul terakhir; petunjuk "Gulir ke bawah". Intro sinematik sekali.
 
 ---
 
-### SECTION 1 — Laut yang Hidup (Pembuka) 🎞 *satu-satunya yang bergerak*
+### PRINSIP SECTION 2–9: web normal, latar bersambung seperti komik
+- Konten discroll seperti halaman web biasa; tinggi section mengikuti isinya.
+- Latar TIDAK berganti per section. Sepanjang Section 2–9 hanya ada 4 zona latar (3 gambar
+  + 1 polos buatan Claude), urut waktu dalam satu hari pelayaran:
 
-**Aset:** `cover-bg-soft.webp` ✅ · `pinisi-side.webp` ✅ · `wave-back/mid/front.svg` 🛠 · `flora-corner.svg` 🛠 · `gull.svg` 🛠
+  | Zona | Latar | Suasana | Section |
+  |---|---|---|---|
+  | A | latar-pesisir.png | pagi di pesisir | 2 Mempelai · 3 Kisah |
+  | B | latardermaga.png | siang di dermaga | 4 Satu Kapal · 5 Acara |
+  | C | latar-sunset.png | senja di laut | 6 Lokasi · 7 Galeri |
+  | D | polos (CSS) | malam berbintang + pola sabbe samar | 8 Hadiah · 9 Penutup |
 
-```
-Buat SECTION 1: "Laut yang Hidup", tinggi 100svh.
-Lapisan parallax (belakang → depan) dengan faktor geser maksimum:
-  L0 langit CSS fajar: navy-900 → navy-600 → krem keemasan di cakrawala. Faktor 0.
-  L1 cover-bg-soft.webp (object-position: center 35%), overlay navy tipis di bagian
-     langit. Faktor 4px.
-  L2 wave-back.svg. Faktor 8px.
-  L3 pinisi-side.webp di tengah, lebar ±70%, bagian bawah lambung tertutup L4.
-     Letakkan kapal di depan area cakrawala yang terang supaya layar navy-nya kontras
-     dengan latar. Faktor 12px + rotasi.
-  L4 wave-mid.svg. Faktor 16px.
-  L5 wave-front.svg. Faktor 22px.
-  L6 flora-corner.svg kiri & kanan bawah (versi kecil). Faktor 26px.
-  Dua gull.svg diam di langit.
-Gerakan:
-- Ayunan otomatis kapal: translateY ±6px dan rotate ±2°, siklus ±5 detik.
-- Ombak: translateX pelan berulang (tile mulus), kecepatan berbeda tiap lapis.
-- Gyro: DeviceOrientation (gamma, beta) dinormalisasi ke -1..1, dihaluskan lerp 0.08,
-  diterapkan sesuai faktor. Kapal miring tambahan ±4° mengikuti gamma.
-- Fallback desktop / izin ditolak: posisi pointer. Ayunan otomatis tetap jalan.
-- Clamp semua nilai. Hentikan loop saat tidak terlihat. Matikan bila reduced-motion.
-Konten (kartu navy transparan tipis di area langit):
-- Basmalah (Arab, emas)
-- "Assalamu'alaikum Warahmatullahi Wabarakatuh" (Cinzel kecil, emas)
-- QS. Ar-Rum: 21 terjemahan Indonesia (Cormorant italic, krem) + sumber.
-```
+- Cara kerja (CSS sticky, tanpa JS): tiap zona punya panel latar `position: sticky; top: 0;
+  height: 100svh`. Selama melewati section di zona itu, latar diam di tempat. Di batas zona,
+  panel latar berikutnya naik dari bawah menutupi yang lama dengan tepi atas yang memudar
+  (mask gradien), sehingga pergantiannya menyambung seperti panel komik / webtoon.
+- Latar diberi grade warna ringan agar senada dengan navy/emas, plus selaput gelap supaya
+  teks terbaca. Konten di kartu navy berbingkai emas atau kartu ivory.
+- Tema tiap section cukup dari ASET DEPAN, bukan dari latar: mis. Mempelai = rumah adat +
+  ilustrasi/foto mempelai; Lokasi = mercusuar + kompas; Hadiah = peti terbuka.
+- Di antara zona tidak perlu pita pembatas; sambungan latar sudah menjadi pemisahnya.
 
----
+### MENU MENGAMBANG (navigasi cepat)
+- Pil navigasi melayang di bawah tengah (di atas safe-area), muncul setelah transisi Cover
+  selesai. Ikon + label pendek: Pembuka · Mempelai · Kisah · Acara · Lokasi · Galeri · Hadiah
+  (item untuk section yang disembunyikan tidak tampil). Bila sempit, bisa digeser horizontal.
+- Item aktif disorot emas mengikuti section yang sedang terlihat (IntersectionObserver).
+- Ketuk → scroll halus ke section. Tinggi tombol ≥ 44px. Tombol musik berada di atas menu.
 
-### SECTION 2 — Dua Rumah Bugis (Mempelai)
+### SECTION 2 — Dari Dua Rumah (Mempelai) · Zona A
+- Judul "Dari Dua Rumah" + subjudul: "Di dua kampung, dua rumah menyalakan pelita,
+  membesarkan dua hati yang kelak bertemu."
+- Dua blok mempelai: rumah adat (house-1 / house-2) sebagai ilustrasi, ilustrasi mempelai
+  berdiri di depannya. Bila nanti ada FOTO mempelai (CONFIG.bride.foto / groom.foto), foto
+  tampil di bingkai lengkung berbingkai emas menggantikan ilustrasi.
+- Kartu navy berbingkai emas: panggilan (Pinyon Script, emas), nama lengkap, keterangan
+  (Cinzel kecil), orang tua, ikon Instagram bila diisi. Simbol "&" besar di antara blok;
+  blok pria dibalik posisinya agar dua rumah terasa berhadapan.
 
-**Aset:** `house-1.webp` ✅ · `house-2.webp` ✅ · `bride-illust.webp` ✅ · `groom-illust.webp` ✅ · `palm.svg` · `bush.svg` · `ornament-corner.svg` 🛠
+### SECTION 3 — Pulau demi Pulau (Kisah) · Zona A
+- Timeline vertikal: tiap pulau = nama, tanggal, 2–3 kalimat, foto opsional; pulau kecil
+  (island-base) + garis rute putus-putus emas; pinisi-small berlabuh di titik terakhir.
+- CONFIG.kisah kosong → section & item menu disembunyikan.
 
-```
-Buat SECTION 2: "Dari Dua Rumah" (profil mempelai). Ilustrasi diam.
-- Latar gradasi CSS senja (navy → navy-600) dengan paper-tile tipis (opacity 0.06).
-- Pita motif-border di atas section.
-- Judul "Dari Dua Rumah" (Cinzel) + subjudul:
-  "Di dua kampung, dua rumah menyalakan pelita, membesarkan dua hati yang kelak bertemu."
-- Blok mempelai wanita: house-1.webp sebagai latar ilustrasi, bride-illust.webp berdiri
-  di depan tangga rumah (sedikit tumpang tindih, ditambah bayangan elips lembut di kaki).
-  Di bawahnya kartu navy berbingkai emas: "Nunu" (Pinyon Script, emas),
-  nama lengkap (Cormorant 600, krem), "Putri Pertama dari" (Cinzel kecil, emas),
-  nama orang tua (Cormorant, krem), ikon Instagram bila diisi.
-- Simbol "&" besar (Pinyon Script, emas) di antara kedua blok.
-- Blok mempelai pria: sama, dengan house-2.webp dan groom-illust.webp, posisi dibalik
-  (ilustrasi di sisi berlawanan) supaya terasa dua rumah berhadapan.
-- palm.svg dan bush.svg kecil di kaki rumah.
-- Penutup section: dua jalan setapak (SVG inline sederhana) dari kedua rumah menyatu
-  ke tengah bawah menuju laut.
-- Efek: fade-in per blok saat masuk layar.
-```
+### SECTION 4 — Satu Kapal, Satu Tujuan · Zona B
+- pinisi-front.webp sebagai aset tema. Kartu ivory: judul, doa "Baarakallahu laka wa
+  baaraka 'alaika wa jama'a bainakumaa fii khair" (italic) + terjemahan, lalu "Di atas satu
+  kapal, kami belajar menjadi nakhoda dan juru mudi yang saling melengkapi."
 
----
+### SECTION 5 — Layar Terkembang (Acara) · Zona B
+- Pembuka "Dengan memohon rahmat dan ridho Allah SWT, …"; tanggal besar gaya undangan fisik
+  (Sabtu · 19 · Desember 2026); kartu acara dari CONFIG.acara (pill emas + jam);
+  hitung mundur (setInterval hanya saat terlihat; setelah lewat: "Kapal telah berlayar");
+  tombol "Simpan ke Kalender" (.ics dari Blob). Aset tema: pinisi-angle + sailboat-mini.
 
-### SECTION 3 — Pulau demi Pulau (Our Story)
+### SECTION 6 — Ikuti Cahaya (Lokasi) · Zona C
+- Aset tema: mercusuar (lighthouse) + kompas, buatan Claude (bisa diganti aset pemilik).
+- Kartu lokasi: Gedung SCC, Saodanrae Convention Center, Jl. Jenderal Ahmad Yani, Palopo,
+  "Akad 09.00 · Resepsi 11.00 WITA", tombol "Buka Peta" (CONFIG.tempat.mapsUrl; bila kosong,
+  pencarian Google Maps berdasarkan nama & alamat). Tanpa iframe peta.
 
-**Aset:** `paper-tile.svg` · `island-base.svg` · `palm.svg` · `bush.svg` · `cloud.svg` · `compass.svg` · `pinisi-small.svg` (semua 🛠) · foto kisah (opsional, belum ada)
+### SECTION 7 — Catatan Sang Nakhoda (Galeri) · Zona C
+- Ada foto: grid 2 kolom bingkai polaroid (rotasi tetap ±2°), thumbnail lazy, lightbox
+  buatan sendiri (geser, tutup, Esc). Kosong: satu polaroid monogram + "Galeri menyusul".
 
-```
-Buat SECTION 3: "Pulau demi Pulau" (our story). Ilustrasi diam.
-- Latar peta laut kuno: warna cream + paper-tile berulang. compass.svg di kanan atas
-  (opacity 0.6). Garis-garis lintang tipis emas sangat samar (CSS).
-- Judul "Pulau demi Pulau" + subjudul:
-  "Sebelum berlayar bersama, ada perjalanan yang mempertemukan kami."
-- Timeline vertikal zig-zag. Tiap item = satu pulau (island-base.svg + variasi palm/bush),
-  dihubungkan garis rute putus-putus emas (SVG path inline, stroke-dasharray), DIAM.
-- Tiap pulau: nama pulau (Cinzel, navy), tanggal kecil, 2–3 kalimat cerita (Cormorant).
-  Foto bulat kecil hanya bila diisi di CONFIG.
-  Contoh babak: Pulau Pertemuan, Pulau Mengenal, Pulau Badai (cloud.svg gelap,
-  opsional), Pulau Ikrar (mappettuada), Dermaga (menuju akad).
-- pinisi-small.svg berlabuh di titik Dermaga.
-- Tiap pulau fade-in sendiri.
-```
+### SECTION 8 — Bekal Pelayaran (Hadiah) · Zona D
+- Peti terbuka (chest-open) + tombol "Buka Peti" → rekening (bank, nomor, atas nama, Salin
+  + toast) dan alamat kado. Kosong → section & item menu disembunyikan.
 
----
+### SECTION 9 — Laut Lepas (Penutup) · Zona D
+- Malam berbintang (CSS), pinisi kecil di cakrawala menjauh, logo NA.
+- "Pura babbara' sompekku, pura tangkisi' golikku, ulebbirenngi telleng-é natowalié." +
+  terjemahan + "SEKALI LAYAR TERKEMBANG, SURUT KITA BERPANTANG".
+- Ucapan terima kasih + "Wassalamu'alaikum …" + "Nunu & Aldi". Tombol "Kirim Doa via
+  WhatsApp" bila CONFIG.whatsappUcapan diisi. Footer "Kami yang berbahagia, keluarga besar
+  kedua mempelai".
 
-### SECTION 4 — Menaiki Kapal (Makna Pernikahan)
-
-**Aset:** `pinisi-front.webp` ✅ · `bride-illust.webp` ✅ · `groom-illust.webp` ✅ (dipakai ulang) · `dock.svg` 🛠 · `wave-*.svg` 🛠
-
-```
-Buat SECTION 4: "Satu Kapal, Satu Tujuan". Ilustrasi diam.
-- Latar gradasi CSS pagi (navy-600 → sea → cream), ombak wave-*.svg statis di bawah.
-- pinisi-front.webp besar di tengah belakang, seolah kapal bersandar menghadap tamu.
-- dock.svg (titian kayu) dari bawah layar menuju kapal.
-- bride-illust.webp dan groom-illust.webp dipakai ulang dalam ukuran kecil (±22% lebar
-  layar), berdiri berdampingan di atas titian, menghadap tamu. Tanpa file baru.
-- Kartu teks di atas, baris demi baris fade-in bertahap 150ms (sekali):
-  Judul "Satu Kapal, Satu Tujuan"
-  "Baarakallahu laka wa baaraka 'alaika wa jama'a bainakumaa fii khair" (italic) +
-  terjemahan, lalu:
-  "Di atas satu kapal, kami belajar menjadi nakhoda dan juru mudi yang saling melengkapi."
-```
+### PENGECEKAN AKHIR
+- Hanya Cover & Section 1 yang bergerak terus; gerak berhenti saat tak terlihat.
+- Gambar di bawah Cover dimuat tertunda / lazy; preload hanya aset Cover.
+- Meta OG ("The Wedding of Nunu & Aldi", "Sabtu, 19 Desember 2026 · Gedung SCC, Palopo",
+  og-image.jpg), theme-color #1D2F52, favicon monogram emas.
+- Lebar 360, 390, 430 px tanpa scroll horizontal; menu tidak menutupi konten penting.
+- Laporkan muatan awal & total.
 
 ---
 
-### SECTION 5 — Layar Terkembang (Rangkaian Acara)
+## BAGIAN 3 — RINGKASAN ASET (revisi 28 Okt 2026)
 
-**Aset:** `pinisi-angle.webp` ✅ · `motif-border.webp` ✅ · `ornament-corner.svg` 🛠 · `sailboat-mini.svg` 🛠 · `icons.svg` 🛠
-
-```
-Buat SECTION 5: "Layar Terkembang" (acara). Ilustrasi diam. Gaya kartu mengikuti
-referensi-undangan-fisik.png.
-- Latar navy dengan pinisi-angle.webp besar (opacity 0.2) di belakang konten.
-- Pita motif-border di atas dan bawah section.
-- Pembuka (Cormorant, krem):
-  "Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i
-   untuk menghadiri acara pernikahan putra-putri kami, yang akan diselenggarakan pada:"
-- Tanggal besar gaya undangan fisik: "Sabtu" (Pinyon Script) – "19" (Cinzel besar, emas)
-  – "Desember 2026" (Pinyon Script).
-- Kartu acara dari CONFIG.acara (Mappacci bila diisi, Akad Nikah, Resepsi): label nama
-  acara dalam pill emas kecil (teks navy Cinzel), jam di bawahnya (Cormorant, krem).
-  Bingkai garis emas 1px + ornament-corner.
-- Hitung mundur ke CONFIG.countdown: hari, jam, menit, detik (setInterval 1 detik, hanya
-  saat section terlihat). Setelah lewat: "Kapal telah berlayar".
-- Tombol "Simpan ke Kalender": file .ics dari Blob untuk semua acara.
-- Dua sailboat-mini.svg sebagai aksen di tepi seperti undangan fisik.
-- Kartu fade-in bergantian.
-```
-
----
-
-### SECTION 6 — Mercusuar (Lokasi)
-
-**Aset:** `lighthouse.svg` · `wave-*.svg` · `palm.svg` · `compass.svg` · `icons.svg` (semua 🛠)
-
-```
-Buat SECTION 6: "Ikuti Cahaya" (lokasi). Ilustrasi diam.
-- Latar malam: gradasi CSS navy-900 → navy, bintang dari radial-gradient CSS.
-- lighthouse.svg di kiri bawah, ombak statis, palm.svg kecil.
-- Sorot cahaya: kerucut CSS (linear/conic-gradient emas transparan) dari lampu mercusuar
-  ke kartu lokasi. DIAM.
-- Judul "Ikuti Cahaya" + subjudul:
-  "Seperti mercusuar menuntun kapal ke dermaga, semoga langkah Anda dimudahkan menuju kami."
-- Satu kartu lokasi (akad & resepsi di tempat yang sama):
-  "Gedung SCC" (Cinzel, emas), "Saodanrae Convention Center" (Cormorant, krem),
-  "Jl. Jenderal Ahmad Yani, Palopo", baris kecil "Akad 09.00 · Resepsi 11.00 WITA",
-  tombol "Buka Peta" (CONFIG.mapsUrl, target _blank).
-  JANGAN memakai iframe Google Maps.
-```
-
----
-
-### SECTION 7 — Catatan Sang Nakhoda (Galeri)
-
-**Aset:** foto galeri (belum ada) · `monogram-na.webp` ✅ · `flower-small.svg` 🛠
-
-```
-Buat SECTION 7: "Catatan Sang Nakhoda" (galeri).
-- Latar tekstur kayu dek (repeating-linear-gradient CSS warna wood) + overlay navy 40%.
-- Judul + subjudul: "Kenangan yang kami bawa dalam pelayaran ini."
-- Bila CONFIG.galeri berisi foto: grid 2 kolom bingkai polaroid (latar ivory, padding,
-  bayangan tipis, rotasi tetap acak ±2°). Thumbnail lazy. Klik membuka lightbox buatan
-  sendiri: foto besar dimuat saat dibuka, tutup, geser kiri/kanan (swipe), Esc.
-- Bila kosong: satu kartu polaroid berisi monogram-na.webp dan teks "Galeri menyusul".
-- Skrip optimasi juga harus mendukung foto galeri: gallery-NN.webp (lebar 1200, ≤180KB)
-  dan gallery-NN-thumb.webp (lebar 400, ≤35KB).
-```
-
----
-
-### SECTION 8 — Bekal Pelayaran (Hadiah)
-
-**Aset:** `chest-open.svg` 🛠 · `paper-tile.svg` 🛠 · `icons.svg` 🛠
-
-```
-Buat SECTION 8: "Bekal Pelayaran" (hadiah). Ilustrasi diam.
-- Judul + subjudul: "Doa restu Anda adalah bekal terbaik bagi pelayaran kami. Namun bila
-  ingin memberi tanda kasih, dapat melalui:"
-- chest-open.svg di atas kartu. Tombol "Buka Peti" menampilkan daftar rekening
-  (transisi opacity/transform): bank, nomor, atas nama, tombol "Salin"
-  (navigator.clipboard) + toast "Nomor tersalin". Alamat kirim kado + tombol salin.
-- Kartu ivory dengan paper-tile.
-```
-
----
-
-### SECTION 9 — Laut Lepas (Penutup)
-
-**Aset (semua dipakai ulang, tanpa file baru):** `cover-bg-soft.webp` · `arch-frame.webp` · `arch-fill.webp` · `pinisi-side.webp` · `flora-corner.svg` · `wave-*.svg` · `gull.svg` · `monogram-na.webp` · `motif-border.webp`
-
-```
-Buat SECTION 9: "Laut Lepas" (penutup), tinggi 100svh. Ilustrasi diam.
-- Latar cover-bg-soft.webp dengan overlay matahari terbit (navy di atas → peach lembut →
-  emas di cakrawala), ombak statis.
-- pinisi-side.webp dipakai ulang sangat kecil (±18% lebar) di cakrawala, seolah kapal
-  telah berlayar jauh. Dua gull.svg.
-- Gerbang arch-fill + arch-frame dipakai ulang sebagai bingkai teks penutup (menggemakan
-  Cover). Di dalamnya:
-  "Pura babbara' sompekku, pura tangkisi' golikku,
-   ulebbirenngi telleng-é natowalié."   (Cormorant italic, emas)
-  "Layarku telah terkembang, kemudiku telah terpasang,
-   lebih baik tenggelam daripada kembali."   (krem)
-  "SEKALI LAYAR TERKEMBANG, SURUT KITA BERPANTANG"   (Cinzel, emas)
-- Di bawah gerbang:
-  "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i
-   berkenan hadir dan memberikan doa restu."
-  "Wassalamu'alaikum Warahmatullahi Wabarakatuh" (Cinzel, emas)
-  "Nunu & Aldi" (Pinyon Script) + monogram-na.webp
-- flora-corner kiri & kanan bawah, pita motif-border paling bawah.
-- Tombol kecil "Kirim Doa via WhatsApp" (hanya bila CONFIG.whatsappUcapan diisi):
-  membuka https://wa.me/<nomor>?text=<pesan> dengan pesan awal
-  "Assalamu'alaikum, saya [nama tamu dari URL] ingin menyampaikan doa untuk
-   Nunu & Aldi: " (di-encode dengan encodeURIComponent). Tanpa form, tanpa backend.
-- Footer kecil: "Kami yang berbahagia, keluarga besar kedua mempelai".
-```
-
----
-
-### PROMPT PENUTUP — Optimasi & Pengecekan
-
-```
-Lakukan pengecekan akhir:
-1. Hanya Section 1 yang beranimasi berulang, dan loop berhenti saat tidak terlihat.
-2. Semua <img> di bawah Cover: loading="lazy", decoding="async", width/height.
-3. Preload hanya aset Cover dan dua font utama.
-4. Meta Open Graph: judul "The Wedding of Nunu & Aldi", deskripsi
-   "Sabtu, 19 Desember 2026 · Gedung SCC, Palopo", gambar og-image.jpg.
-5. Meta theme-color #1D2F52, favicon dari monogram-na.
-6. Uji di lebar 360px, 390px, 430px. Tidak boleh ada scroll horizontal.
-7. Pastikan /assets/source/ tidak ikut di-deploy.
-8. Laporkan total ukuran halaman (muatan awal & total), daftar aset buatanmu, dan
-   saran bila melebihi target.
-```
-
----
-
-## BAGIAN 3 — RINGKASAN ASET
-
-### ✅ Sudah kamu sediakan (12 file dipakai, 2 referensi)
-| File asli | Jadi | Section |
+### ✅ Dari pemilik
+| File asli | Jadi | Dipakai di |
 |---|---|---|
-| latar0.png | cover-bg + cover-bg-soft | 0, 1, 9 |
-| frame0.png + latar-frame0.png | gerbang emas + isian navy | 0, 9 |
-| icon-mempelai-NA.png | monogram | 0, 7, 9, favicon |
-| kapal-kiri.png | pinisi tampak samping | 1, 9 |
-| kapal-serong.png | pinisi serong | 5 |
-| kapal-depan.png | pinisi tampak depan | 4 |
-| rumah-adat1.png, rumah-adat2.png | dua rumah | 2 |
-| mempelai_wanita.png, mempelai_pria.png | ilustrasi mempelai | 2, 4 |
-| motif-border.png | pita pembatas & tepi kartu | semua |
-| referensi-section0.png, referensi-undangan-fisik.png | acuan saja | – |
+| latar0.png | cover-bg-navy (duotone) + cover-bg-soft (blur) | Cover, Section 1 |
+| latar-pesisir.png | bg-pesisir | Zona A (Section 2–3) |
+| latardermaga.png | bg-dermaga | Zona B (Section 4–5) |
+| latar-sunset.png | bg-sunset (potongan tegak bagian tengah) | Zona C (Section 6–7) |
+| NA-emas.png | monogram-na-gold | Cover, Section 1, 9, favicon |
+| kapal-kiri / serong / depan.png | pinisi-side / angle / front | Cover, Section 1, 4, 5, 9 |
+| rumah-adat1/2.png | house-1/2 | Section 2 |
+| mempelai_wanita/pria.png | bride/groom-illust | Section 2 |
+| kumpulan-pohon-kelapa, bunga-biru-emas, tangkai-biru, daun-hijau | palm-*, bloom-*, sprig-*, leaf-* (dipotong tools/slice.mjs) | Cover |
+| motif-border.png | pita sabbe | Cover, tiket |
+| referensi-*.png | acuan saja | – |
 
-### 🛠 Dibuat Claude (SVG ringan, bisa diganti kapan saja)
-flora-corner, wave ×3, ornament-corner, flower-small, island-base, palm, bush, cloud, gull, compass, pinisi-small, sailboat-mini, dock, lighthouse, chest-open, icons, paper-tile, og-image
+### 🛠 Dibuat Claude (bisa diganti aset pemilik kapan saja)
+ombak ×3 (tools/make-waves.mjs), tirai lipa' sabbe (tools/make-sabbe.mjs), sailboat-mini,
+mercusuar, kompas, peti terbuka, pulau kecil, pinisi-small, ikon, latar malam (CSS), og-image
 
-### ⏳ Masih perlu dari kamu
-- Data: jadwal Mappacci (atau dihapus), link Google Maps, rekening/alamat kado, cerita per pulau, nomor WhatsApp untuk ucapan (opsional)
-- Foto galeri dan foto kisah (opsional; tanpa foto pun undangan tetap utuh)
-- Musik latar (opsional)
+### ⏳ Masih perlu dari pemilik
+- Data: jadwal Mappacci (atau dihapus), link Google Maps, rekening/alamat kado, cerita per
+  pulau, nomor WhatsApp untuk ucapan (opsional)
+- Foto mempelai (opsional), foto galeri & kisah (opsional), musik latar (opsional)
 
 ### Struktur Folder
 ```
-/undangan
-├── index.html
-├── style.css
-├── script.js
-├── tools/optimize.mjs        (skrip optimasi gambar)
+/
+├── index.html · style.css · script.js
+├── tools/   optimize.mjs · slice.mjs · make-waves.mjs · make-sabbe.mjs
 └── assets
-    ├── source/               (file asli kamu — TIDAK di-deploy)
-    ├── img/                  (hasil optimasi WebP)
-    ├── svg/gen/              (aset buatan Claude)
-    ├── audio/backsound.mp3   (opsional)
-    └── og-image.jpg
+    ├── source/   (file asli — TIDAK di-deploy; cut/ = potongan, dibuat ulang)
+    ├── img/      (hasil optimasi WebP — dibuat ulang)
+    ├── svg/gen/  (aset buatan Claude)
+    └── audio/backsound.mp3   (opsional)
 ```
 
 ### Catatan
-- File asli kamu totalnya ±40 MB. Setelah dioptimasi, semuanya diperkirakan hanya ±0,9–1,1 MB. Ilustrasi mempelai saja turun dari ±8 MB menjadi ±80 KB per file.
 - Ejaan peribahasa Bugis sebaiknya dicek oleh orang tua atau sesepuh sebelum undangan disebar.
+- Terjemahan QS Ar-Rum 21 sebaiknya dicocokkan dengan quran.kemenag.go.id.

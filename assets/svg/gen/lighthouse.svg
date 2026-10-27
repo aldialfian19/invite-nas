@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 260" width="120" height="260">
+  <!-- Mercusuar putih-navy di tanjung berbatu (Section 6). Lampu menyala; sorot cahaya di CSS. -->
+  <!-- batu karang -->
+  <path d="M0 260C2 238 14 226 30 228 36 216 54 214 64 222 76 212 96 214 104 228 114 230 120 244 120 260Z" fill="#1D2F52"/>
+  <path d="M8 260C12 244 22 238 34 240 42 232 56 232 62 240 74 232 92 234 98 244 108 246 114 252 116 260Z" fill="#2E4170"/>
+  <path d="M30 228C36 222 46 222 52 228" stroke="#6F8FB0" stroke-width="1.4" fill="none" opacity=".6"/>
+  <!-- menara -->
+  <path d="M40 226L48 82H72L80 226Z" fill="#F2F4F8"/>
+  <path d="M60 82H72L80 226H60Z" fill="#14213D" opacity=".12"/>
+  <path d="M46.2 112L47.2 96H72.8L73.8 112Z" fill="#2E4170"/>
+  <path d="M43.9 154L45.1 136H74.9L76.1 154Z" fill="#2E4170"/>
+  <path d="M41.5 196L42.8 178H77.2L78.5 196Z" fill="#2E4170"/>
+  <path d="M54 226V212A6 6 0 0 1 66 212V226Z" fill="#1D2F52"/>
+  <rect x="56" y="122" width="8" height="10" rx="4" fill="#1D2F52"/>
+  <!-- balkon -->
+  <rect x="40" y="74" width="40" height="8" fill="#1D2F52"/>
+  <path d="M42 74V66M50 74V66M58 74V66M66 74V66M74 74V66M78 74V66M42 66H78" stroke="#C9A96E" stroke-width="1.6"/>
+  <!-- ruang lampu -->
+  <rect x="49" y="44" width="22" height="22" fill="#FBE3A9"/>
+  <circle cx="60" cy="55" r="7" fill="#FFF8E4"/>
+  <path d="M49 44H71V66H49ZM60 44V66M49 55H71" stroke="#1D2F52" stroke-width="1.6" fill="none"/>
+  <!-- atap -->
+  <path d="M45 44H75L60 26Z" fill="#1D2F52"/>
+  <path d="M60 26L75 44H66Z" fill="#14213D" opacity=".5"/>
+  <circle cx="60" cy="23" r="3.2" fill="#C9A96E"/>
+</svg>

@@ -13,14 +13,16 @@ const CONFIG = {
     nama: "Nurul Rasyidah Ripuji Mattengnga, S.Si",
     keterangan: "Putri Pertama dari",
     orangTua: "Bapak Ir. H. Akib Simung Dg Mattengnga & Ibu Hj. Herlina Tahir Dg Talebbi' (Almh)",
-    instagram: "", // opsional
+    instagram: "", // opsional, tanpa @
+    foto: "",      // opsional: path foto → bingkai lengkung menggantikan ilustrasi
   },
   groom: {
     panggilan: "Aldi",
     nama: "Rinaldi Alfian, S.Si",
     keterangan: "Putra Kedua dari",
     orangTua: "Bapak drg. H. Alinurdin & Ibu Hj. Nuriyana, S.E",
-    instagram: "", // opsional
+    instagram: "", // opsional, tanpa @
+    foto: "",      // opsional
   },
   monogram: "NA",
 
@@ -55,7 +57,7 @@ const CONFIG = {
 
   /* ---- Konten opsional (belum diisi) ---- */
   kisah: [],   // { judulPulau, tanggal, cerita, foto? }
-  galeri: [],  // nama file foto hasil optimasi
+  galeri: [],  // path foto hasil optimasi, mis. "assets/img/galeri/01.webp"
   hadiah: [],  // { bank, nomor, atasNama }
   alamatKado: "",
   whatsappUcapan: "", // 62xxx — kosong = tombol disembunyikan
@@ -64,7 +66,10 @@ const CONFIG = {
   assets: {
     coverBg:     "assets/img/cover-bg-navy.webp",  // duotone navy; versi berwarna: cover-bg.webp
     coverBgSoft: "assets/img/cover-bg-soft.webp",
-    dockBg:      "assets/img/dock-bg.webp",        // latar1 (dermaga), grade fajar — untuk Section 4
+    // Latar zona Section 2–9 (A pesisir · B dermaga · C senja; zona D polos CSS)
+    bgPesisir:   "assets/img/bg-pesisir.webp",
+    bgDermaga:   "assets/img/bg-dermaga.webp",
+    bgSunset:    "assets/img/bg-sunset.webp",
     archFrame:   "assets/img/arch-frame.webp",
     archFill:    "assets/img/arch-fill.webp",
     monogram:    "assets/img/monogram-na-gold.webp",
@@ -89,6 +94,10 @@ const CONFIG = {
     leafBush:     "assets/img/leaf-bush.webp",
     sabbeDrape:  "assets/svg/gen/sabbe-drape.svg", // tirai lipa' sabbe Section 1 (tools/make-sabbe.mjs)
     sailboatMini:"assets/svg/gen/sailboat-mini.svg", // aksen perahu kecil, untuk Section 5
+    islandBase:  "assets/svg/gen/island-base.svg",   // penanda babak Kisah (Section 3)
+    compass:     "assets/svg/gen/compass.svg",       // Section 6
+    lighthouse:  "assets/svg/gen/lighthouse.svg",    // Section 6
+    chestOpen:   "assets/svg/gen/chest-open.svg",    // Section 8
     waveBack:    "assets/svg/gen/wave-back.svg",   // ombak Section 1 (tools/make-waves.mjs)
     waveMid:     "assets/svg/gen/wave-mid.svg",
     waveFront:   "assets/svg/gen/wave-front.svg",
@@ -248,6 +257,7 @@ function openInvitation() {
   const finish = () => {
     app.classList.remove("is-opening", "is-arriving");
     document.body.classList.remove("is-locked");
+    showNav();
     s1.focus({ preventScroll: true });            // pembaca layar ikut pindah
   };
 
@@ -361,11 +371,346 @@ function startS1() {
   S1.raf = requestAnimationFrame(tick);
 }
 
+/* ---------------------- Section 2–9: halaman biasa ----------------------- */
+// Statis: satu-satunya gerak adalah kemunculan sekali ([data-reveal]). Data diambil
+// dari CONFIG; section opsional (Kisah, Hadiah) dan item menunya disembunyikan
+// selama datanya kosong. Semua teks masuk lewat textContent.
+const el = (tag, cls, text) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+};
+const lazyImg = (src, cls, alt = "") => {
+  const img = el("img", cls);
+  img.loading = "lazy"; img.decoding = "async"; img.alt = alt; img.src = src;
+  return img;
+};
+const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("is-on");
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => t.classList.remove("is-on"), 2200);
+}
+
+function initSections() {
+  const A = CONFIG.assets;
+
+  // <… data-text="bride.nama"> → CONFIG.bride.nama
+  document.querySelectorAll("[data-text]").forEach((n) => {
+    const v = n.dataset.text.split(".").reduce((o, k) => (o ? o[k] : undefined), CONFIG);
+    if (v) n.textContent = v; else n.hidden = true;
+  });
+
+  initCouple();
+  initStory(A);
+  initEvent();
+  initCountdown();
+  initLocation();
+  initGallery();
+  initGifts();
+  initWhatsApp();
+  initReveal();
+  initNav();
+}
+
+/* Section 2 — Instagram & foto (opsional) */
+function initCouple() {
+  document.querySelectorAll(".couple").forEach((art) => {
+    const p = CONFIG[art.dataset.person];
+    const ig = $(".couple-ig", art);
+    const handle = (p.instagram || "").replace(/^@/, "").trim();
+    if (handle) {
+      ig.href = `https://instagram.com/${encodeURIComponent(handle)}`;
+      $("span", ig).textContent = "@" + handle;
+      ig.hidden = false;
+    }
+    if (p.foto) {                                 // foto asli menggantikan ilustrasi
+      const img = $(".couple-person", art);
+      delete img.dataset.defer;
+      img.src = p.foto;
+      img.alt = p.nama;
+      art.classList.add("has-photo");
+    }
+  });
+}
+
+/* Section 3 — Kisah: satu pulau per babak */
+function initStory(A) {
+  const list = CONFIG.kisah.filter((k) => k && (k.judulPulau || k.cerita));
+  if (!list.length) return;
+  const ol = $("#storyList");
+  for (const k of list) {
+    const li = el("li");
+    li.dataset.reveal = "";
+    li.append(lazyImg(A.islandBase, "island"));
+    const card = el("div", "card");
+    if (k.foto) card.append(lazyImg(k.foto, "story-photo", k.judulPulau || ""));
+    if (k.judulPulau) card.append(el("h3", null, k.judulPulau));
+    if (k.tanggal) card.append(el("time", null, k.tanggal));
+    if (k.cerita) card.append(el("p", null, k.cerita));
+    li.append(card);
+    ol.append(li);
+  }
+  $("#s3").hidden = false;
+}
+
+/* Waktu acara: "09.00 – 11.00 WITA" → [[9,0],[11,0]] */
+const clockTimes = (s) => [...(s || "").matchAll(/(\d{1,2})[.:](\d{2})/g)].map((m) => [+m[1], +m[2]]);
+const eventList = () => CONFIG.acara.filter((a) => a && a.nama && a.waktu);
+
+/* Section 5 — tanggal & daftar acara */
+function initEvent() {
+  const m = CONFIG.tanggalPanjang.match(/(\d{1,2})\s+(\S+)\s+(\d{4})/);
+  if (m) {
+    $("#dateNum").textContent = m[1];
+    const month = $("#dateMonth");
+    month.append(el("span", null, m[2]), el("small", null, m[3]));
+  }
+  const box = $("#eventList");
+  for (const a of eventList()) {
+    const row = el("div", "event");
+    row.append(el("p", "event-name", a.nama), el("p", "event-time", a.waktu));
+    box.append(row);
+  }
+  $("#btnIcs").addEventListener("click", downloadIcs);
+}
+
+/* Hitung mundur: berdetak hanya selama Section 5 terlihat */
+function initCountdown() {
+  const target = new Date(CONFIG.countdown).getTime();
+  const cells = {};
+  document.querySelectorAll("#countdown [data-cd]").forEach((b) => (cells[b.dataset.cd] = b));
+  let timer = 0;
+  const tick = () => {
+    const left = target - Date.now();
+    if (!(left > 0)) {
+      $("#countdown").hidden = true;
+      $("#cdDone").hidden = false;
+      clearInterval(timer); timer = 0;
+      return false;
+    }
+    const s = Math.floor(left / 1000);
+    cells.d.textContent = Math.floor(s / 86400);
+    cells.h.textContent = String(Math.floor(s / 3600) % 24).padStart(2, "0");
+    cells.m.textContent = String(Math.floor(s / 60) % 60).padStart(2, "0");
+    cells.s.textContent = String(s % 60).padStart(2, "0");
+    return true;
+  };
+  if (!tick()) return;
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !timer) { if (tick()) timer = setInterval(tick, 1000); }
+    else if (!e.isIntersecting && timer) { clearInterval(timer); timer = 0; }
+  }).observe($("#s5"));
+}
+
+/* Simpan ke Kalender: satu file .ics berisi semua acara */
+function downloadIcs() {
+  const [, day, offset] = CONFIG.countdown.match(/^(\d{4}-\d{2}-\d{2})T.*?([+-]\d{2}:\d{2}|Z)$/) || [];
+  if (!day) return;
+  const stamp = (h, m) => new Date(`${day}T${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:00${offset}`)
+    .toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const esc = (s) => String(s).replace(/([\;,])/g, "\\$1");
+  const t = CONFIG.tempat;
+  const where = [t.nama, t.namaPanjang, t.alamat].filter(Boolean).join(", ");
+  const names = `${CONFIG.bride.panggilan} & ${CONFIG.groom.panggilan}`;
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Satu Pelayaran//ID", "CALSCALE:GREGORIAN"];
+  eventList().forEach((a, i) => {
+    const [start, end] = clockTimes(a.waktu);
+    if (!start) return;
+    const stop = end || [start[0] + 3, start[1]];   // "… – Selesai": anggap 3 jam
+    lines.push("BEGIN:VEVENT",
+      `UID:${day}-${i}@satu-pelayaran`,
+      `DTSTAMP:${stamp(start[0], start[1])}`,
+      `DTSTART:${stamp(start[0], start[1])}`,
+      `DTEND:${stamp(stop[0], stop[1])}`,
+      `SUMMARY:${esc(`${a.nama} ${names}`)}`,
+      `LOCATION:${esc(where)}`,
+      "END:VEVENT");
+  });
+  lines.push("END:VCALENDAR");
+  const url = URL.createObjectURL(new Blob([lines.join("\r\n")], { type: "text/calendar" }));
+  const a = el("a");
+  a.href = url; a.download = "pernikahan-nunu-aldi.ics";
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+/* Section 6 — tautan peta & jam mulai */
+function initLocation() {
+  const t = CONFIG.tempat;
+  const query = [t.namaPanjang || t.nama, t.alamat].filter(Boolean).join(", ");
+  $("#btnMaps").href = t.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+  const first = eventList()[0];
+  const start = first && clockTimes(first.waktu)[0];
+  const hhmm = start ? `${String(start[0]).padStart(2, "0")}.${String(start[1]).padStart(2, "0")} WITA` : "";
+  $("#locTime").textContent = [CONFIG.tanggalPanjang, hhmm && "mulai " + hhmm].filter(Boolean).join(" · ");
+}
+
+/* Section 7 — galeri polaroid + lightbox (geser, panah, Esc) */
+function initGallery() {
+  const photos = CONFIG.galeri.filter(Boolean);
+  if (!photos.length) return;
+  const grid = $("#gallery");
+  photos.forEach((src, i) => {
+    const b = el("button");
+    b.type = "button";
+    b.setAttribute("aria-label", `Buka foto ${i + 1}`);
+    b.dataset.reveal = "";
+    b.append(lazyImg(src, null));
+    b.addEventListener("click", () => openLightbox(i));
+    grid.append(b);
+  });
+  grid.hidden = false;
+  $("#galleryEmpty").hidden = true;
+
+  const lb = $("#lightbox"), img = $("#lbImg");
+  let idx = 0, opener = null, x0 = null;
+  const show = (i) => { idx = (i + photos.length) % photos.length; img.src = photos[idx]; img.alt = `Foto ${idx + 1} dari ${photos.length}`; };
+  function openLightbox(i) {
+    opener = document.activeElement;
+    show(i);
+    lb.hidden = false;
+    document.body.classList.add("is-locked");
+    $("#lbClose").focus();
+  }
+  const close = () => {
+    lb.hidden = true;
+    document.body.classList.remove("is-locked");
+    if (opener) opener.focus();
+  };
+  $("#lbClose").addEventListener("click", close);
+  $("#lbPrev").addEventListener("click", () => show(idx - 1));
+  $("#lbNext").addEventListener("click", () => show(idx + 1));
+  lb.addEventListener("click", (e) => { if (e.target === lb) close(); });
+  document.addEventListener("keydown", (e) => {
+    if (lb.hidden) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowLeft") show(idx - 1);
+    else if (e.key === "ArrowRight") show(idx + 1);
+  });
+  lb.addEventListener("pointerdown", (e) => { x0 = e.clientX; });
+  lb.addEventListener("pointerup", (e) => {
+    if (x0 == null) return;
+    const dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) show(idx + (dx < 0 ? 1 : -1));
+  });
+}
+
+/* Section 8 — peti hadiah: rekening + alamat kado, tombol salin */
+function initGifts() {
+  const gifts = CONFIG.hadiah.filter((g) => g && g.nomor);
+  if (!gifts.length && !CONFIG.alamatKado) return;
+  const box = $("#giftList");
+  const copyBtn = (text, label) => {
+    const b = el("button", "btn-copy");
+    b.type = "button";
+    b.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg>'; // ikon statis, bukan data
+    b.append(el("span", null, label));
+    b.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(text); toast("Tersalin"); }
+      catch { toast("Gagal menyalin, salin manual ya"); }
+    });
+    return b;
+  };
+  for (const g of gifts) {
+    const row = el("div", "gift");
+    row.append(el("p", "gift-bank", g.bank || ""), el("p", "gift-no", g.nomor), el("p", "gift-name", g.atasNama ? "a.n. " + g.atasNama : ""));
+    row.append(copyBtn(g.nomor.replace(/\s/g, ""), "Salin Nomor"));
+    box.append(row);
+  }
+  if (CONFIG.alamatKado) {
+    const row = el("div", "gift");
+    row.append(el("p", "gift-bank", "Kirim Kado"), el("p", "gift-name", CONFIG.alamatKado));
+    row.append(copyBtn(CONFIG.alamatKado, "Salin Alamat"));
+    box.append(row);
+  }
+  const btn = $("#btnChest");
+  btn.addEventListener("click", () => {
+    const open = box.hidden;
+    box.hidden = !open;
+    btn.setAttribute("aria-expanded", String(open));
+    $("span", btn).textContent = open ? "Tutup Peti" : "Buka Peti";
+  });
+  $("#s8").hidden = false;
+}
+
+/* Section 9 — kirim doa lewat WhatsApp, menyertakan nama tamu */
+function initWhatsApp() {
+  const num = (CONFIG.whatsappUcapan || "").replace(/\D/g, "");
+  if (!num) return;
+  const from = guestName === "Tamu Undangan" ? "" : `, saya ${guestName}`;
+  const msg = `Assalamu'alaikum${from}. Selamat menempuh hidup baru, ${CONFIG.bride.panggilan} & ${CONFIG.groom.panggilan}! Semoga pelayaran kalian selalu diberkahi Allah SWT.`;
+  const a = $("#btnWa");
+  a.href = `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+  a.hidden = false;
+}
+
+/* Muncul sekali saat masuk layar */
+function initReveal() {
+  const items = document.querySelectorAll("[data-reveal]");
+  if (!("IntersectionObserver" in window) || reduceMotion()) {
+    items.forEach((n) => n.classList.add("is-shown"));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add("is-shown");
+      io.unobserve(e.target);
+    }
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+  items.forEach((n) => io.observe(n));
+}
+
+/* Menu mengambang: lompat ke section, item aktif mengikuti posisi scroll */
+function initNav() {
+  const nav = $("#fnav");
+  const links = [...nav.querySelectorAll("a[data-to]")];
+  for (const a of links) {
+    const target = document.getElementById(a.dataset.to);
+    a.hidden = !target || target.hidden;
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" });
+    });
+  }
+  const setActive = (key) => {
+    const hit = links.find((a) => a.dataset.to === key);
+    if (!hit) return;                             // Penutup tak punya item: biarkan yang terakhir aktif
+    links.forEach((a) => {
+      const on = a === hit;
+      a.classList.toggle("is-active", on);
+      if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
+    if (!nav.hidden && nav.scrollWidth > nav.clientWidth) {
+      nav.scrollTo({ left: hit.offsetLeft - (nav.clientWidth - hit.offsetWidth) / 2, behavior: "smooth" });
+    }
+  };
+  // Section yang menyentuh garis tengah layar dianggap aktif
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) setActive(e.target.dataset.nav);
+  }, { rootMargin: "-50% 0px -50% 0px" });
+  document.querySelectorAll("[data-nav]").forEach((s) => io.observe(s));
+}
+
+function showNav() {
+  const nav = $("#fnav");
+  if (!nav.hidden) return;
+  nav.classList.add("is-entering");
+  nav.hidden = false;
+  requestAnimationFrame(() => requestAnimationFrame(() => nav.classList.remove("is-entering")));
+}
+
 /* ------------------------------ boot ------------------------------------ */
 document.addEventListener("DOMContentLoaded", () => {
   initCover();
   initMusicToggle();
   initS1();
+  initSections();
   if (document.readyState === "complete") loadDeferred();
   else window.addEventListener("load", loadDeferred, { once: true });
   $("#btnBoard").addEventListener("click", openInvitation);
