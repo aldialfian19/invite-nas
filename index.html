@@ -114,15 +114,27 @@
 
       <!-- ============ SECTION 1 — Laut yang Hidup ============
            Parallax (belakang → depan, data-depth = geseran maks. dalam px, negatif = melayang
-           di depan): langit fajar CSS, latar0 blur, camar, ombak belakang, pinisi, ombak
-           tengah, ombak depan, flora sudut, lalu kartu salam. Satu loop rAF di script.js. -->
+           di depan): langit fajar CSS, latar0 blur, matahari terbit, awan, perahu layar kecil,
+           camar, ombak belakang, pinisi, ombak tengah, ombak depan; di atasnya bingkai lipa'
+           sabbe, logo NA + Bismillah + salam, lalu QS Ar-Rum 21. Satu loop rAF di script.js.
+           Saat tiba dari Cover, #s1.is-intro memainkan kemunculan berurutan + gerak kamera;
+           animasi kemunculan dipasang di elemen anak, karena pembungkus .s1-layer digeser rAF. -->
       <section id="s1" class="s1" aria-label="Laut yang Hidup" tabindex="-1">
-        <!-- .s1-scene di-zoom sesaat saat adegan tiba dari transisi Cover (#s1.is-arriving) -->
         <div class="s1-scene" aria-hidden="true">
           <div class="s1-sky"></div>
           <div class="s1-layer s1-far" data-depth="4">
             <img class="s1-soft" data-defer="coverBgSoft" alt="" width="720" height="1280" decoding="async">
             <div class="s1-dawn"></div>
+          </div>
+          <div class="s1-layer" data-depth="3">
+            <div class="s1-sun"><span class="s1-rays"></span><span class="s1-disc"></span></div>
+          </div>
+          <div class="s1-layer s1-clouds" data-depth="7">
+            <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
+          </div>
+          <div class="s1-layer s1-boats" data-depth="5">
+            <img class="sailboat b1" data-defer="sailboatMini" alt="" width="60" height="56" decoding="async">
+            <img class="sailboat b2" data-defer="sailboatMini" alt="" width="60" height="56" decoding="async">
           </div>
           <div class="s1-layer s1-gulls" data-depth="6">
             <div class="gull-path p1">
@@ -146,23 +158,29 @@
           </div>
           <div class="s1-layer" data-depth="16"><div class="wave wave-mid"></div></div>
           <div class="s1-layer" data-depth="22"><div class="wave wave-front"></div></div>
-          <div class="s1-layer s1-flora" data-depth="26">
-            <div class="deco s1-bloom-l"><img data-defer="bloomWide" alt="" width="400" height="366" decoding="async"></div>
-            <div class="deco s1-bloom-r is-r"><img data-defer="bloomWide" alt="" width="400" height="366" decoding="async"></div>
-          </div>
         </div>
 
-        <!-- Salam & ayat, kartu navy berbingkai emas di area langit -->
-        <div class="s1-layer s1-content" data-depth="-5">
-          <div class="s1-card">
-            <p class="s1-basmalah" id="s1Basmalah" lang="ar" dir="rtl"></p>
-            <p class="s1-salam" id="s1Salam"></p>
+        <!-- Bingkai lipa' sabbe: motif mengalir mengelilingi layar -->
+        <div class="s1-frame" aria-hidden="true">
+          <span class="sf sf-top"></span><span class="sf sf-right"></span>
+          <span class="sf sf-bottom"></span><span class="sf sf-left"></span>
+          <i class="sfc tl"></i><i class="sfc tr"></i><i class="sfc br"></i><i class="sfc bl"></i>
+        </div>
+
+        <!-- Di atas kapal: logo NA, Bismillah, salam -->
+        <div class="s1-layer s1-head" data-depth="-4">
+          <img class="s1-logo" data-defer="monogram" alt="" aria-hidden="true" width="144" height="240" decoding="async">
+          <p class="s1-basmalah" id="s1Basmalah" lang="ar" dir="rtl"></p>
+          <p class="s1-salam" id="s1Salam"></p>
+        </div>
+
+        <!-- QS Ar-Rum 21: muncul terakhir, di atas ombak depan -->
+        <div class="s1-layer s1-quote" data-depth="-6">
+          <blockquote class="s1-verse">
             <span class="s1-divider" aria-hidden="true"></span>
-            <blockquote class="s1-verse">
-              <p id="s1Ayat"></p>
-              <cite id="s1Sumber"></cite>
-            </blockquote>
-          </div>
+            <p id="s1Ayat"></p>
+            <cite id="s1Sumber"></cite>
+          </blockquote>
         </div>
       </section>
 

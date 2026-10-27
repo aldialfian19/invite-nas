@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 56" width="60" height="56">
+  <!-- Perahu layar kecil putih-merah seperti aksen undangan fisik; menghadap kiri. -->
+  <path d="M30 4V44" stroke="#5A3E2B" stroke-width="1.6"/>
+  <path d="M30 6L52 40H30Z" fill="#F5F2EA"/>
+  <path d="M30 6L52 40H44Z" fill="#DCD6C8"/>
+  <path d="M29 10L12 40H29Z" fill="#FBF8F1"/>
+  <path d="M30 4L22 7 30 10Z" fill="#C8463F"/>
+  <path d="M6 43H56L50 51H12Z" fill="#7A5235"/>
+  <path d="M8 43H54L52 46H10Z" fill="#9A6A45"/>
+  <path d="M12 48H50" stroke="#F5EEDC" stroke-width="1.4" opacity=".7"/>
+</svg>

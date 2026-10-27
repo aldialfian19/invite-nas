@@ -307,13 +307,12 @@ body.is-locked { overflow:hidden; height:100svh; }
 #app.is-opening .cin-vignette { opacity:1; transition:opacity 1.6s ease .3s; }
 #app.is-opening .cin-bar      { translate:0 0; transition:translate .9s cubic-bezier(.65,0,.35,1) .25s; }
 
-/* 5. Tiba di Section 1 (setelah layar gelap penuh): tirai tersingkap, adegan laut
-      mundur dari zoom, vignette mereda, bar letterbox ditarik setelah adegan terang */
+/* 5. Tiba di Section 1 (setelah layar gelap penuh): tirai tersingkap sementara intro
+      Section 1 (#s1.is-intro) bermain; vignette mereda, lalu bar letterbox ditarik
+      tepat sebelum bingkai sabbe masuk */
 #app.is-arriving .cin-vignette { opacity:0; transition:opacity 1.2s ease .6s; }
-#app.is-arriving .cin-bar.is-top    { translate:0 -100%; transition:translate .8s cubic-bezier(.65,0,.35,1) 1.2s; }
-#app.is-arriving .cin-bar.is-bottom { translate:0 100%;  transition:translate .8s cubic-bezier(.65,0,.35,1) 1.2s; }
-#s1.is-arriving .s1-scene { animation:s1-settle 2.2s cubic-bezier(.2,.6,.2,1) both; }
-@keyframes s1-settle { from { scale:1.16; } }
+#app.is-arriving .cin-bar.is-top    { translate:0 -100%; transition:translate .8s cubic-bezier(.65,0,.35,1) 1.9s; }
+#app.is-arriving .cin-bar.is-bottom { translate:0 100%;  transition:translate .8s cubic-bezier(.65,0,.35,1) 1.9s; }
 
 /* 4. Pinisi berlayar ke tepi kiri, mengecil seolah menjauh (ayunan ombak tetap jalan) */
 #cover.is-opening .pinisi {
@@ -392,17 +391,19 @@ body.is-locked { overflow:hidden; height:100svh; }
 .music-toggle[hidden] { display:none; }
 
 /* ============================ SECTION 1 — LAUT YANG HIDUP ======================
-   Lapisan (belakang → depan): langit fajar CSS, latar0 blur diwarnai fajar, camar,
-   ombak belakang, pinisi, ombak tengah, ombak depan, flora sudut, kartu salam.
-   Satu loop rAF di script.js menggeser tiap .s1-layer sesuai data-depth (gyro /
-   pointer + ayunan otomatis) dan mengayun-miringkan kapal; berhenti saat Section 1
-   tak terlihat. Ombak & camar = animasi CSS, dijeda bersamaan. */
+   Lapisan (belakang → depan): langit fajar CSS, latar0 blur diwarnai fajar, matahari
+   terbit, awan, perahu layar kecil, camar, ombak belakang, pinisi, ombak tengah, ombak
+   depan; lalu bingkai lipa' sabbe, logo NA + Bismillah + salam, dan QS Ar-Rum 21.
+   Satu loop rAF (script.js) menggeser tiap .s1-layer sesuai data-depth dan mengayun-
+   miringkan kapal; animasi CSS (ombak, sinar, awan, perahu, camar, bingkai) dijeda
+   bersamaan saat Section 1 tak terlihat. */
 .s1 {
+  --sf:24px;                         /* tebal bingkai sabbe */
   position:relative; height:100svh;
   overflow:hidden; isolation:isolate;
   background:var(--navy-900);
 }
-.s1-scene { position:absolute; inset:0; isolation:isolate; transform-origin:50% 49%; }
+.s1-scene { position:absolute; inset:0; isolation:isolate; transform-origin:50% 52%; }
 .s1-layer { position:absolute; inset:0; pointer-events:none; will-change:translate; }
 
 /* L0 — langit fajar: navy di atas, krem keemasan di cakrawala (±49%) */
@@ -427,6 +428,46 @@ body.is-locked { overflow:hidden; height:100svh; }
     linear-gradient(to bottom, rgba(20,33,61,.55) 0%, rgba(20,33,61,.15) 30%, rgba(20,33,61,0) 44%);
 }
 
+/* Matahari terbit + sinar yang berputar pelan */
+.s1-sun { position:absolute; left:50%; top:34%; width:0; height:0; }
+.s1-disc {
+  position:absolute; left:-90px; top:-90px; width:180px; height:180px; border-radius:50%;
+  background:radial-gradient(circle,
+    #FFF8E4 0 15%, #FBE3A9 21%, rgba(247,206,128,.55) 30%, rgba(247,206,128,.18) 48%, rgba(247,206,128,0) 70%);
+}
+.s1-rays {
+  position:absolute; left:-200px; top:-200px; width:400px; height:400px; border-radius:50%;
+  background:repeating-conic-gradient(from 0deg, rgba(255,228,170,.16) 0 5deg, rgba(255,228,170,0) 5deg 17deg);
+  -webkit-mask:radial-gradient(circle, #000 12%, rgba(0,0,0,.5) 38%, transparent 68%);
+          mask:radial-gradient(circle, #000 12%, rgba(0,0,0,.5) 38%, transparent 68%);
+  animation:rays-turn 90s linear infinite;
+}
+@keyframes rays-turn { to { transform:rotate(1turn); } }
+
+/* Awan tipis berarak (lebih lambat = lebih jauh) */
+.cloud {
+  position:absolute; height:40px;
+  background:
+    radial-gradient(closest-side, rgba(255,240,215,.42), rgba(255,240,215,0)) 0 6px / 58% 30px no-repeat,
+    radial-gradient(closest-side, rgba(255,240,215,.36), rgba(255,240,215,0)) 40% 0 / 52% 40px no-repeat,
+    radial-gradient(closest-side, rgba(255,240,215,.30), rgba(255,240,215,0)) 100% 9px / 48% 28px no-repeat;
+  animation:cloud-drift linear infinite;
+}
+.cloud.c1 { top:27%; left:8%;  width:140px; animation-duration:80s; animation-delay:-30s; }
+.cloud.c2 { top:37%; left:55%; width:170px; animation-duration:105s; animation-delay:-70s; opacity:.85; }
+.cloud.c3 { top:43%; left:0;   width:110px; animation-duration:64s; animation-delay:-12s; opacity:.7; }
+@keyframes cloud-drift { from { transform:translateX(300px); } to { transform:translateX(-400px); } }
+
+/* Perahu layar kecil di cakrawala, terayun pelan */
+.sailboat {
+  position:absolute; bottom:50.6%; height:auto;
+  animation:boat-bob 4.6s ease-in-out infinite alternate;
+  transform-origin:50% 90%;
+}
+.sailboat.b1 { left:7%;  width:26px; }
+.sailboat.b2 { right:8%; width:19px; scale:-1 1; animation-duration:5.4s; animation-delay:-2s; }
+@keyframes boat-bob { from { transform:translateY(-1px) rotate(-2deg); } to { transform:translateY(1px) rotate(2deg); } }
+
 /* L2/L4/L5 — ombak: tile SVG mulus, mengalir ke kanan (kapal berlayar ke kiri) */
 .wave {                         /* menjulur 24px di bawah tepi: geseran parallax tak membuka celah */
   position:absolute; bottom:-24px; left:calc(-1 * var(--tile));
@@ -447,12 +488,7 @@ body.is-locked { overflow:hidden; height:100svh; }
   filter:drop-shadow(0 6px 8px rgba(10,18,38,.3));
 }
 
-/* L6 — flora kecil di sudut bawah (dari bingkai Cover) */
-.s1-flora .deco { bottom:-3%; width:34%; max-width:170px; }
-.s1-bloom-l { left:-6%; }
-.s1-bloom-r { right:-6%; }
-
-/* Camar: terbang melintas di langit rendah (di bawah kartu, di belakang kapal) */
+/* Camar: terbang melintas di langit rendah (di belakang kapal) */
 .gull-path { position:absolute; left:0; width:100%; animation:gull-fly linear infinite; }
 .gull-path.p1 { top:40%; animation-duration:24s; animation-delay:-6s; }
 .gull-path.p2 { top:44.5%; animation-duration:31s; animation-delay:-19s; }
@@ -469,33 +505,81 @@ body.is-locked { overflow:hidden; height:100svh; }
 @keyframes flap-l { to { transform:rotate(-22deg) scaleY(.55); } }
 @keyframes flap-r { to { transform:rotate(22deg) scaleY(.55); } }
 
-/* ---- Kartu salam & ayat (langit, di atas cakrawala) ---- */
-.s1-content {
-  display:flex; justify-content:center; align-items:flex-start;
-  padding:calc(env(safe-area-inset-top) + 3.5svh) 14px 0;
+/* ---- Bingkai lipa' sabbe (biru-putih-emas), motifnya mengalir searah jarum jam ---- */
+.s1-frame { position:absolute; inset:0; z-index:5; pointer-events:none; }
+.sf { position:absolute; overflow:hidden; box-shadow:0 0 14px rgba(10,18,38,.45); }
+.sf-top, .sf-bottom { left:0; right:0; height:var(--sf); --tile:calc(var(--sf) * 64 / 30); }
+.sf-left, .sf-right { top:0; bottom:0; width:var(--sf); --tile:calc(var(--sf) * 64 / 30); }
+.sf-top { top:0; }  .sf-bottom { bottom:0; }  .sf-left { left:0; }  .sf-right { right:0; }
+.sf::before { content:""; position:absolute; animation:sf-flow 6s linear infinite; }
+.sf-top::before, .sf-bottom::before {
+  top:0; bottom:0; left:calc(-1 * var(--tile)); width:calc(100% + 2 * var(--tile));
+  background:var(--sabbe-h-img) repeat-x left center / var(--tile) 100%;
 }
-.s1-card {
-  position:relative; width:min(94%, 384px);
-  padding:16px 20px 15px; text-align:center;
+.sf-left::before, .sf-right::before {
+  left:0; right:0; top:calc(-1 * var(--tile)); height:calc(100% + 2 * var(--tile));
+  background:var(--sabbe-v-img) repeat-y center top / 100% var(--tile);
+}
+.sf-top    { --flow:translateX(var(--tile)); }
+.sf-right  { --flow:translateY(var(--tile)); }
+.sf-bottom { --flow:translateX(calc(-1 * var(--tile))); }
+.sf-left   { --flow:translateY(calc(-1 * var(--tile))); }
+@keyframes sf-flow { to { transform:var(--flow); } }
+/* sudut: kotak navy berbingkai emas dengan ketupat emas */
+.sfc {
+  position:absolute; width:var(--sf); height:var(--sf);
+  background:#1A3266; box-shadow:inset 0 0 0 2px var(--gold), inset 0 0 0 4px #F5F7FA;
+}
+.sfc::after {
+  content:""; position:absolute; inset:7px; background:var(--gold-soft); rotate:45deg;
+}
+.sfc.tl { top:0; left:0; } .sfc.tr { top:0; right:0; } .sfc.br { bottom:0; right:0; } .sfc.bl { bottom:0; left:0; }
+
+/* ---- Di atas kapal: logo NA, Bismillah, salam ---- */
+.s1-head {
+  z-index:6;
+  display:flex; flex-direction:column; align-items:center;
+  padding:calc(env(safe-area-inset-top) + var(--sf) + 3svh) 30px 0;
+  text-align:center;
+}
+.s1-head::before {                 /* bayang navy lembut agar tulisan emas terbaca di langit */
+  content:""; position:absolute; z-index:-1; left:6%; right:6%; top:0; height:34%;
+  background:radial-gradient(ellipse 60% 55% at 50% 45%, rgba(20,33,61,.55), rgba(20,33,61,0));
+}
+.s1-logo {
+  display:block; height:clamp(46px,13vw,60px); width:auto;
+  filter:drop-shadow(0 0 1.5px rgba(242,207,107,.35)) drop-shadow(0 2px 6px rgba(10,18,38,.55));
+}
+.s1-basmalah {
+  margin:10px 0 0; font-family:"Amiri", "Traditional Arabic", serif;
+  font-size:clamp(22px,6.6vw,28px); line-height:1.5; color:var(--gold);
+  text-shadow:0 2px 10px rgba(10,18,38,.7);
+}
+.s1-salam {
+  margin:2px 0 0; max-width:300px; font-family:var(--f-title); font-weight:600;
+  font-size:clamp(10px,2.9vw,11.5px); letter-spacing:.14em; line-height:1.55; text-transform:uppercase;
+  color:var(--cream); text-shadow:0 1px 8px rgba(10,18,38,.8);
+}
+
+/* ---- QS Ar-Rum 21: kartu navy berbingkai emas di atas ombak depan ---- */
+.s1-quote {
+  z-index:6;
+  display:flex; justify-content:center; align-items:flex-end;
+  padding:0 calc(var(--sf) + 10px) calc(var(--sf) + 2.6svh);
+}
+.s1-verse {
+  position:relative; margin:0; width:min(100%, 360px);
+  padding:14px 20px 13px; text-align:center;
   border-radius:14px;
-  background:rgba(20,33,61,.58);       /* tanpa backdrop-filter: kartu bergerak tiap frame */
-  box-shadow:inset 0 0 0 1px rgba(201,169,110,.45), 0 14px 32px rgba(10,18,38,.35);
+  background:rgba(20,33,61,.66);       /* tanpa backdrop-filter: kartu bergerak tiap frame */
+  box-shadow:inset 0 0 0 1px rgba(201,169,110,.45), 0 14px 32px rgba(10,18,38,.4);
 }
-.s1-card::before {                       /* bingkai emas 1px di dalam kartu */
+.s1-verse::before {                    /* bingkai emas 1px di dalam kartu */
   content:""; position:absolute; inset:6px;
   border:1px solid rgba(201,169,110,.55); border-radius:10px;
 }
-.s1-basmalah {
-  margin:0; font-family:"Amiri", "Traditional Arabic", serif;
-  font-size:clamp(21px,6.2vw,26px); line-height:1.55; color:var(--gold);
-}
-.s1-salam {
-  margin:4px 0 0; font-family:var(--f-title); font-weight:600;
-  font-size:clamp(9.5px,2.8vw,11px); letter-spacing:.14em; text-transform:uppercase;
-  color:var(--gold-soft);
-}
 .s1-divider {
-  display:block; width:72px; height:9px; margin:9px auto 8px;
+  display:block; width:72px; height:9px; margin:0 auto 8px;
   background:
     linear-gradient(45deg, transparent 42%, var(--gold) 42% 58%, transparent 58%) center / 9px 9px no-repeat,
     linear-gradient(-45deg, transparent 42%, var(--gold) 42% 58%, transparent 58%) center / 9px 9px no-repeat,
@@ -503,7 +587,6 @@ body.is-locked { overflow:hidden; height:100svh; }
     linear-gradient(var(--gold), var(--gold)) right center / 28px 1px no-repeat;
   opacity:.8;
 }
-.s1-verse { margin:0; }
 .s1-verse p {
   margin:0; font-family:var(--f-body); font-style:italic;
   font-size:clamp(13.5px,3.75vw,15.5px); line-height:1.42; color:var(--cream);
@@ -513,30 +596,66 @@ body.is-locked { overflow:hidden; height:100svh; }
   font-family:var(--f-title); font-size:10.5px; letter-spacing:.14em; color:var(--gold-soft);
 }
 
-/* Layar pendek: kapal naik mendekati kartu, jadi kartu dipadatkan supaya layar kapal tetap terlihat */
+/* Layar pendek: ruang di antara bingkai lebih sempit, teks dipadatkan */
 @media (max-height: 720px) {
-  .s1-content { padding-top:calc(env(safe-area-inset-top) + 2.5svh); }
-  .s1-card { padding:12px 16px 11px; }
-  .s1-basmalah { font-size:20px; line-height:1.45; }
-  .s1-salam { font-size:9.5px; letter-spacing:.06em; margin-top:2px; }
-  .s1-divider { margin:6px auto 5px; }
+  .s1 { --sf:20px; }
+  .s1-head { padding-top:calc(env(safe-area-inset-top) + var(--sf) + 2svh); }
+  .s1-logo { height:44px; }
+  .s1-basmalah { font-size:21px; margin-top:6px; }
+  .s1-salam { font-size:9.5px; letter-spacing:.1em; }
+  .s1-verse { padding:11px 16px 10px; }
   .s1-verse p { font-size:13px; line-height:1.36; }
   .s1-verse cite { margin-top:5px; font-size:9.5px; }
 }
 
-/* Muncul berurutan sekali, setelah adegan tiba (fade + naik 16px, 600ms) */
-.s1-card > * { opacity:0; translate:0 16px; transition:opacity .6s ease, translate .6s ease; }
-#s1.is-in .s1-card > * { opacity:1; translate:0 0; }
-#s1.is-in .s1-card > :nth-child(1) { transition-delay:.15s; }
-#s1.is-in .s1-card > :nth-child(2) { transition-delay:.35s; }
-#s1.is-in .s1-card > :nth-child(3) { transition-delay:.5s; }
-#s1.is-in .s1-card > :nth-child(4) { transition-delay:.65s; }
-.s1-card { opacity:0; transition:opacity .8s ease; }
-#s1.is-in .s1-card { opacity:1; }
+/* =================== INTRO SECTION 1 (#s1.is-intro, sekali saat tiba) ===================
+   detik (sejak Section 1 tampil di balik tirai):
+   0–3,8  kamera: dari dekat permukaan laut, naik & mundur memperlihatkan pemandangan
+   0,3    ombak belakang naik · 0,6 tengah · 0,9 depan
+   0,4    matahari terbit dari cakrawala · 1,4 sinarnya menyala
+   0,9    pinisi berlayar masuk dari kanan ke tengah (2,6 dtk)
+   2,0    awan, perahu layar, camar
+   2,6    bingkai sabbe masuk dari keempat sisi (bar letterbox ditarik sesaat sebelumnya)
+   3,3    logo NA · 3,7 Bismillah · 4,0 salam
+   5,7    QS Ar-Rum 21 (semua aset sudah tampil + jeda 1 detik) */
+#s1.is-intro .s1-scene { animation:cam-crane 3.8s cubic-bezier(.22,.6,.18,1) both; }
+@keyframes cam-crane { from { scale:1.32; translate:0 9%; rotate:-1.2deg; } }
 
-/* Jeda semua gerak saat Section 1 tak terlihat (diatur script.js) */
-#s1.is-paused .wave, #s1.is-paused .gull-path,
-#s1.is-paused .gull .wing { animation-play-state:paused; }
+#s1.is-intro .wave { animation:wave-drift var(--dur) linear infinite, rise-in 1.7s cubic-bezier(.2,.7,.2,1) var(--in) both; }
+#s1.is-intro .wave-back  { --in:.3s; }
+#s1.is-intro .wave-mid   { --in:.6s; }
+#s1.is-intro .wave-front { --in:.9s; }
+@keyframes rise-in { from { translate:0 55%; } }
+
+#s1.is-intro .s1-sun  { animation:sun-rise 2.8s cubic-bezier(.25,.6,.3,1) .4s both; }
+@keyframes sun-rise { from { translate:0 130px; opacity:.15; } }
+#s1.is-intro .s1-rays { animation:rays-turn 90s linear infinite, fade-in 1.6s ease 1.4s both; }
+
+#s1.is-intro .s1-ship { animation:ship-in 2.6s cubic-bezier(.25,.7,.25,1) .9s both; }
+@keyframes ship-in { from { translate:120% 3%; } }
+
+#s1.is-intro .s1-clouds { animation:fade-in 1.8s ease 2s both; }
+#s1.is-intro .s1-boats  { animation:fade-in 1.4s ease 2.1s both; }
+#s1.is-intro .s1-gulls  { animation:fade-in 1.4s ease 2.3s both; }
+
+#s1.is-intro .sf-top    { animation:frame-in .9s cubic-bezier(.2,.7,.2,1) 2.6s both; --from:0 -100%; }
+#s1.is-intro .sf-bottom { animation:frame-in .9s cubic-bezier(.2,.7,.2,1) 2.6s both; --from:0 100%; }
+#s1.is-intro .sf-left   { animation:frame-in .9s cubic-bezier(.2,.7,.2,1) 2.75s both; --from:-100% 0; }
+#s1.is-intro .sf-right  { animation:frame-in .9s cubic-bezier(.2,.7,.2,1) 2.75s both; --from:100% 0; }
+#s1.is-intro .sfc       { animation:fade-in .5s ease 3.3s both; }
+@keyframes frame-in { from { translate:var(--from); } }
+
+#s1.is-intro .s1-head::before { animation:fade-in 1s ease 3.2s both; }   /* bayang teks ikut muncul */
+#s1.is-intro .s1-logo     { animation:logo-in 1s cubic-bezier(.2,.7,.2,1) 3.3s both; }
+#s1.is-intro .s1-basmalah { animation:text-in .7s ease 3.7s both; }
+#s1.is-intro .s1-salam    { animation:text-in .7s ease 4s both; }
+#s1.is-intro .s1-verse    { animation:text-in .8s ease 5.7s both; }
+@keyframes logo-in { from { opacity:0; scale:.82; } }
+@keyframes text-in { from { opacity:0; translate:0 16px; } }
+@keyframes fade-in { from { opacity:0; } }
+
+/* Jeda semua gerak CSS saat Section 1 tak terlihat (diatur script.js) */
+#s1.is-paused *, #s1.is-paused *::before { animation-play-state:paused; }
 
 /* ---- Hormati prefers-reduced-motion: Cover diam ---- */
 @media (prefers-reduced-motion: reduce) {
@@ -545,9 +664,8 @@ body.is-locked { overflow:hidden; height:100svh; }
   #cover.is-opening, #cover.is-opening * { transition:none !important; }
   .cin-frame *, .s1-scene { transition:none !important; animation:none !important; }
   .cin-fade { transition-duration:.3s; }
-  /* Section 1 diam: ombak & camar tak bergerak, kartu langsung tampil */
-  .wave, .gull-path, .gull .wing { animation:none !important; }
-  .s1-card, .s1-card > * { transition:none !important; }
+  /* Section 1 diam: tanpa intro, ombak/awan/perahu/camar/sinar/bingkai tak bergerak */
+  #s1 *, #s1 *::before { animation:none !important; }
   * { scroll-behavior:auto !important; }
 }
 

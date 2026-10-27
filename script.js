@@ -87,6 +87,9 @@ const CONFIG = {
     sprigStem:    "assets/img/sprig-stem.webp",
     sprigBranch:  "assets/img/sprig-branch.webp",
     leafBush:     "assets/img/leaf-bush.webp",
+    sabbeH:      "assets/svg/gen/sabbe-h.svg",     // bingkai lipa' sabbe Section 1 (tools/make-sabbe.mjs)
+    sabbeV:      "assets/svg/gen/sabbe-v.svg",
+    sailboatMini:"assets/svg/gen/sailboat-mini.svg",
     waveBack:    "assets/svg/gen/wave-back.svg",   // ombak Section 1 (tools/make-waves.mjs)
     waveMid:     "assets/svg/gen/wave-mid.svg",
     waveFront:   "assets/svg/gen/wave-front.svg",
@@ -191,13 +194,14 @@ function setMusicIcon(playing) {
   $("#musicIconUse").setAttribute("href", playing ? "#i-music-on" : "#i-music-off");
 }
 
-// Durasi transisi (samakan dengan CSS #cover.is-opening, .cin-fade & #app.is-arriving):
-// Cover keluar + kamera mendorong; layar meredup ke gelap (0,6 dtk); di balik gelap
-// Cover diganti Section 1 asli, lalu gelap tersingkap pelan (1,4 dtk) sementara
-// adegan laut mundur dari zoom dan bar letterbox ditarik.
+// Durasi transisi (samakan dengan CSS #cover.is-opening, .cin-fade, #app.is-arriving
+// dan intro #s1.is-intro): Cover keluar + kamera mendorong; layar meredup ke gelap
+// (0,6 dtk); di balik gelap Cover diganti Section 1 asli, lalu gelap tersingkap pelan
+// (1,4 dtk) sementara intro Section 1 bermain: kamera naik-mundur, ombak, matahari,
+// pinisi masuk, bingkai sabbe, logo + Bismillah + salam; QS Ar-Rum menyusul (CSS).
 const DIM_MS  = 2200;   // tirai gelap mulai menutup
 const SWAP_MS = 2800;   // gelap penuh → Cover disembunyikan, Section 1 di baliknya
-const END_MS  = 4800;   // adegan terang & menetap, letterbox sudah ditarik
+const END_MS  = 7600;   // salam sudah tampil → scroll dibuka (QS Ar-Rum muncul ±0,9 dtk kemudian)
 
 let s1Ready = null;     // Promise: latar jauh Section 1 sudah ter-decode
 
@@ -209,6 +213,8 @@ function loadDeferred() {
   root.setProperty("--wave-back-img",  `url("${A.waveBack}")`);
   root.setProperty("--wave-mid-img",   `url("${A.waveMid}")`);
   root.setProperty("--wave-front-img", `url("${A.waveFront}")`);
+  root.setProperty("--sabbe-h-img",    `url("${A.sabbeH}")`);
+  root.setProperty("--sabbe-v-img",    `url("${A.sabbeV}")`);
   const probe = new Image();
   probe.src = A.coverBgSoft;
   s1Ready = probe.decode().catch(() => {});
@@ -244,10 +250,8 @@ function openInvitation() {
   };
   const finish = () => {
     app.classList.remove("is-opening", "is-arriving");
-    s1.classList.remove("is-arriving");
     document.body.classList.remove("is-locked");
     s1.focus({ preventScroll: true });            // pembaca layar ikut pindah
-    s1.classList.add("is-in");                    // kartu salam muncul
   };
 
   (async () => {
@@ -263,7 +267,7 @@ function openInvitation() {
     curtain.classList.add("is-on");               // meredup ke gelap
     await wait(SWAP_MS - DIM_MS);
     swap();
-    s1.classList.add("is-arriving");              // adegan mundur dari zoom
+    s1.classList.add("is-intro");                 // intro Section 1 (tetap terpasang: QS menyusul)
     app.classList.add("is-arriving");             // vignette mereda, letterbox ditarik
     curtain.classList.remove("is-on");            // gelap tersingkap pelan
     await wait(END_MS - SWAP_MS);
