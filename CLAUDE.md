@@ -56,11 +56,18 @@ is the image optimizer you must create as the first task:
   `IntersectionObserver`. Animate `transform`/`opacity` only. Honor `prefers-reduced-motion`.
   **Exception (owner's decision): the Cover** has CSS-only swaying flora, a bobbing pinisi and
   drifting sabbe bands; `#cover.is-paused` (toggled by an IntersectionObserver) pauses them.
-  Pressing "Buka Undangan" plays a ~3.3 s CSS-transition cinematic (`#cover.is-opening`: text,
-  ticket and flora exit, camera push-in with tilt, letterbox bars, the pinisi sails out left),
-  then a navy curtain (`#cinFade`) swaps to Section 1 and the Cover stays hidden for the visit.
-  `OPEN_MS`/`FADE_MS` in `script.js` must match those CSS timings. Gyro permission and music are
+  Pressing "Buka Undangan" plays a ~4 s cinematic: `#cover.is-opening` (text, ticket and flora
+  exit, camera push-in with tilt, the pinisi sails out left) and `#app.is-opening` (letterbox
+  bars + vignette in `.cin-frame`), then `#app.is-arriving` fades in `.cin-next` — a copy of
+  Section 1's opening view that settles from a zoom — the Cover is hidden behind it, and the
+  stage is released over the identical real Section 1. `.cin-next` and `#s1` share `.s1-bg` /
+  `.s1-sky`, so keep them visually identical. `ARRIVE_MS`/`SWAP_MS`/`END_MS` in `script.js`
+  must match the CSS timings. The navy curtain (`#cinFade`) is only the fallback for
+  reduced-motion or a Section 1 backdrop that has not loaded. Gyro permission and music are
   triggered synchronously in the click (iOS rejects them after an await or delay).
+- Section 1 backdrop is the owner's `latar1.png` (dock scene) graded toward dawn by the
+  optimizer's `tone` option (`s1-bg.webp`), loaded after the window `load` event via
+  `data-defer`, so it is outside the initial-load budget.
 - **The Cover deliberately diverges from the spec**: no gate (arch assets are kept in
   `CONFIG.assets` for Section 9), a navy duotone backdrop (`cover-bg-navy.webp`, made by the
   `duotone` option in `tools/optimize.mjs`), a gold NA logo with a pulsing halo, `motif-border`

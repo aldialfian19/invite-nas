@@ -107,21 +107,30 @@
             </button>
           </div>
         </div>
-
-        <!-- Transisi sinematik saat "Buka Undangan": vignette + bar letterbox -->
-        <div class="cin-vignette" aria-hidden="true"></div>
-        <div class="cin-bar is-top" aria-hidden="true"></div>
-        <div class="cin-bar is-bottom" aria-hidden="true"></div>
       </section>
 
-      <!-- Placeholder sementara: Section 1 dst. menyusul -->
-      <section id="s1" class="placeholder" aria-label="Bagian berikutnya" tabindex="-1">
-        <p>Bagian berikutnya sedang disiapkan…</p>
+      <!-- ============ SECTION 1 — Laut yang Hidup (isi & parallax menyusul) ============ -->
+      <section id="s1" class="s1" aria-label="Laut yang Hidup" tabindex="-1">
+        <img class="s1-bg" data-defer="s1Bg" alt="" aria-hidden="true" width="900" height="1600" decoding="async">
+        <div class="s1-sky" aria-hidden="true"></div>
       </section>
 
     </main>
 
-    <!-- Layar navy yang menutup sesaat saat berpindah dari Cover ke Section 1 -->
+    <!-- ===== Transisi sinematik "Buka Undangan" (di atas semua section) =====
+         .cin-next  = salinan persis tampilan awal Section 1, muncul menimpa Cover lalu dilepas
+         .cin-frame = vignette + bar letterbox yang tetap terlihat sepanjang pergantian adegan -->
+    <div class="cin-next" aria-hidden="true">
+      <img class="s1-bg" data-defer="s1Bg" alt="" width="900" height="1600" decoding="async">
+      <div class="s1-sky"></div>
+    </div>
+    <div class="cin-frame" aria-hidden="true">
+      <div class="cin-vignette"></div>
+      <div class="cin-bar is-top"></div>
+      <div class="cin-bar is-bottom"></div>
+    </div>
+
+    <!-- Layar navy: hanya untuk prefers-reduced-motion atau bila latar Section 1 belum siap -->
     <div class="cin-fade" id="cinFade" aria-hidden="true"></div>
 
     <!-- Tombol musik mengambang (muncul setelah undangan dibuka) -->

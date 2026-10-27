@@ -56,6 +56,7 @@ const CONFIG = {
   assets: {
     coverBg:     "assets/img/cover-bg-navy.webp",  // duotone navy; versi berwarna: cover-bg.webp
     coverBgSoft: "assets/img/cover-bg-soft.webp",
+    s1Bg:        "assets/img/s1-bg.webp",          // latar1 dengan grade fajar
     archFrame:   "assets/img/arch-frame.webp",
     archFill:    "assets/img/arch-fill.webp",
     monogram:    "assets/img/monogram-na-gold.webp",
@@ -178,10 +179,24 @@ function setMusicIcon(playing) {
   $("#musicIconUse").setAttribute("href", playing ? "#i-music-on" : "#i-music-off");
 }
 
-// Durasi transisi sinematik Cover (samakan dengan CSS #cover.is-opening):
-// kapal & kamera selesai ±3,2 dtk, layar navy menutup 0,6 dtk sebelum pindah.
-const OPEN_MS = 3300;
-const FADE_MS = 600;
+// Durasi transisi (samakan dengan CSS #cover.is-opening & #app.is-arriving):
+// Cover keluar + kamera mendorong, lalu latar Section 1 muncul (0,8 dtk) dan
+// "mundur" dari zoom sampai END_MS, saat panggung dilepas di atas Section 1 asli.
+const ARRIVE_MS = 2200;   // #app.is-arriving: latar1 mulai muncul
+const SWAP_MS   = 3000;   // latar1 sudah menutup penuh → Cover disembunyikan di baliknya
+const END_MS    = 4100;   // zoom selesai → panggung dilepas
+const FADE_MS   = 600;    // tirai navy (reduced-motion / latar1 belum termuat)
+
+let s1Ready = null;       // Promise<boolean>: latar Section 1 siap ditampilkan
+
+// Gambar di bawah Cover dimuat setelah halaman selesai, di luar muatan awal.
+function loadDeferred() {
+  const A = CONFIG.assets;
+  document.querySelectorAll("[data-defer]").forEach((img) => { img.src = A[img.dataset.defer]; });
+  const probe = new Image();
+  probe.src = A.s1Bg;
+  s1Ready = probe.decode().then(() => true, () => false);
+}
 
 function openInvitation() {
   const btn = $("#btnBoard");
@@ -192,21 +207,45 @@ function openInvitation() {
   // izin gyro & pemutaran musik yang tidak berasal dari gesture pengguna.
   requestGyro();
   tryPlayMusic();
+  if (!s1Ready) loadDeferred();
 
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const total = reduce ? 350 : OPEN_MS;
-  const fade = $("#cinFade");
+  const app = $("#app");
   const cover = $("#cover");
-  cover.classList.add("is-opening");
+  const curtain = $("#cinFade");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-  setTimeout(() => fade.classList.add("is-on"), Math.max(0, total - FADE_MS));
-  setTimeout(() => {
+  cover.classList.add("is-opening");
+  app.classList.add("is-opening");
+
+  const finish = () => {
     cover.hidden = true;                          // undangan "sudah terbuka"
+    app.classList.remove("is-opening", "is-arriving");
     document.body.classList.remove("is-locked");
     window.scrollTo(0, 0);
     $("#s1").focus({ preventScroll: true });      // pembaca layar ikut pindah
-    fade.classList.remove("is-on");               // buka tirai ke Section 1
-  }, total);
+  };
+
+  (async () => {
+    if (!reduce) await wait(ARRIVE_MS);
+    // Latar1 harus sudah ter-decode saat muncul; beri tambahan waktu maks. 2,5 dtk.
+    const ready = !reduce && await Promise.race([s1Ready, wait(2500).then(() => false)]);
+
+    if (!ready) {                                 // tanpa gerak, atau latar belum siap
+      curtain.classList.add("is-on");
+      await wait(reduce ? 320 : FADE_MS);
+      finish();
+      curtain.classList.remove("is-on");
+      return;
+    }
+
+    app.classList.add("is-arriving");             // latar1 muncul & mundur dari zoom
+    await wait(SWAP_MS - ARRIVE_MS);
+    cover.hidden = true;                          // tersembunyi di balik latar1
+    window.scrollTo(0, 0);                        // Section 1 asli kini tepat di bawahnya
+    await wait(END_MS - SWAP_MS);
+    finish();                                     // panggung dilepas: tampilan identik
+  })();
 }
 
 function initMusicToggle() {
@@ -221,5 +260,7 @@ function initMusicToggle() {
 document.addEventListener("DOMContentLoaded", () => {
   initCover();
   initMusicToggle();
+  if (document.readyState === "complete") loadDeferred();
+  else window.addEventListener("load", loadDeferred, { once: true });
   $("#btnBoard").addEventListener("click", openInvitation);
 });

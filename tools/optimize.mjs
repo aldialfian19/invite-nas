@@ -39,6 +39,8 @@ const Q_STEP = 2;
  *   modulate        — { saturation, brightness } to settle bright art into the navy scene
  *   alphaQuality    — WebP alpha quality (default 100); 80 is plenty for decoration
  *   cleanAlpha      — snap noisy alpha after resizing (see snapAlpha)
+ *   tone            — { lo, hi, amount, contrast }: blend `amount` of a duotone over the
+ *                     colour image (a partial grade, unlike `duotone` which replaces it)
  */
 const JOBS = [
   // Cover background: full-bleed photo, no trim, cover-crop to portrait.
@@ -46,6 +48,11 @@ const JOBS = [
   // Soft/blurred derivative of the same source (Sections 1 & 9 backdrop).
   { src: 'latar0.png', out: 'cover-bg-soft.webp', width: 720, capKB: 70, trim: false, blur: 3 },
   // Cover backdrop toned to a single navy duotone so coloured foreground assets pop.
+  // Section 1 backdrop: the owner's dock scene with a "dawn" grade (variant B) so it
+  // follows the navy Cover without a jump; the warm horizon glow is added in CSS.
+  { src: 'latar1.png', out: 's1-bg.webp', width: 900, height: 1600, capKB: 140, trim: false,
+    modulate: { saturation: 0.7, brightness: 0.88 },
+    tone: { lo: '#14213D', hi: '#F3E3C2', amount: 0.5, contrast: 1.05 } },
   { src: 'latar0.png', out: 'cover-bg-navy.webp', width: 900, height: 1600, capKB: 85, trim: false,
     duotone: { lo: '#14213D', hi: '#A9B8CF', contrast: 1.15 } },
 
@@ -132,12 +139,27 @@ function snapAlpha(rgba) {
   }
 }
 
+// Mix `amount` of a lo→hi duotone into each pixel (RGB or RGBA buffer).
+function blendTone(px, channels, { lo, hi, amount, contrast = 1 }) {
+  const [l, h] = [hexToRgb(lo), hexToRgb(hi)];
+  for (let i = 0; i < px.length; i += channels) {
+    let y = (0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2]) / 255;
+    y = Math.min(1, Math.max(0, (y - 0.5) * contrast + 0.5));
+    for (let c = 0; c < 3; c++) {
+      px[i + c] = Math.round(px[i + c] * (1 - amount) + (l[c] + (h[c] - l[c]) * y) * amount);
+    }
+  }
+}
+
 async function encode(sharp, srcPath, job) {
   let source = () => buildPipeline(sharp, srcPath, job);
-  if (job.cleanAlpha) {
-    const { data, info } = await source().ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-    snapAlpha(data);
-    const raw = { width: info.width, height: info.height, channels: 4 };
+  if (job.cleanAlpha || job.tone) {
+    // Pixel-level passes: alpha is kept only when the art is a cut-out
+    const pipe = job.cleanAlpha ? source().ensureAlpha() : source().removeAlpha();
+    const { data, info } = await pipe.raw().toBuffer({ resolveWithObject: true });
+    if (job.tone) blendTone(data, info.channels, job.tone);
+    if (job.cleanAlpha) snapAlpha(data);
+    const raw = { width: info.width, height: info.height, channels: info.channels };
     source = () => sharp(data, { raw });
   }
 
