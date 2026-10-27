@@ -69,6 +69,13 @@ is the image optimizer you must create as the first task:
 - Section 1 backdrop is the owner's `latar1.png` (dock scene) graded toward dawn by the
   optimizer's `tone` option (`s1-bg.webp`), loaded after the window `load` event via
   `data-defer`, so it is outside the initial-load budget.
+- Section 1 parallax: latar1 is one flattened painting, so instead of the spec's separate
+  ship/wave layers, "life" is layered on top (CSS clouds, inline-SVG flapping gulls, sea
+  glints) plus the salam/ayat card. Every `#s1 [data-depth]` layer is moved by ONE rAF loop
+  (`startS1`) from gyro (pointer fallback) + a slow auto-sway; it runs only after the opening
+  transition (`S1.live`, `#s1.is-in`) and only while Section 1 is visible. Texts come from
+  `CONFIG.s1`; the Basmalah font is an Amiri subset whose `text=` parameter in `index.html`
+  must be regenerated if the Basmalah string changes.
 - **The Cover deliberately diverges from the spec**: no gate (arch assets are kept in
   `CONFIG.assets` for Section 9), a navy duotone backdrop (`cover-bg-navy.webp`, made by the
   `duotone` option in `tools/optimize.mjs`), a gold NA logo with a pulsing halo, `motif-border`

@@ -20,6 +20,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Noto+Sans+Buginese&family=Pinyon+Script&display=swap">
+  <!-- Basmalah (Section 1): Amiri, hanya glyph Basmalah yang diunduh (parameter text=) -->
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Amiri&display=swap&text=%D8%A8%D9%90%D8%B3%D9%92%D9%85%D9%90%20%D8%A7%D9%84%D9%84%D9%91%D9%B0%D9%87%D9%90%20%D8%A7%D9%84%D8%B1%D9%8E%D9%91%D8%AD%D9%92%D9%85%D9%B0%D9%86%D9%90%20%D8%A7%D9%84%D8%B1%D9%8E%D9%91%D8%AD%D9%90%D9%8A%D9%92%D9%85%D9%90">
 
   <!-- Preload Cover assets only -->
   <link rel="preload" as="image" href="assets/img/cover-bg-navy.webp">
@@ -109,10 +112,57 @@
         </div>
       </section>
 
-      <!-- ============ SECTION 1 — Laut yang Hidup (isi & parallax menyusul) ============ -->
+      <!-- ============ SECTION 1 — Laut yang Hidup ============
+           Lapisan parallax (data-depth = geseran maks. dalam px; negatif = melayang di depan).
+           .s1-back harus identik dengan panggung .cin-next saat transisi dilepas. -->
       <section id="s1" class="s1" aria-label="Laut yang Hidup" tabindex="-1">
-        <img class="s1-bg" data-defer="s1Bg" alt="" aria-hidden="true" width="900" height="1600" decoding="async">
-        <div class="s1-sky" aria-hidden="true"></div>
+        <div class="s1-layer s1-back" data-depth="4" aria-hidden="true">
+          <img class="s1-bg" data-defer="s1Bg" alt="" width="900" height="1600" decoding="async">
+          <div class="s1-sky"></div>
+        </div>
+
+        <!-- Kehidupan di atas lukisan: muncul setelah adegan tiba (#s1.is-in) -->
+        <div class="s1-layer s1-clouds" data-depth="9" aria-hidden="true">
+          <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
+        </div>
+        <div class="s1-layer s1-glints" data-depth="5" aria-hidden="true">
+          <i class="glint" style="--x:58%;--y:49%;--s:.8;--d:0s"></i>
+          <i class="glint" style="--x:79%;--y:53%;--s:1.1;--d:.9s"></i>
+          <i class="glint" style="--x:91%;--y:58%;--s:.9;--d:1.7s"></i>
+          <i class="glint" style="--x:70%;--y:61%;--s:.7;--d:2.4s"></i>
+          <i class="glint" style="--x:86%;--y:65%;--s:1;--d:.4s"></i>
+          <i class="glint" style="--x:47%;--y:55%;--s:.6;--d:3s"></i>
+          <i class="glint" style="--x:95%;--y:50%;--s:.75;--d:1.3s"></i>
+        </div>
+        <div class="s1-layer s1-gulls" data-depth="13" aria-hidden="true">
+          <div class="gull-path p1">
+            <svg class="gull" viewBox="-30 -14 60 28" width="30" height="14">
+              <path class="wing w-l" d="M0 0Q-8-8-16-5Q-22-3-28-8Q-20 2-10 3Q-4 3 0 1Z"/>
+              <path class="wing w-r" d="M0 0Q8-8 16-5Q22-3 28-8Q20 2 10 3Q4 3 0 1Z"/>
+              <ellipse cx="0" cy="1.5" rx="6" ry="2.4"/>
+            </svg>
+          </div>
+          <div class="gull-path p2">
+            <svg class="gull" viewBox="-30 -14 60 28" width="22" height="10">
+              <path class="wing w-l" d="M0 0Q-8-8-16-5Q-22-3-28-8Q-20 2-10 3Q-4 3 0 1Z"/>
+              <path class="wing w-r" d="M0 0Q8-8 16-5Q22-3 28-8Q20 2 10 3Q4 3 0 1Z"/>
+              <ellipse cx="0" cy="1.5" rx="6" ry="2.4"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Salam & ayat, kartu navy berbingkai emas di area langit -->
+        <div class="s1-layer s1-content" data-depth="-5">
+          <div class="s1-card">
+            <p class="s1-basmalah" id="s1Basmalah" lang="ar" dir="rtl"></p>
+            <p class="s1-salam" id="s1Salam"></p>
+            <span class="s1-divider" aria-hidden="true"></span>
+            <blockquote class="s1-verse">
+              <p id="s1Ayat"></p>
+              <cite id="s1Sumber"></cite>
+            </blockquote>
+          </div>
+        </div>
       </section>
 
     </main>

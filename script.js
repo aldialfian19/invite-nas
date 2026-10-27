@@ -24,6 +24,14 @@ const CONFIG = {
   },
   monogram: "NA",
 
+  /* ---- Section 1: salam & ayat (cocokkan terjemahan dengan sumber resmi Kemenag) ---- */
+  s1: {
+    basmalah: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ", // bila diubah, perbarui juga text= font Amiri di index.html
+    salam: "Assalamu'alaikum Warahmatullahi Wabarakatuh",
+    ayat: "Di antara tanda-tanda (kebesaran)-Nya ialah bahwa Dia menciptakan pasangan-pasangan untukmu dari (jenis) dirimu sendiri agar kamu merasa tenteram kepadanya. Dia menjadikan di antaramu rasa cinta dan kasih sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.",
+    sumber: "QS. Ar-Rum: 21",
+  },
+
   /* ---- Tanggal ---- */
   hari: "Sabtu",
   tanggalCover: "19 · 12 · 2026",
@@ -146,7 +154,7 @@ function initCover() {
 }
 
 /* ----------------------- buka undangan (tombol Buka Undangan) ----------- */
-let gyroGranted = false; // dipakai Section 1 nanti
+let gyroGranted = false; // Section 1 memakai gyro bila diizinkan
 
 async function requestGyro() {
   try {
@@ -157,6 +165,7 @@ async function requestGyro() {
     } else {
       gyroGranted = true; // non-iOS: izin tak diperlukan
     }
+    if (gyroGranted) enableGyro();
   } catch { gyroGranted = false; }
 }
 
@@ -225,6 +234,9 @@ function openInvitation() {
     document.body.classList.remove("is-locked");
     window.scrollTo(0, 0);
     $("#s1").focus({ preventScroll: true });      // pembaca layar ikut pindah
+    S1.live = true;                               // adegan tiba → lapisan hidup & kartu muncul
+    $("#s1").classList.add("is-in");
+    startS1();
   };
 
   (async () => {
@@ -257,10 +269,86 @@ function initMusicToggle() {
   });
 }
 
+/* ------------------------- Section 1: laut yang hidup -------------------- */
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+
+const S1 = {
+  layers: [],              // { el, depth } dari [data-depth]
+  target: { x: 0, y: 0 },  // arah gyro / pointer, -1..1
+  cur: { x: 0, y: 0 },     // arah yang dihaluskan (lerp 0.08)
+  gyro: false,             // true begitu event gyro pertama masuk
+  beta0: null,             // kemiringan genggam awal = posisi netral
+  live: false,             // true setelah transisi Buka Undangan selesai
+  visible: false,
+  raf: 0,
+};
+
+function initS1() {
+  const c = CONFIG.s1;
+  $("#s1Basmalah").textContent = c.basmalah;
+  $("#s1Salam").textContent = c.salam;
+  $("#s1Ayat").textContent = c.ayat;
+  $("#s1Sumber").textContent = c.sumber;
+
+  S1.layers = [...document.querySelectorAll("#s1 [data-depth]")]
+    .map((el) => ({ el, depth: parseFloat(el.dataset.depth) }));
+
+  const sec = $("#s1");
+  new IntersectionObserver(([entry]) => {
+    S1.visible = entry.isIntersecting;
+    sec.classList.toggle("is-paused", !entry.isIntersecting);
+    startS1();
+  }).observe(sec);
+
+  // Desktop, atau izin gyro ditolak: arah dari posisi pointer
+  sec.addEventListener("pointermove", (e) => {
+    if (S1.gyro) return;
+    const r = sec.getBoundingClientRect();
+    S1.target.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+    S1.target.y = ((e.clientY - r.top) / r.height) * 2 - 1;
+  });
+  sec.addEventListener("pointerleave", () => {
+    if (!S1.gyro) S1.target.x = S1.target.y = 0;
+  });
+}
+
+function enableGyro() {
+  window.addEventListener("deviceorientation", (e) => {
+    if (e.gamma == null || e.beta == null) return;
+    S1.gyro = true;
+    if (S1.beta0 == null) S1.beta0 = e.beta;
+    S1.target.x = clamp(e.gamma / 30, -1, 1);
+    S1.target.y = clamp((e.beta - S1.beta0) / 30, -1, 1);
+  });
+}
+
+// Satu loop rAF untuk seluruh Section 1: tiap lapisan bergeser sejauh data-depth
+// (px) mengikuti arah gyro/pointer plus ayunan otomatis pelan; berhenti sendiri saat
+// Section 1 tak terlihat, dan tidak jalan sama sekali bila prefers-reduced-motion.
+function startS1() {
+  if (!S1.live || !S1.visible || S1.raf) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const t0 = performance.now();
+  const tick = (now) => {
+    if (!S1.visible) { S1.raf = 0; return; }
+    S1.cur.x += (S1.target.x - S1.cur.x) * 0.08;
+    S1.cur.y += (S1.target.y - S1.cur.y) * 0.08;
+    const t = (now - t0) / 1000;
+    const x = clamp(S1.cur.x + Math.sin(t * 0.57) * 0.25, -1, 1);  // ayunan ±11 dtk
+    const y = clamp(S1.cur.y + Math.sin(t * 0.9) * 0.35, -1, 1);   // ayunan ±7 dtk
+    for (const { el, depth } of S1.layers) {
+      el.style.translate = `${(x * depth).toFixed(2)}px ${(y * depth * 0.6).toFixed(2)}px`;
+    }
+    S1.raf = requestAnimationFrame(tick);
+  };
+  S1.raf = requestAnimationFrame(tick);
+}
+
 /* ------------------------------ boot ------------------------------------ */
 document.addEventListener("DOMContentLoaded", () => {
   initCover();
   initMusicToggle();
+  initS1();
   if (document.readyState === "complete") loadDeferred();
   else window.addEventListener("load", loadDeferred, { once: true });
   $("#btnBoard").addEventListener("click", openInvitation);
