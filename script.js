@@ -180,11 +180,12 @@ function setMusicIcon(playing) {
 }
 
 // Durasi transisi (samakan dengan CSS #cover.is-opening & #app.is-arriving):
-// Cover keluar + kamera mendorong, lalu latar Section 1 muncul (0,8 dtk) dan
-// "mundur" dari zoom sampai END_MS, saat panggung dilepas di atas Section 1 asli.
-const ARRIVE_MS = 2200;   // #app.is-arriving: latar1 mulai muncul
-const SWAP_MS   = 3000;   // latar1 sudah menutup penuh → Cover disembunyikan di baliknya
-const END_MS    = 4100;   // zoom selesai → panggung dilepas
+// Cover keluar + kamera mendorong, layar meredup ke gelap (0,6 dtk), lalu dermaga
+// Section 1 terang dari gelap sambil mundur dari zoom sampai END_MS, saat panggung
+// dilepas di atas Section 1 asli.
+const ARRIVE_MS = 2200;   // #app.is-arriving: layar mulai meredup
+const SWAP_MS   = 2800;   // gelap penuh → Cover disembunyikan di baliknya
+const END_MS    = 4800;   // terang & zoom selesai, bar letterbox sudah ditarik → panggung dilepas
 const FADE_MS   = 600;    // tirai navy (reduced-motion / latar1 belum termuat)
 
 let s1Ready = null;       // Promise<boolean>: latar Section 1 siap ditampilkan

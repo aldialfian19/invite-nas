@@ -56,11 +56,12 @@ is the image optimizer you must create as the first task:
   `IntersectionObserver`. Animate `transform`/`opacity` only. Honor `prefers-reduced-motion`.
   **Exception (owner's decision): the Cover** has CSS-only swaying flora, a bobbing pinisi and
   drifting sabbe bands; `#cover.is-paused` (toggled by an IntersectionObserver) pauses them.
-  Pressing "Buka Undangan" plays a ~4 s cinematic: `#cover.is-opening` (text, ticket and flora
+  Pressing "Buka Undangan" plays a ~4.8 s cinematic: `#cover.is-opening` (text, ticket and flora
   exit, camera push-in with tilt, the pinisi sails out left) and `#app.is-opening` (letterbox
-  bars + vignette in `.cin-frame`), then `#app.is-arriving` fades in `.cin-next` — a copy of
-  Section 1's opening view that settles from a zoom — the Cover is hidden behind it, and the
-  stage is released over the identical real Section 1. `.cin-next` and `#s1` share `.s1-bg` /
+  bars + vignette in `.cin-frame`), then `#app.is-arriving` dims to dark and reveals
+  `.cin-next` — a copy of Section 1's opening view that brightens out of the dark while
+  settling from a zoom. The Cover is hidden behind the dark, and the stage is released over
+  the identical real Section 1. `.cin-next` and `#s1` share `.s1-bg` /
   `.s1-sky`, so keep them visually identical. `ARRIVE_MS`/`SWAP_MS`/`END_MS` in `script.js`
   must match the CSS timings. The navy curtain (`#cinFade`) is only the fallback for
   reduced-motion or a Section 1 backdrop that has not loaded. Gyro permission and music are
