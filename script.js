@@ -178,14 +178,35 @@ function setMusicIcon(playing) {
   $("#musicIconUse").setAttribute("href", playing ? "#i-music-on" : "#i-music-off");
 }
 
-async function openInvitation() {
+// Durasi transisi sinematik Cover (samakan dengan CSS #cover.is-opening):
+// kapal & kamera selesai ±3,2 dtk, layar navy menutup 0,6 dtk sebelum pindah.
+const OPEN_MS = 3300;
+const FADE_MS = 600;
+
+function openInvitation() {
   const btn = $("#btnBoard");
+  if (btn.disabled) return;
   btn.disabled = true;
 
-  await requestGyro();                  // (b) minta izin gyro dari ketukan
-  document.body.classList.remove("is-locked"); // (a) buka kunci scroll
-  tryPlayMusic();                        // (c) putar musik bila ada
-  $("#s1").scrollIntoView({ behavior: "smooth", block: "start" }); // (d) scroll halus
+  // Dipanggil langsung di dalam ketukan, sebelum ada await/jeda: iOS menolak
+  // izin gyro & pemutaran musik yang tidak berasal dari gesture pengguna.
+  requestGyro();
+  tryPlayMusic();
+
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const total = reduce ? 350 : OPEN_MS;
+  const fade = $("#cinFade");
+  const cover = $("#cover");
+  cover.classList.add("is-opening");
+
+  setTimeout(() => fade.classList.add("is-on"), Math.max(0, total - FADE_MS));
+  setTimeout(() => {
+    cover.hidden = true;                          // undangan "sudah terbuka"
+    document.body.classList.remove("is-locked");
+    window.scrollTo(0, 0);
+    $("#s1").focus({ preventScroll: true });      // pembaca layar ikut pindah
+    fade.classList.remove("is-on");               // buka tirai ke Section 1
+  }, total);
 }
 
 function initMusicToggle() {

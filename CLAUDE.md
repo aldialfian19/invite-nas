@@ -56,6 +56,11 @@ is the image optimizer you must create as the first task:
   `IntersectionObserver`. Animate `transform`/`opacity` only. Honor `prefers-reduced-motion`.
   **Exception (owner's decision): the Cover** has CSS-only swaying flora, a bobbing pinisi and
   drifting sabbe bands; `#cover.is-paused` (toggled by an IntersectionObserver) pauses them.
+  Pressing "Buka Undangan" plays a ~3.3 s CSS-transition cinematic (`#cover.is-opening`: text,
+  ticket and flora exit, camera push-in with tilt, letterbox bars, the pinisi sails out left),
+  then a navy curtain (`#cinFade`) swaps to Section 1 and the Cover stays hidden for the visit.
+  `OPEN_MS`/`FADE_MS` in `script.js` must match those CSS timings. Gyro permission and music are
+  triggered synchronously in the click (iOS rejects them after an await or delay).
 - **The Cover deliberately diverges from the spec**: no gate (arch assets are kept in
   `CONFIG.assets` for Section 9), a navy duotone backdrop (`cover-bg-navy.webp`, made by the
   `duotone` option in `tools/optimize.mjs`), a gold NA logo with a pulsing halo, `motif-border`
