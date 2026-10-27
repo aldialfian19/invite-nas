@@ -87,9 +87,8 @@ const CONFIG = {
     sprigStem:    "assets/img/sprig-stem.webp",
     sprigBranch:  "assets/img/sprig-branch.webp",
     leafBush:     "assets/img/leaf-bush.webp",
-    sabbeH:      "assets/svg/gen/sabbe-h.svg",     // bingkai lipa' sabbe Section 1 (tools/make-sabbe.mjs)
-    sabbeV:      "assets/svg/gen/sabbe-v.svg",
-    sailboatMini:"assets/svg/gen/sailboat-mini.svg",
+    sabbeDrape:  "assets/svg/gen/sabbe-drape.svg", // tirai lipa' sabbe Section 1 (tools/make-sabbe.mjs)
+    sailboatMini:"assets/svg/gen/sailboat-mini.svg", // aksen perahu kecil, untuk Section 5
     waveBack:    "assets/svg/gen/wave-back.svg",   // ombak Section 1 (tools/make-waves.mjs)
     waveMid:     "assets/svg/gen/wave-mid.svg",
     waveFront:   "assets/svg/gen/wave-front.svg",
@@ -213,8 +212,6 @@ function loadDeferred() {
   root.setProperty("--wave-back-img",  `url("${A.waveBack}")`);
   root.setProperty("--wave-mid-img",   `url("${A.waveMid}")`);
   root.setProperty("--wave-front-img", `url("${A.waveFront}")`);
-  root.setProperty("--sabbe-h-img",    `url("${A.sabbeH}")`);
-  root.setProperty("--sabbe-v-img",    `url("${A.sabbeV}")`);
   const probe = new Image();
   probe.src = A.coverBgSoft;
   s1Ready = probe.decode().catch(() => {});
