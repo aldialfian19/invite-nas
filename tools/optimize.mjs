@@ -50,16 +50,13 @@ const JOBS = [
   // Soft/blurred derivative of the same source (Sections 1 & 9 backdrop).
   { src: 'latar0.png', out: 'cover-bg-soft.webp', width: 720, capKB: 70, trim: false, blur: 3 },
   // Cover backdrop toned to a single navy duotone so coloured foreground assets pop.
-  // Section 2–9 backdrops, one per zone (A pagi, B siang, C senja; zone D is plain CSS).
-  // Light tone grades pull the bright painted scenes toward the navy/gold palette.
-  { src: 'latar-pesisir.png', out: 'bg-pesisir.webp', width: 900, height: 1600, capKB: 180, trim: false,
-    modulate: { saturation: 0.9 },
-    // the pasted house sits on a flat black slab: shade it as dark grass instead
-    recolor: { box: [0.105, 0.52, 0.51, 0.548], maxLum: 60, to: '#4C6F2B', amount: 0.9 },
-    tone: { lo: '#14213D', hi: '#F3E3C2', amount: 0.18 } },
-  { src: 'latardermaga.png', out: 'bg-dermaga.webp', width: 900, height: 1600, capKB: 140, trim: false,
-    modulate: { saturation: 0.85, brightness: 0.95 },
-    tone: { lo: '#14213D', hi: '#F3E3C2', amount: 0.25 } },
+  // Section 2–selesai backdrops. Pesisir & dermaga are greyed to the same navy duotone as
+  // the Cover's latar0, so text can sit on them without boxes; the sunset keeps its colour
+  // for the closing section. The other zones are plain CSS textures.
+  { src: 'latar-pesisir.png', out: 'bg-pesisir.webp', width: 900, height: 1600, capKB: 110, trim: false,
+    duotone: { lo: '#14213D', hi: '#A9B8CF', contrast: 1.1 } },
+  { src: 'latardermaga.png', out: 'bg-dermaga.webp', width: 900, height: 1600, capKB: 110, trim: false,
+    duotone: { lo: '#14213D', hi: '#A9B8CF', contrast: 1.1 } },
   // landscape 3:2 source: the cover-crop keeps the upright centre (sun + its reflection)
   { src: 'latar-sunset.png', out: 'bg-sunset.webp', width: 900, height: 1600, capKB: 120, trim: false },
   { src: 'latar0.png', out: 'cover-bg-navy.webp', width: 900, height: 1600, capKB: 85, trim: false,

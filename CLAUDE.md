@@ -6,7 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A one-page digital wedding invitation for Nunu & Aldi (19 December 2026, Palopo), themed
 around a Bugis *pinisi* voyage ("Satu Pelayaran"), built section by section. All sections
-(0–9) exist; Sections 3 (Kisah) and 8 (Hadiah) stay hidden until the couple's data is in `CONFIG`.
+exist: Cover, Section 1, then Ayat, Kedua Mempelai, Acara, Lokasi, Perjalanan Mempelai, Galeri,
+Hadiah (hidden until its data is in `CONFIG`) and Penutup.
 
 The full, authoritative spec lives in
 [prompt-undangan-pinisi.md](prompt-undangan-pinisi.md).
@@ -70,36 +71,51 @@ is the image optimizer you must create as the first task:
   not the SVGs), and `pinisi-side` between back and mid waves; over it blue-white-gold lipa'
   sabbe drapes drawn back from the top corners (`sabbe-drape.svg` from
   `node tools/make-sabbe.mjs`, right one mirrored, both swaying; the centre pennant and top
-  gold line are separate static elements so the out-of-phase sway never splits them), the NA
-  logo + Bismillah + salam above the ship, the QS Ar-Rum card over the front wave, and a
-  "Gulir ke bawah" cue — Section 2 is reached by plain scrolling. Owner's calls: no flowers,
+  gold line are separate static elements so the out-of-phase sway never splits them), only the
+  NA logo + Bismillah above the ship, the salam + `CONFIG.s1.undangan` line (no box) over the
+  front wave (raised to 33% so the text sits below its crest), and a "Gulir ke bawah" cue — Section 2 is reached by plain scrolling. Owner's calls: no flowers,
   no small boats and no rectangular frame in Section 1.
   `#s1.is-intro` (added at the swap, never removed) is a one-off entrance: camera crane from
   the water, waves rise, sun rises behind the ship, the pinisi sails in from the right, drapes
-  sweep in, logo/Bismillah/salam, QS Ar-Rum after a 1 s pause, then the scroll cue. Entrance animations sit
+  sweep in, logo/Bismillah, the salam + invitation line, then the scroll cue. Entrance animations sit
   on child elements, never on `.s1-layer` wrappers, because the rAF loop writes `translate` on
   the wrappers and a CSS animation would override it. ONE rAF loop (`startS1`) moves every `#s1 [data-depth]` layer by
   gyro (pointer fallback) + slow auto-sway and bobs/tilts the ship; it starts at the swap and
   stops while Section 1 is off screen. Waves extend 24px below the edge so parallax never
   opens a gap. Texts come from `CONFIG.s1`; the Basmalah font is an Amiri subset whose
   `text=` parameter in `index.html` must be regenerated if the Basmalah string changes.
-- **Sections 2–9 are a normal scrolling page** (owner's decision, revised spec BAGIAN 2) over
-  four background zones in `index.html`: `.zone-a` `bg-pesisir` (S2–3), `.zone-b` `bg-dermaga`
-  (S4–5), `.zone-c` `bg-sunset` (S6–7), `.zone-d` plain CSS night sky (S8–9). Each zone has a
-  sticky `.zone-bg` 124svh tall with a faded top 24svh, stuck at `top:-24svh`, and zones overlap
-  by 24svh: the next background slides up over the previous one like a comic panel, and the
-  faded strip is off screen once stuck. This needs `#app { overflow:clip }` — `overflow:hidden`
-  makes `#app` a scroll container and silently breaks sticky. Section themes come from front
-  assets (houses + couple in S2, lighthouse + compass in S6, chest in S8), not extra backgrounds.
-  Text nodes are filled from `CONFIG` via `data-text="bride.nama"` paths; optional sections
-  and their menu items are hidden while their data is empty.
+- **Below Section 1 the page follows the owner's reference** (satu.love "Dandelion Quartz –
+  Celeste", spec BAGIAN 2): short sections (`.sec-short` = min 100svh, centred), a big script
+  title only (no subtitles/story lines), text straight on the background without cards, and a
+  different left/right `.frame` per section (owner's flora cut-outs, `motif-border` sabbe
+  ribbons, `edge-wave.svg` vertical waves, palms). When a section enters view `.is-in` is added
+  once: `.fr` frame pieces slide in from the edges, then `[data-anim]` items fade up (titles and
+  `data-anim="zoom"` items zoom out) staggered by `--i` set in `initReveal()`. Journey stops get
+  their own `.is-in` because that section is taller than the screen.
+- **Background zones**: `.zone-p1` plain CSS texture (Ayat), `.zone-a` `bg-pesisir` (Mempelai),
+  `.zone-b` `bg-dermaga` (Acara, Lokasi), `.zone-p2` plain texture (Perjalanan, Galeri, Hadiah),
+  `.zone-c` `bg-sunset` in full colour (Penutup only). Pesisir & dermaga are greyed with the
+  same navy `duotone` as the Cover's latar0. Each zone has a sticky `.zone-bg` 124svh tall with
+  a faded top 24svh, stuck at `top:-24svh`, and zones overlap by 24svh: the next background
+  slides up over the previous one like a comic panel, and the faded strip is off screen once
+  stuck. This needs `#app { overflow:clip }` — `overflow:hidden` makes `#app` a scroll
+  container and silently breaks sticky. Text nodes are filled from `CONFIG` via
+  `data-text="bride.nama"` paths.
+- **Perjalanan Mempelai** (`CONFIG.perjalanan`, 3 stops: Pertemuan, Lamaran, Pernikahan): each
+  stop has a one-line description, up to 3 photos (shared lightbox with Galeri) and a "lite"
+  YouTube preview — only the `i.ytimg.com` thumbnail loads; the `youtube-nocookie` iframe is
+  inserted on tap and background music pauses. Empty photos/video show "menyusul" boxes. The
+  descriptions in `CONFIG` are placeholders for the couple to replace. A sticky mini map on the
+  left (`#tripMap`) moves a small pinisi along a dashed path: `initTripMap()` interpolates so
+  the ship reaches flag *i* when stop *i* is at mid-screen; it only recalculates on scroll while
+  the section is visible (no loop). The old "Kisah" and "Satu Kapal" sections were removed.
 - **Floating menu** `#fnav` (bottom centre) appears when the opening finishes (`showNav()` in
-  `finish()`); items map to sections by `data-to` ↔ `data-nav` (Section 4 counts as Acara, the
+  `finish()`); items map to sections by `data-to` ↔ `data-nav` (Ayat counts as Pembuka, the
   closing section has no item). The music button sits above it. The countdown only ticks while
-  Section 5 is visible.
-- `latar1.png` was replaced by `latardermaga.png`. `tools/optimize.mjs` has a `recolor` option
-  (pulls pixels darker than `maxLum` inside a fractional box toward a colour), used to turn a
-  pasted black slab under the house in `latar-pesisir.png` into grass shadow.
+  Acara is visible.
+- `latar1.png` was replaced by `latardermaga.png`. `tools/optimize.mjs` still has a `recolor`
+  option (pulls pixels darker than `maxLum` inside a fractional box toward a colour); it is no
+  longer used now that pesisir is duotoned.
 - **The Cover deliberately diverges from the spec**: no gate (arch assets are kept in
   `CONFIG.assets` for Section 9), a navy duotone backdrop (`cover-bg-navy.webp`, made by the
   `duotone` option in `tools/optimize.mjs`), a gold NA logo with a pulsing halo, `motif-border`

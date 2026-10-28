@@ -58,6 +58,7 @@
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12Z"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
     <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5Z" fill="currentColor"/></symbol>
     <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
   </svg>
 
@@ -127,8 +128,8 @@
       <!-- ============ SECTION 1 — Laut yang Hidup ============
            Parallax (belakang → depan, data-depth = geseran maks. dalam px, negatif = melayang
            di depan): langit fajar CSS, latar0 blur, matahari terbit, awan, camar, ombak belakang,
-           pinisi, ombak tengah, ombak depan; di atasnya tirai lipa' sabbe, logo NA + Bismillah +
-           salam, QS Ar-Rum 21, dan petunjuk gulir. Satu loop rAF di script.js.
+           pinisi, ombak tengah, ombak depan; di atasnya tirai lipa' sabbe, logo NA + Bismillah,
+           salam + kalimat undangan di bawah, dan petunjuk gulir. Satu loop rAF di script.js.
            Saat tiba dari Cover, #s1.is-intro memainkan kemunculan berurutan + gerak kamera;
            animasi kemunculan dipasang di elemen anak, karena pembungkus .s1-layer digeser rAF. -->
       <section id="s1" class="s1" data-nav="s1" aria-label="Laut yang Hidup" tabindex="-1">
@@ -186,15 +187,14 @@
         <div class="s1-layer s1-head" data-depth="-4">
           <img class="s1-logo" data-defer="monogram" alt="" aria-hidden="true" width="144" height="240" decoding="async">
           <p class="s1-basmalah" id="s1Basmalah" lang="ar" dir="rtl"></p>
-          <p class="s1-salam" id="s1Salam"></p>
         </div>
 
-        <!-- QS Ar-Rum 21: muncul terakhir, di atas ombak depan -->
+        <!-- Salam + kalimat undangan: muncul terakhir, di atas ombak depan (tanpa kotak) -->
         <div class="s1-layer s1-quote" data-depth="-6">
-          <blockquote class="s1-verse">
-            <p id="s1Ayat"></p>
-            <cite id="s1Sumber"></cite>
-          </blockquote>
+          <div class="s1-greet">
+            <p class="s1-salam" id="s1Salam"></p>
+            <p class="s1-invite" id="s1Undangan"></p>
+          </div>
         </div>
 
         <!-- Petunjuk lanjut: cukup gulir ke bawah -->
@@ -204,67 +204,79 @@
         </div>
       </section>
 
-      <!-- ============ SECTION 2–9: halaman biasa di atas 4 zona latar bersambung ============
-           Tiap .zone punya panel latar sticky (.zone-bg) setinggi layar: latar diam selama section
-           di zona itu discroll, lalu panel zona berikutnya naik menyambung dengan tepi atas yang
-           memudar (seperti panel komik). A pesisir (pagi) · B dermaga (siang) · C senja · D malam
-           (polos, CSS). Teks data diisi dari CONFIG lewat data-text; section tanpa data disembunyikan. -->
+      <!-- ============ SECTION 2 – selesai: section pendek di atas 5 zona latar bersambung ============
+           Tiap .zone punya panel latar sticky (.zone-bg): latar diam selama section di zona itu
+           discroll, lalu panel zona berikutnya naik menyambung dengan tepi atas yang memudar
+           (seperti panel komik). P1 polos bertekstur · A pesisir abu-abu · B dermaga abu-abu ·
+           P2 polos bertekstur · C senja. Tiap section punya bingkai kiri-kanan (.frame) yang
+           masuk dari tepi saat section terlihat, lalu teks [data-anim] muncul berurutan.
+           Teks data diisi dari CONFIG lewat data-text; section tanpa data disembunyikan. -->
+      <div class="zone zone-p1">
+        <div class="zone-bg zone-plain" aria-hidden="true"></div>
+
+        <!-- ===== AYAT — QS Ar-Rum 21 ===== -->
+        <section id="ayat" class="sec sec-short" data-nav="s1" aria-label="QS Ar-Rum ayat 21">
+          <div class="frame frame-sabbe" aria-hidden="true">
+            <span class="fr fr-ribbon is-l"></span><span class="fr fr-ribbon is-r"></span>
+            <img class="fr fr-sprig-l" data-defer="sprigBranch" alt="" width="300" height="257" decoding="async" loading="lazy">
+            <img class="fr fr-sprig-r" data-defer="sprigBranch" alt="" width="300" height="257" decoding="async" loading="lazy">
+          </div>
+          <div class="sec-body">
+            <img class="ayat-logo" data-defer="monogram" alt="" aria-hidden="true" width="144" height="240" decoding="async" loading="lazy" data-anim>
+            <blockquote class="ayat">
+              <p id="ayatText" data-anim></p>
+              <cite id="ayatSrc" data-anim></cite>
+            </blockquote>
+          </div>
+        </section>
+      </div>
+
       <div class="zone zone-a">
         <div class="zone-bg" aria-hidden="true">
           <img loading="lazy" data-defer="bgPesisir" alt="" width="900" height="1600" decoding="async">
         </div>
 
-        <!-- ===== SECTION 2 — Dari Dua Rumah (Mempelai) ===== -->
-        <section id="s2" class="sec s2" data-nav="s2" aria-labelledby="s2-title">
-          <header class="sec-head" data-reveal>
-            <p class="sec-kicker">Mempelai</p>
-            <h2 class="sec-title" id="s2-title">Dari Dua Rumah</h2>
-            <p class="sec-sub">Di dua kampung, dua rumah menyalakan pelita, membesarkan dua hati yang kelak bertemu.</p>
-          </header>
+        <!-- ===== KEDUA MEMPELAI ===== -->
+        <section id="mempelai" class="sec" data-nav="mempelai" aria-labelledby="mempelai-title">
+          <div class="frame frame-bloom" aria-hidden="true">
+            <img class="fr fr-tl" data-defer="bloomCascade" alt="" width="380" height="461" decoding="async" loading="lazy">
+            <img class="fr fr-tr" data-defer="sprigStem" alt="" width="220" height="427" decoding="async" loading="lazy">
+            <img class="fr fr-ml" data-defer="sprigBerry" alt="" width="160" height="413" decoding="async" loading="lazy">
+            <img class="fr fr-br" data-defer="bloomTall" alt="" width="340" height="505" decoding="async" loading="lazy">
+          </div>
+          <div class="sec-body">
+            <h2 class="sec-title" id="mempelai-title" data-anim>Kedua Mempelai</h2>
 
-          <article class="couple" data-person="bride" data-reveal>
-            <div class="couple-art">
-              <img loading="lazy" class="couple-house" data-defer="house1" alt="" width="800" height="635" decoding="async">
-              <img loading="lazy" class="couple-person" data-defer="brideIllust" alt="Ilustrasi mempelai wanita" width="329" height="1100" decoding="async">
-            </div>
-            <div class="card couple-card">
-              <p class="couple-call" data-text="bride.panggilan"></p>
-              <h3 class="couple-name" data-text="bride.nama"></h3>
-              <p class="couple-rel" data-text="bride.keterangan"></p>
-              <p class="couple-parents" data-text="bride.orangTua"></p>
+            <article class="couple" data-person="bride">
+              <div class="couple-art" data-anim="zoom">
+                <img loading="lazy" class="couple-house" data-defer="house1" alt="" width="800" height="635" decoding="async">
+                <img loading="lazy" class="couple-person" data-defer="brideIllust" alt="Ilustrasi mempelai wanita" width="329" height="1100" decoding="async">
+              </div>
+              <p class="couple-call" data-text="bride.panggilan" data-anim></p>
+              <h3 class="couple-name" data-text="bride.nama" data-anim></h3>
+              <p class="couple-rel" data-text="bride.keterangan" data-anim></p>
+              <p class="couple-parents" data-text="bride.orangTua" data-anim></p>
               <a class="couple-ig" target="_blank" rel="noopener" hidden>
                 <svg class="ico" aria-hidden="true"><use href="#i-instagram"/></svg><span></span>
               </a>
-            </div>
-          </article>
+            </article>
 
-          <p class="couple-amp" aria-hidden="true" data-reveal>&amp;</p>
+            <p class="couple-amp" aria-hidden="true" data-anim="zoom">&amp;</p>
 
-          <article class="couple is-flip" data-person="groom" data-reveal>
-            <div class="couple-art">
-              <img loading="lazy" class="couple-house" data-defer="house2" alt="" width="800" height="763" decoding="async">
-              <img loading="lazy" class="couple-person" data-defer="groomIllust" alt="Ilustrasi mempelai pria" width="344" height="1100" decoding="async">
-            </div>
-            <div class="card couple-card">
-              <p class="couple-call" data-text="groom.panggilan"></p>
-              <h3 class="couple-name" data-text="groom.nama"></h3>
-              <p class="couple-rel" data-text="groom.keterangan"></p>
-              <p class="couple-parents" data-text="groom.orangTua"></p>
+            <article class="couple is-flip" data-person="groom">
+              <div class="couple-art" data-anim="zoom">
+                <img loading="lazy" class="couple-house" data-defer="house2" alt="" width="800" height="763" decoding="async">
+                <img loading="lazy" class="couple-person" data-defer="groomIllust" alt="Ilustrasi mempelai pria" width="344" height="1100" decoding="async">
+              </div>
+              <p class="couple-call" data-text="groom.panggilan" data-anim></p>
+              <h3 class="couple-name" data-text="groom.nama" data-anim></h3>
+              <p class="couple-rel" data-text="groom.keterangan" data-anim></p>
+              <p class="couple-parents" data-text="groom.orangTua" data-anim></p>
               <a class="couple-ig" target="_blank" rel="noopener" hidden>
                 <svg class="ico" aria-hidden="true"><use href="#i-instagram"/></svg><span></span>
               </a>
-            </div>
-          </article>
-        </section>
-
-        <!-- ===== SECTION 3 — Pulau demi Pulau (Kisah) — tampil hanya bila CONFIG.kisah diisi ===== -->
-        <section id="s3" class="sec s3" data-nav="s3" aria-labelledby="s3-title" hidden>
-          <header class="sec-head" data-reveal>
-            <p class="sec-kicker">Kisah</p>
-            <h2 class="sec-title" id="s3-title">Pulau demi Pulau</h2>
-            <p class="sec-sub">Sebelum berlayar bersama, ada perjalanan yang mempertemukan kami.</p>
-          </header>
-          <ol class="story" id="storyList"></ol>
+            </article>
+          </div>
         </section>
       </div>
 
@@ -273,41 +285,104 @@
           <img loading="lazy" data-defer="bgDermaga" alt="" width="900" height="1600" decoding="async">
         </div>
 
-        <!-- ===== SECTION 4 — Satu Kapal, Satu Tujuan ===== -->
-        <section id="s4" class="sec s4" data-nav="s5" aria-labelledby="s4-title">
-          <img loading="lazy" class="s4-ship" data-defer="pinisiFront" alt="Kapal pinisi tampak depan" width="800" height="1252" decoding="async" data-reveal>
-          <div class="card card-ivory s4-card" data-reveal>
-            <h2 class="sec-title" id="s4-title">Satu Kapal, Satu Tujuan</h2>
-            <p class="s4-doa"><em>“Baarakallahu laka wa baaraka ‘alaika wa jama‘a bainakumaa fii khair.”</em></p>
-            <p class="s4-arti">“Semoga Allah memberkahimu dalam suka maupun duka, dan mengumpulkan kalian berdua dalam kebaikan.”</p>
-            <p class="s4-src">HR. Abu Dawud, At-Tirmidzi &amp; Ibnu Majah</p>
-            <p class="s4-quote">Di atas satu kapal, kami belajar menjadi nakhoda dan juru mudi yang saling melengkapi.</p>
+        <!-- ===== ACARA ===== -->
+        <section id="acara" class="sec sec-short" data-nav="acara" aria-labelledby="acara-title">
+          <div class="frame frame-wave" aria-hidden="true">
+            <span class="fr fr-wave is-l"></span><span class="fr fr-wave is-r"></span>
           </div>
-        </section>
-
-        <!-- ===== SECTION 5 — Layar Terkembang (Acara) ===== -->
-        <section id="s5" class="sec s5" data-nav="s5" aria-labelledby="s5-title">
-          <header class="sec-head" data-reveal>
-            <p class="sec-kicker">Acara</p>
-            <h2 class="sec-title" id="s5-title">Layar Terkembang</h2>
-          </header>
-          <div class="card s5-card" data-reveal>
-            <img loading="lazy" class="s5-boat is-l" data-defer="sailboatMini" alt="" aria-hidden="true" width="60" height="56" decoding="async">
-            <img loading="lazy" class="s5-boat is-r" data-defer="sailboatMini" alt="" aria-hidden="true" width="60" height="56" decoding="async">
-            <p class="s5-open">Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan putra-putri kami, yang akan diselenggarakan pada:</p>
-            <p class="s5-date"><span class="d-day" data-text="hari"></span><span class="d-num" id="dateNum"></span><span class="d-month" id="dateMonth"></span></p>
-            <div class="s5-events" id="eventList"></div>
-          </div>
-          <div class="card countdown" data-reveal>
-            <p class="cd-label">Menuju hari bahagia</p>
-            <div class="cd" id="countdown" role="timer" aria-live="off">
+          <div class="sec-body">
+            <h2 class="sec-title" id="acara-title" data-anim>Acara</h2>
+            <p class="date-big" data-anim><span class="d-day" data-text="hari"></span><span class="d-num" id="dateNum"></span><span class="d-month" id="dateMonth"></span></p>
+            <div class="events" id="eventList"></div>
+            <div class="cd" id="countdown" role="timer" aria-live="off" data-anim>
               <span><b data-cd="d">0</b>Hari</span><span><b data-cd="h">0</b>Jam</span>
               <span><b data-cd="m">0</b>Menit</span><span><b data-cd="s">0</b>Detik</span>
             </div>
             <p class="cd-done" id="cdDone" hidden>Kapal telah berlayar</p>
-            <button type="button" class="btn-gold" id="btnIcs">
+            <button type="button" class="btn-gold" id="btnIcs" data-anim>
               <svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><span>Simpan ke Kalender</span>
             </button>
+          </div>
+        </section>
+
+        <!-- ===== LOKASI ===== -->
+        <section id="lokasi" class="sec sec-short" data-nav="lokasi" aria-labelledby="lokasi-title">
+          <div class="frame frame-palm" aria-hidden="true">
+            <img class="fr fr-bl" data-defer="palmLean" alt="" width="360" height="447" decoding="async" loading="lazy">
+            <img class="fr fr-br" data-defer="palmCurve" alt="" width="360" height="466" decoding="async" loading="lazy">
+            <img class="fr fr-bush" data-defer="leafBush" alt="" width="280" height="284" decoding="async" loading="lazy">
+          </div>
+          <div class="sec-body">
+            <h2 class="sec-title" id="lokasi-title" data-anim>Lokasi</h2>
+            <div class="loc-scene" aria-hidden="true" data-anim="zoom">
+              <img loading="lazy" class="loc-compass" data-defer="compass" alt="" width="120" height="120" decoding="async">
+              <span class="loc-beam"></span>
+              <img loading="lazy" class="loc-lighthouse" data-defer="lighthouse" alt="" width="120" height="260" decoding="async">
+            </div>
+            <p class="loc-name" data-text="tempat.nama" data-anim></p>
+            <p class="loc-long" data-text="tempat.namaPanjang" data-anim></p>
+            <p class="loc-addr" data-text="tempat.alamat" data-anim></p>
+            <p class="loc-time" id="locTime" data-anim></p>
+            <a class="btn-gold" id="btnMaps" target="_blank" rel="noopener" data-anim>
+              <svg class="ico" aria-hidden="true"><use href="#i-location"/></svg><span>Buka Peta</span>
+            </a>
+          </div>
+        </section>
+      </div>
+
+      <div class="zone zone-p2">
+        <div class="zone-bg zone-plain" aria-hidden="true"></div>
+
+        <!-- ===== PERJALANAN MEMPELAI — 3 titik singgah + peta kemajuan mini ===== -->
+        <section id="perjalanan" class="sec" data-nav="perjalanan" aria-labelledby="perjalanan-title">
+          <div class="frame frame-leaf" aria-hidden="true">
+            <img class="fr fr-tr" data-defer="sprigStem" alt="" width="220" height="427" decoding="async" loading="lazy">
+            <img class="fr fr-br" data-defer="leafBush" alt="" width="280" height="284" decoding="async" loading="lazy">
+          </div>
+          <div class="sec-body">
+            <h2 class="sec-title" id="perjalanan-title" data-anim>Perjalanan Mempelai</h2>
+            <ol class="trip" id="tripList"></ol>
+          </div>
+          <!-- Peta mini: jalur berkelok, 3 bendera, pinisi kecil mengikuti scroll -->
+          <div class="trip-map" id="tripMap" aria-hidden="true"><div class="trip-map-inner">
+            <svg viewBox="0 0 40 300" preserveAspectRatio="none">
+              <path class="tm-path" id="tmPath" d="M20 6C34 40 6 70 20 100S34 160 20 200S6 260 20 294"/>
+              <path class="tm-done" id="tmDone" d="M20 6C34 40 6 70 20 100S34 160 20 200S6 260 20 294"/>
+            </svg>
+            <span class="tm-flag" data-stop="0"></span><span class="tm-flag" data-stop="1"></span><span class="tm-flag" data-stop="2"></span>
+            <span class="tm-ship" id="tmShip"></span>
+          </div></div>
+        </section>
+
+        <!-- ===== GALERI ===== -->
+        <section id="galeri" class="sec sec-short" data-nav="galeri" aria-labelledby="galeri-title">
+          <div class="frame frame-corner" aria-hidden="true">
+            <img class="fr fr-tl" data-defer="bloomWide" alt="" width="400" height="366" decoding="async" loading="lazy">
+            <img class="fr fr-br" data-defer="bloomWide" alt="" width="400" height="366" decoding="async" loading="lazy">
+          </div>
+          <div class="sec-body">
+            <h2 class="sec-title" id="galeri-title" data-anim>Galeri</h2>
+            <div class="gallery" id="gallery" hidden></div>
+            <figure class="polaroid is-empty" id="galleryEmpty" data-anim="zoom">
+              <img loading="lazy" data-defer="monogram" alt="" width="144" height="240" decoding="async">
+              <figcaption>Galeri menyusul</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ===== HADIAH — tampil hanya bila ada data ===== -->
+        <section id="hadiah" class="sec sec-short" data-nav="hadiah" aria-labelledby="hadiah-title" hidden>
+          <div class="frame frame-bloom2" aria-hidden="true">
+            <img class="fr fr-tr" data-defer="bloomCascade" alt="" width="380" height="461" decoding="async" loading="lazy">
+            <img class="fr fr-bl" data-defer="sprigBerry" alt="" width="160" height="413" decoding="async" loading="lazy">
+          </div>
+          <div class="sec-body">
+            <h2 class="sec-title" id="hadiah-title" data-anim>Hadiah</h2>
+            <img loading="lazy" class="chest" data-defer="chestOpen" alt="" aria-hidden="true" width="160" height="136" decoding="async" data-anim="zoom">
+            <button type="button" class="btn-gold" id="btnChest" aria-expanded="false" aria-controls="giftList" data-anim>
+              <svg class="ico" aria-hidden="true"><use href="#i-gift"/></svg><span>Buka Peti</span>
+            </button>
+            <div class="gifts" id="giftList" hidden></div>
           </div>
         </section>
       </div>
@@ -317,97 +392,43 @@
           <img loading="lazy" data-defer="bgSunset" alt="" width="900" height="1600" decoding="async">
         </div>
 
-        <!-- ===== SECTION 6 — Ikuti Cahaya (Lokasi) ===== -->
-        <section id="s6" class="sec s6" data-nav="s6" aria-labelledby="s6-title">
-          <header class="sec-head" data-reveal>
-            <p class="sec-kicker">Lokasi</p>
-            <h2 class="sec-title" id="s6-title">Ikuti Cahaya</h2>
-            <p class="sec-sub">Seperti mercusuar menuntun kapal ke dermaga, semoga langkah Anda dimudahkan menuju kami.</p>
-          </header>
-          <div class="s6-scene" aria-hidden="true" data-reveal>
-            <img loading="lazy" class="s6-compass" data-defer="compass" alt="" width="120" height="120" decoding="async">
-            <span class="s6-beam"></span>
-            <img loading="lazy" class="s6-lighthouse" data-defer="lighthouse" alt="" width="120" height="260" decoding="async">
+        <!-- ===== PENUTUP (senja) ===== -->
+        <section id="penutup" class="sec sec-short" data-nav="penutup" aria-labelledby="penutup-title">
+          <div class="frame frame-dusk" aria-hidden="true">
+            <img class="fr fr-bl" data-defer="palmCurve" alt="" width="360" height="466" decoding="async" loading="lazy">
+            <img class="fr fr-br" data-defer="palmLean" alt="" width="360" height="447" decoding="async" loading="lazy">
           </div>
-          <div class="card s6-card" data-reveal>
-            <p class="loc-name" data-text="tempat.nama"></p>
-            <p class="loc-long" data-text="tempat.namaPanjang"></p>
-            <p class="loc-addr" data-text="tempat.alamat"></p>
-            <p class="loc-time" id="locTime"></p>
-            <a class="btn-gold" id="btnMaps" target="_blank" rel="noopener">
-              <svg class="ico" aria-hidden="true"><use href="#i-location"/></svg><span>Buka Peta</span>
+          <div class="sec-body">
+            <img loading="lazy" class="end-logo" data-defer="monogram" alt="" aria-hidden="true" width="144" height="240" decoding="async" data-anim="zoom">
+            <h2 class="visually-hidden" id="penutup-title">Penutup</h2>
+            <blockquote class="proverb">
+              <p class="pv-bugis" data-anim>Pura babbara' sompekku, pura tangkisi' golikku, ulebbirenngi telleng-é natowalié.</p>
+              <p class="pv-arti" data-anim>Layarku telah terkembang, kemudiku telah terpasang, lebih baik tenggelam daripada kembali.</p>
+              <p class="pv-motto" data-anim>Sekali layar terkembang, surut kita berpantang</p>
+            </blockquote>
+            <p class="end-thanks" data-anim>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+            <p class="end-salam" data-anim>Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
+            <p class="end-names" data-anim="zoom"><span data-text="bride.panggilan"></span><span class="amp">&amp;</span><span data-text="groom.panggilan"></span></p>
+            <a class="btn-gold" id="btnWa" target="_blank" rel="noopener" hidden>
+              <svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><span>Kirim Doa via WhatsApp</span>
             </a>
+            <p class="end-foot" data-anim>Kami yang berbahagia, keluarga besar kedua mempelai</p>
           </div>
-        </section>
-
-        <!-- ===== SECTION 7 — Catatan Sang Nakhoda (Galeri) ===== -->
-        <section id="s7" class="sec s7" data-nav="s7" aria-labelledby="s7-title">
-          <header class="sec-head" data-reveal>
-            <p class="sec-kicker">Galeri</p>
-            <h2 class="sec-title" id="s7-title">Catatan Sang Nakhoda</h2>
-            <p class="sec-sub">Kenangan yang kami bawa dalam pelayaran ini.</p>
-          </header>
-          <div class="gallery" id="gallery" hidden></div>
-          <figure class="polaroid is-empty" id="galleryEmpty" data-reveal>
-            <img loading="lazy" data-defer="monogram" alt="" width="144" height="240" decoding="async">
-            <figcaption>Galeri menyusul</figcaption>
-          </figure>
+          <img loading="lazy" class="end-ship" data-defer="pinisiSide" alt="" aria-hidden="true" width="680" height="480" decoding="async">
         </section>
       </div>
-
-      <div class="zone zone-d">
-        <div class="zone-bg zone-night" aria-hidden="true"></div>
-
-        <!-- ===== SECTION 8 — Bekal Pelayaran (Hadiah) — tampil hanya bila ada data ===== -->
-        <section id="s8" class="sec s8" data-nav="s8" aria-labelledby="s8-title" hidden>
-          <header class="sec-head" data-reveal>
-            <p class="sec-kicker">Hadiah</p>
-            <h2 class="sec-title" id="s8-title">Bekal Pelayaran</h2>
-            <p class="sec-sub">Doa restu Anda adalah bekal terbaik bagi pelayaran kami. Namun bila ingin memberi tanda kasih, dapat melalui:</p>
-          </header>
-          <div class="card card-ivory s8-card" data-reveal>
-            <img loading="lazy" class="s8-chest" data-defer="chestOpen" alt="" aria-hidden="true" width="160" height="136" decoding="async">
-            <button type="button" class="btn-gold" id="btnChest" aria-expanded="false" aria-controls="giftList">
-              <svg class="ico" aria-hidden="true"><use href="#i-gift"/></svg><span>Buka Peti</span>
-            </button>
-            <div class="gifts" id="giftList" hidden></div>
-          </div>
-        </section>
-
-        <!-- ===== SECTION 9 — Laut Lepas (Penutup) ===== -->
-        <section id="s9" class="sec s9" data-nav="s9" aria-labelledby="s9-title">
-          <div class="s9-horizon" aria-hidden="true">
-            <img loading="lazy" class="s9-ship" data-defer="pinisiSide" alt="" width="680" height="480" decoding="async">
-          </div>
-          <img loading="lazy" class="s9-logo" data-defer="monogram" alt="" aria-hidden="true" width="144" height="240" decoding="async" data-reveal>
-          <h2 class="visually-hidden" id="s9-title">Penutup</h2>
-          <blockquote class="s9-proverb" data-reveal>
-            <p class="pv-bugis">Pura babbara' sompekku, pura tangkisi' golikku, ulebbirenngi telleng-é natowalié.</p>
-            <p class="pv-arti">Layarku telah terkembang, kemudiku telah terpasang, lebih baik tenggelam daripada kembali.</p>
-            <p class="pv-motto">Sekali layar terkembang, surut kita berpantang</p>
-          </blockquote>
-          <p class="s9-thanks" data-reveal>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
-          <p class="s9-salam" data-reveal>Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
-          <p class="s9-names" data-reveal><span data-text="bride.panggilan"></span><span class="amp">&amp;</span><span data-text="groom.panggilan"></span></p>
-          <a class="btn-gold" id="btnWa" target="_blank" rel="noopener" hidden>
-            <svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><span>Kirim Doa via WhatsApp</span>
-          </a>
-          <footer class="s9-foot">Kami yang berbahagia, keluarga besar kedua mempelai</footer>
-        </section>
-      </div>
-
 
     </main>
 
     <!-- Menu mengambang: lompat cepat antar-section (muncul setelah transisi Cover selesai) -->
     <nav class="fnav" id="fnav" aria-label="Navigasi undangan" hidden>
       <a href="#s1" data-to="s1"><svg class="ico" aria-hidden="true"><use href="#i-anchor"/></svg><span>Pembuka</span></a>
-      <a href="#s2" data-to="s2"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span>Mempelai</span></a>
-      <a href="#s3" data-to="s3"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg><span>Kisah</span></a>
-      <a href="#s5" data-to="s5"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><span>Acara</span></a>
-      <a href="#s6" data-to="s6"><svg class="ico" aria-hidden="true"><use href="#i-location"/></svg><span>Lokasi</span></a>
-      <a href="#s7" data-to="s7"><svg class="ico" aria-hidden="true"><use href="#i-image"/></svg><span>Galeri</span></a>
-      <a href="#s8" data-to="s8"><svg class="ico" aria-hidden="true"><use href="#i-gift"/></svg><span>Hadiah</span></a>
+      <a href="#mempelai" data-to="mempelai"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span>Mempelai</span></a>
+      <a href="#acara" data-to="acara"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><span>Acara</span></a>
+      <a href="#lokasi" data-to="lokasi"><svg class="ico" aria-hidden="true"><use href="#i-location"/></svg><span>Lokasi</span></a>
+      <a href="#perjalanan" data-to="perjalanan"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg><span>Perjalanan</span></a>
+      <a href="#galeri" data-to="galeri"><svg class="ico" aria-hidden="true"><use href="#i-image"/></svg><span>Galeri</span></a>
+      <a href="#hadiah" data-to="hadiah"><svg class="ico" aria-hidden="true"><use href="#i-gift"/></svg><span>Hadiah</span></a>
     </nav>
 
     <!-- Lightbox galeri -->

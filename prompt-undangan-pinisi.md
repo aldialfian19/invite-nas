@@ -174,9 +174,12 @@ pembatas antar section (background-repeat: repeat-x) dan di tepi atas/bawah kart
 
 ---
 
-## BAGIAN 2 — RENCANA PER SECTION (revisi 28 Okt 2026)
+## BAGIAN 2 — RENCANA PER SECTION (revisi 29 Okt 2026)
 
 Rencana awal sudah banyak disesuaikan bersama pemilik. Bagian ini adalah acuan yang berlaku.
+Acuan gaya Section 2 ke bawah: tema satu.love "Dandelion Quartz – Celeste" (section pendek,
+latar lembut yang berganti, bingkai tumbuhan di kiri-kanan yang masuk dari tepi, teks tanpa
+kotak yang muncul berurutan) — diterapkan dengan palet navy/emas dan aset pelayaran kita.
 
 ### ✅ SECTION 0 — Cover (sudah dibangun)
 Latar latar0 duotone navy; tanpa gerbang. Bingkai aset pemilik: kelapa, buket biru-emas,
@@ -185,97 +188,89 @@ di kartu tiket ("Kepada Yth." + nama + "Mohon maaf apabila ada kesalahan penulis
 gelar"); tombol "Buka Undangan". Tombol membuka transisi sinematik: tulisan & tumbuhan keluar,
 kamera mendorong, letterbox, kapal berlayar ke kiri, layar meredup ke gelap → Section 1.
 
-### ✅ SECTION 1 — Laut yang Hidup (sudah dibangun)
+### ✅ SECTION 1 — Laut yang Hidup
 Lapisan laut fajar: langit CSS, latar0 blur, matahari terbit, awan, camar, 3 ombak, pinisi
-(masuk dari kanan), tirai lipa' sabbe dari sudut atas; logo NA + Bismillah + salam di atas
-kapal; QS Ar-Rum 21 muncul terakhir; petunjuk "Gulir ke bawah". Intro sinematik sekali.
+(masuk dari kanan), tirai lipa' sabbe dari sudut atas. Di ATAS kapal cukup logo NA +
+Bismillah. Di BAWAH (di atas ombak depan, tanpa kotak): "Assalamu'alaikum Warahmatullahi
+Wabarakatuh" + "Dengan penuh rasa hormat, kami mengundang …". Petunjuk "Gulir ke bawah".
 
 ---
 
-### PRINSIP SECTION 2–9: web normal, latar bersambung seperti komik
-- Konten discroll seperti halaman web biasa; tinggi section mengikuti isinya.
-- Latar TIDAK berganti per section. Sepanjang Section 2–9 hanya ada 4 zona latar (3 gambar
-  + 1 polos buatan Claude), urut waktu dalam satu hari pelayaran:
+### PRINSIP SECTION 2 – selesai
+- Halaman discroll biasa, tapi tiap section PENDEK dan berdiri sendiri (± setinggi layar,
+  isi di tengah), seperti halaman-halaman pada acuan.
+- Tanpa kalimat cerita/subjudul: cukup JUDUL BESAR (Pinyon Script) — "Kedua Mempelai",
+  "Acara", "Lokasi", "Perjalanan Mempelai", "Galeri", "Hadiah". Teks langsung di atas latar,
+  tanpa kartu/kotak (kecuali ubin kecil hitung mundur & tombol).
+- Latar polos/tekstur atau foto latar yang diubah abu-abu (duotone navy seperti latar0 di
+  Cover) + selaput navy, supaya teks terbaca tanpa kotak:
 
-  | Zona | Latar | Suasana | Section |
-  |---|---|---|---|
-  | A | latar-pesisir.png | pagi di pesisir | 2 Mempelai · 3 Kisah |
-  | B | latardermaga.png | siang di dermaga | 4 Satu Kapal · 5 Acara |
-  | C | latar-sunset.png | senja di laut | 6 Lokasi · 7 Galeri |
-  | D | polos (CSS) | malam berbintang + pola sabbe samar | 8 Hadiah · 9 Penutup |
+  | Zona | Latar | Section |
+  |---|---|---|
+  | P1 | polos navy bertekstur (pola sabbe samar + butiran) | Ayat (QS Ar-Rum 21) |
+  | A | latar-pesisir.png → duotone abu-abu navy | Kedua Mempelai |
+  | B | latardermaga.png → duotone abu-abu navy | Acara · Lokasi |
+  | P2 | polos navy bertekstur | Perjalanan Mempelai · Galeri · Hadiah |
+  | C | latar-sunset.png (warna asli, hanya di akhir) | Penutup |
 
-- Cara kerja (CSS sticky, tanpa JS): tiap zona punya panel latar `position: sticky; top: 0;
-  height: 100svh`. Selama melewati section di zona itu, latar diam di tempat. Di batas zona,
-  panel latar berikutnya naik dari bawah menutupi yang lama dengan tepi atas yang memudar
-  (mask gradien), sehingga pergantiannya menyambung seperti panel komik / webtoon.
-- Latar diberi grade warna ringan agar senada dengan navy/emas, plus selaput gelap supaya
-  teks terbaca. Konten di kartu navy berbingkai emas atau kartu ivory.
-- Tema tiap section cukup dari ASET DEPAN, bukan dari latar: mis. Mempelai = rumah adat +
-  ilustrasi/foto mempelai; Lokasi = mercusuar + kompas; Hadiah = peti terbuka.
-- Di antara zona tidak perlu pita pembatas; sambungan latar sudah menjadi pemisahnya.
+  Pergantian zona tetap bersambung seperti panel komik (panel latar sticky, tepi atas
+  memudar, zona tumpang tindih 24svh).
+- BINGKAI KIRI-KANAN per section, berganti bentuk tiap section (bunga biru-emas, tangkai,
+  daun, kelapa, pita sabbe, ombak tegak). Saat section masuk layar, bingkai masuk dari tepi
+  (geser + putar sedikit), lalu judul muncul membesar-mengecil halus (zoom-out + fade) dan
+  teks berikutnya naik berurutan. Sekali saja, hanya transform/opacity; bingkai lalu diam.
+- Tema section tetap dari aset depan: Mempelai = rumah adat + ilustrasi/foto; Lokasi =
+  mercusuar + kompas; Hadiah = peti terbuka; Penutup = pinisi di cakrawala senja.
 
-### MENU MENGAMBANG (navigasi cepat)
-- Pil navigasi melayang di bawah tengah (di atas safe-area), muncul setelah transisi Cover
-  selesai. Ikon + label pendek: Pembuka · Mempelai · Kisah · Acara · Lokasi · Galeri · Hadiah
-  (item untuk section yang disembunyikan tidak tampil). Bila sempit, bisa digeser horizontal.
-- Item aktif disorot emas mengikuti section yang sedang terlihat (IntersectionObserver).
-- Ketuk → scroll halus ke section. Tinggi tombol ≥ 44px. Tombol musik berada di atas menu.
+### MENU MENGAMBANG
+Pembuka · Mempelai · Acara · Lokasi · Perjalanan · Galeri · Hadiah (item untuk section yang
+disembunyikan tidak tampil). Item aktif emas; ketuk → scroll halus. Tombol musik di atasnya.
 
-### SECTION 2 — Dari Dua Rumah (Mempelai) · Zona A
-- Judul "Dari Dua Rumah" + subjudul: "Di dua kampung, dua rumah menyalakan pelita,
-  membesarkan dua hati yang kelak bertemu."
-- Dua blok mempelai: rumah adat (house-1 / house-2) sebagai ilustrasi, ilustrasi mempelai
-  berdiri di depannya. Bila nanti ada FOTO mempelai (CONFIG.bride.foto / groom.foto), foto
-  tampil di bingkai lengkung berbingkai emas menggantikan ilustrasi.
-- Kartu navy berbingkai emas: panggilan (Pinyon Script, emas), nama lengkap, keterangan
-  (Cinzel kecil), orang tua, ikon Instagram bila diisi. Simbol "&" besar di antara blok;
-  blok pria dibalik posisinya agar dua rumah terasa berhadapan.
+### AYAT — QS Ar-Rum 21 · Zona P1
+Section singkat: ornamen kecil, ayat (italic) + "QS. Ar-Rum: 21". Bingkai pita sabbe tegak.
 
-### SECTION 3 — Pulau demi Pulau (Kisah) · Zona A
-- Timeline vertikal: tiap pulau = nama, tanggal, 2–3 kalimat, foto opsional; pulau kecil
-  (island-base) + garis rute putus-putus emas; pinisi-small berlabuh di titik terakhir.
-- CONFIG.kisah kosong → section & item menu disembunyikan.
+### SECTION 2 — Kedua Mempelai · Zona A
+Judul "Kedua Mempelai". Mempelai wanita lalu pria: rumah adat + ilustrasi (atau foto di
+bingkai lengkung bila CONFIG.*.foto diisi), panggilan (script emas), nama lengkap,
+keterangan, orang tua, Instagram bila ada. "&" besar di antaranya. Bingkai: buket bunga.
 
-### SECTION 4 — Satu Kapal, Satu Tujuan · Zona B
-- pinisi-front.webp sebagai aset tema. Kartu ivory: judul, doa "Baarakallahu laka wa
-  baaraka 'alaika wa jama'a bainakumaa fii khair" (italic) + terjemahan, lalu "Di atas satu
-  kapal, kami belajar menjadi nakhoda dan juru mudi yang saling melengkapi."
+### SECTION 3 — Acara · Zona B
+Judul "Acara". Tanggal besar (Sabtu · 19 · Desember 2026), daftar acara (nama + jam),
+hitung mundur, tombol "Simpan ke Kalender" (.ics). Bingkai: ombak tegak di kiri-kanan.
+(Section "Satu Kapal, Satu Tujuan" dihapus.)
 
-### SECTION 5 — Layar Terkembang (Acara) · Zona B
-- Pembuka "Dengan memohon rahmat dan ridho Allah SWT, …"; tanggal besar gaya undangan fisik
-  (Sabtu · 19 · Desember 2026); kartu acara dari CONFIG.acara (pill emas + jam);
-  hitung mundur (setInterval hanya saat terlihat; setelah lewat: "Kapal telah berlayar");
-  tombol "Simpan ke Kalender" (.ics dari Blob). Aset tema: pinisi-angle + sailboat-mini.
+### SECTION 4 — Lokasi · Zona B
+Judul "Lokasi". Mercusuar + kompas, nama gedung, nama panjang, alamat, tanggal & jam mulai,
+tombol "Buka Peta" (mapsUrl; bila kosong, pencarian Google Maps). Bingkai: kelapa.
 
-### SECTION 6 — Ikuti Cahaya (Lokasi) · Zona C
-- Aset tema: mercusuar (lighthouse) + kompas, buatan Claude (bisa diganti aset pemilik).
-- Kartu lokasi: Gedung SCC, Saodanrae Convention Center, Jl. Jenderal Ahmad Yani, Palopo,
-  "Akad 09.00 · Resepsi 11.00 WITA", tombol "Buka Peta" (CONFIG.tempat.mapsUrl; bila kosong,
-  pencarian Google Maps berdasarkan nama & alamat). Tanpa iframe peta.
+### SECTION 5 — Perjalanan Mempelai · Zona P2 (menggantikan "Kisah")
+- 3 titik singgah: Pertemuan · Lamaran · Pernikahan (CONFIG.perjalanan). Tiap titik:
+  judul, tanggal, deskripsi 1 kalimat, galeri foto kecil (ketuk → lightbox), pratinjau video.
+- Video ringan: hanya gambar sampul YouTube (i.ytimg.com) + tombol putar; iframe
+  youtube-nocookie baru dipasang saat diketuk (musik latar dijeda). Kosong → kotak
+  "Foto menyusul" / "Video menyusul".
+- Peta kemajuan mini di sisi kiri (gaya peta petualangan, minimalis): jalur putus-putus
+  berkelok, 3 bendera titik singgah, pinisi kecil yang bergerak mengikuti scroll dan
+  bendera yang menyala emas saat terlewati. Hanya tampil saat section ini terlihat;
+  posisinya dihitung dari scroll (bukan loop animasi).
 
-### SECTION 7 — Catatan Sang Nakhoda (Galeri) · Zona C
-- Ada foto: grid 2 kolom bingkai polaroid (rotasi tetap ±2°), thumbnail lazy, lightbox
-  buatan sendiri (geser, tutup, Esc). Kosong: satu polaroid monogram + "Galeri menyusul".
+### SECTION 6 — Galeri · Zona P2
+Judul "Galeri". Grid polaroid 2 kolom + lightbox; kosong → polaroid monogram "Galeri menyusul".
 
-### SECTION 8 — Bekal Pelayaran (Hadiah) · Zona D
-- Peti terbuka (chest-open) + tombol "Buka Peti" → rekening (bank, nomor, atas nama, Salin
-  + toast) dan alamat kado. Kosong → section & item menu disembunyikan.
+### SECTION 7 — Hadiah · Zona P2
+Judul "Hadiah". Peti terbuka + "Buka Peti" → rekening & alamat kado (Salin + toast).
+Kosong → section & item menu disembunyikan.
 
-### SECTION 9 — Laut Lepas (Penutup) · Zona D
-- Malam berbintang (CSS), pinisi kecil di cakrawala menjauh, logo NA.
-- "Pura babbara' sompekku, pura tangkisi' golikku, ulebbirenngi telleng-é natowalié." +
-  terjemahan + "SEKALI LAYAR TERKEMBANG, SURUT KITA BERPANTANG".
-- Ucapan terima kasih + "Wassalamu'alaikum …" + "Nunu & Aldi". Tombol "Kirim Doa via
-  WhatsApp" bila CONFIG.whatsappUcapan diisi. Footer "Kami yang berbahagia, keluarga besar
-  kedua mempelai".
+### SECTION 8 — Penutup · Zona C (senja)
+Pinisi di cakrawala, logo NA, peribahasa Bugis + terjemahan + "SEKALI LAYAR TERKEMBANG,
+SURUT KITA BERPANTANG", ucapan terima kasih, "Wassalamu'alaikum …", "Nunu & Aldi",
+tombol WhatsApp bila diisi, footer. Bingkai: siluet kelapa.
 
 ### PENGECEKAN AKHIR
-- Hanya Cover & Section 1 yang bergerak terus; gerak berhenti saat tak terlihat.
+- Gerak terus-menerus hanya di Cover & Section 1; section lain hanya kemunculan sekali
+  (+ peta mini Perjalanan yang mengikuti scroll).
 - Gambar di bawah Cover dimuat tertunda / lazy; preload hanya aset Cover.
-- Meta OG ("The Wedding of Nunu & Aldi", "Sabtu, 19 Desember 2026 · Gedung SCC, Palopo",
-  og-image.jpg), theme-color #1D2F52, favicon monogram emas.
 - Lebar 360, 390, 430 px tanpa scroll horizontal; menu tidak menutupi konten penting.
-- Laporkan muatan awal & total.
 
 ---
 
@@ -285,9 +280,9 @@ kapal; QS Ar-Rum 21 muncul terakhir; petunjuk "Gulir ke bawah". Intro sinematik 
 | File asli | Jadi | Dipakai di |
 |---|---|---|
 | latar0.png | cover-bg-navy (duotone) + cover-bg-soft (blur) | Cover, Section 1 |
-| latar-pesisir.png | bg-pesisir | Zona A (Section 2–3) |
-| latardermaga.png | bg-dermaga | Zona B (Section 4–5) |
-| latar-sunset.png | bg-sunset (potongan tegak bagian tengah) | Zona C (Section 6–7) |
+| latar-pesisir.png | bg-pesisir (duotone abu-abu navy) | Kedua Mempelai |
+| latardermaga.png | bg-dermaga (duotone abu-abu navy) | Acara · Lokasi |
+| latar-sunset.png | bg-sunset (potongan tegak bagian tengah) | Penutup |
 | NA-emas.png | monogram-na-gold | Cover, Section 1, 9, favicon |
 | kapal-kiri / serong / depan.png | pinisi-side / angle / front | Cover, Section 1, 4, 5, 9 |
 | rumah-adat1/2.png | house-1/2 | Section 2 |
@@ -298,11 +293,12 @@ kapal; QS Ar-Rum 21 muncul terakhir; petunjuk "Gulir ke bawah". Intro sinematik 
 
 ### 🛠 Dibuat Claude (bisa diganti aset pemilik kapan saja)
 ombak ×3 (tools/make-waves.mjs), tirai lipa' sabbe (tools/make-sabbe.mjs), sailboat-mini,
-mercusuar, kompas, peti terbuka, pulau kecil, pinisi-small, ikon, latar malam (CSS), og-image
+mercusuar, kompas, peti terbuka, ombak tegak (bingkai Acara), peta mini Perjalanan, ikon,
+latar polos bertekstur (CSS), og-image
 
 ### ⏳ Masih perlu dari pemilik
-- Data: jadwal Mappacci (atau dihapus), link Google Maps, rekening/alamat kado, cerita per
-  pulau, nomor WhatsApp untuk ucapan (opsional)
+- Data: jadwal Mappacci (atau dihapus), link Google Maps, rekening/alamat kado, deskripsi, foto & video
+  tiap titik Perjalanan Mempelai, nomor WhatsApp untuk ucapan (opsional)
 - Foto mempelai (opsional), foto galeri & kisah (opsional), musik latar (opsional)
 
 ### Struktur Folder

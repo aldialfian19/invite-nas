@@ -26,11 +26,16 @@ const CONFIG = {
   },
   monogram: "NA",
 
-  /* ---- Section 1: salam & ayat (cocokkan terjemahan dengan sumber resmi Kemenag) ---- */
+  /* ---- Section 1: Bismillah di atas kapal, salam + kalimat undangan di bawah ---- */
   s1: {
     basmalah: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ", // bila diubah, perbarui juga text= font Amiri di index.html
     salam: "Assalamu'alaikum Warahmatullahi Wabarakatuh",
-    ayat: "Di antara tanda-tanda (kebesaran)-Nya ialah bahwa Dia menciptakan pasangan-pasangan untukmu dari (jenis) dirimu sendiri agar kamu merasa tenteram kepadanya. Dia menjadikan di antaramu rasa cinta dan kasih sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.",
+    undangan: "Dengan penuh rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu pada acara pernikahan kami.",
+  },
+
+  /* ---- Section Ayat (cocokkan terjemahan dengan sumber resmi Kemenag) ---- */
+  ayat: {
+    teks: "Di antara tanda-tanda (kebesaran)-Nya ialah bahwa Dia menciptakan pasangan-pasangan untukmu dari (jenis) dirimu sendiri agar kamu merasa tenteram kepadanya. Dia menjadikan di antaramu rasa cinta dan kasih sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.",
     sumber: "QS. Ar-Rum: 21",
   },
 
@@ -56,7 +61,13 @@ const CONFIG = {
   },
 
   /* ---- Konten opsional (belum diisi) ---- */
-  kisah: [],   // { judulPulau, tanggal, cerita, foto? }
+  /* Perjalanan Mempelai: 3 titik singgah. deskripsi 1 kalimat (contoh — ganti dengan cerita
+     sendiri), foto: daftar path foto, video: link/ID YouTube. Yang kosong tampil "menyusul". */
+  perjalanan: [
+    { judul: "Pertemuan",  tanggal: "", deskripsi: "Dua haluan bertemu di satu dermaga, awal dari pelayaran kami.", foto: [], video: "" },
+    { judul: "Lamaran",    tanggal: "", deskripsi: "Dengan restu keluarga, kami sepakat menuju tujuan yang sama.", foto: [], video: "" },
+    { judul: "Pernikahan", tanggal: "19 Desember 2026", deskripsi: "Layar terkembang, kami memulai pelayaran sebagai satu awak.", foto: [], video: "" },
+  ],
   galeri: [],  // path foto hasil optimasi, mis. "assets/img/galeri/01.webp"
   hadiah: [],  // { bank, nomor, atasNama }
   alamatKado: "",
@@ -66,7 +77,7 @@ const CONFIG = {
   assets: {
     coverBg:     "assets/img/cover-bg-navy.webp",  // duotone navy; versi berwarna: cover-bg.webp
     coverBgSoft: "assets/img/cover-bg-soft.webp",
-    // Latar zona Section 2–9 (A pesisir · B dermaga · C senja; zona D polos CSS)
+    // Latar zona Section 2 – selesai (pesisir & dermaga abu-abu, senja untuk Penutup; zona lain polos CSS)
     bgPesisir:   "assets/img/bg-pesisir.webp",
     bgDermaga:   "assets/img/bg-dermaga.webp",
     bgSunset:    "assets/img/bg-sunset.webp",
@@ -93,8 +104,8 @@ const CONFIG = {
     sprigBranch:  "assets/img/sprig-branch.webp",
     leafBush:     "assets/img/leaf-bush.webp",
     sabbeDrape:  "assets/svg/gen/sabbe-drape.svg", // tirai lipa' sabbe Section 1 (tools/make-sabbe.mjs)
-    sailboatMini:"assets/svg/gen/sailboat-mini.svg", // aksen perahu kecil, untuk Section 5
-    islandBase:  "assets/svg/gen/island-base.svg",   // penanda babak Kisah (Section 3)
+    sailboatMini:"assets/svg/gen/sailboat-mini.svg", // aksen perahu kecil (cadangan)
+    edgeWave:    "assets/svg/gen/edge-wave.svg",     // bingkai ombak tegak, Section Acara
     compass:     "assets/svg/gen/compass.svg",       // Section 6
     lighthouse:  "assets/svg/gen/lighthouse.svg",    // Section 6
     chestOpen:   "assets/svg/gen/chest-open.svg",    // Section 8
@@ -209,7 +220,7 @@ function setMusicIcon(playing) {
 // pinisi masuk, bingkai sabbe, logo + Bismillah + salam; QS Ar-Rum menyusul (CSS).
 const DIM_MS  = 2200;   // tirai gelap mulai menutup
 const SWAP_MS = 2800;   // gelap penuh → Cover disembunyikan, Section 1 di baliknya
-const END_MS  = 7600;   // salam sudah tampil → scroll dibuka (QS Ar-Rum muncul ±0,9 dtk kemudian)
+const END_MS  = 7600;   // intro hampir selesai → scroll dibuka (salam & undangan sudah tampil)
 
 let s1Ready = null;     // Promise: latar jauh Section 1 sudah ter-decode
 
@@ -221,6 +232,8 @@ function loadDeferred() {
   root.setProperty("--wave-back-img",  `url("${A.waveBack}")`);
   root.setProperty("--wave-mid-img",   `url("${A.waveMid}")`);
   root.setProperty("--wave-front-img", `url("${A.waveFront}")`);
+  root.setProperty("--edge-wave-img",  `url("${A.edgeWave}")`);
+  root.setProperty("--ship-img",       `url("${A.pinisiSide}")`);
   const probe = new Image();
   probe.src = A.coverBgSoft;
   s1Ready = probe.decode().catch(() => {});
@@ -309,8 +322,7 @@ function initS1() {
   const c = CONFIG.s1;
   $("#s1Basmalah").textContent = c.basmalah;
   $("#s1Salam").textContent = c.salam;
-  $("#s1Ayat").textContent = c.ayat;
-  $("#s1Sumber").textContent = c.sumber;
+  $("#s1Undangan").textContent = c.undangan;
 
   S1.layers = [...document.querySelectorAll("#s1 [data-depth]")]
     .map((el) => ({ el, depth: parseFloat(el.dataset.depth) }));
@@ -371,10 +383,11 @@ function startS1() {
   S1.raf = requestAnimationFrame(tick);
 }
 
-/* ---------------------- Section 2–9: halaman biasa ----------------------- */
-// Statis: satu-satunya gerak adalah kemunculan sekali ([data-reveal]). Data diambil
-// dari CONFIG; section opsional (Kisah, Hadiah) dan item menunya disembunyikan
-// selama datanya kosong. Semua teks masuk lewat textContent.
+/* -------------------- Section 2 – selesai: section pendek -------------------- */
+// Statis kecuali kemunculan sekali (bingkai masuk dari tepi + teks berurutan, lewat .is-in)
+// dan peta mini Perjalanan yang posisinya mengikuti scroll. Data diambil dari CONFIG;
+// section opsional (Hadiah) dan item menunya disembunyikan selama datanya kosong.
+// Semua teks masuk lewat textContent.
 const el = (tag, cls, text) => {
   const n = document.createElement(tag);
   if (cls) n.className = cls;
@@ -385,6 +398,15 @@ const lazyImg = (src, cls, alt = "") => {
   const img = el("img", cls);
   img.loading = "lazy"; img.decoding = "async"; img.alt = alt; img.src = src;
   return img;
+};
+const iconSvg = (id) => {                         // ikon statis dari sprite, bukan data
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("class", "ico"); svg.setAttribute("aria-hidden", "true");
+  const use = document.createElementNS(ns, "use");
+  use.setAttribute("href", "#" + id);
+  svg.append(use);
+  return svg;
 };
 const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -397,19 +419,19 @@ function toast(msg) {
 }
 
 function initSections() {
-  const A = CONFIG.assets;
-
   // <… data-text="bride.nama"> → CONFIG.bride.nama
   document.querySelectorAll("[data-text]").forEach((n) => {
     const v = n.dataset.text.split(".").reduce((o, k) => (o ? o[k] : undefined), CONFIG);
     if (v) n.textContent = v; else n.hidden = true;
   });
+  $("#ayatText").textContent = CONFIG.ayat.teks;
+  $("#ayatSrc").textContent = CONFIG.ayat.sumber;
 
   initCouple();
-  initStory(A);
   initEvent();
   initCountdown();
   initLocation();
+  initTrip();
   initGallery();
   initGifts();
   initWhatsApp();
@@ -417,7 +439,7 @@ function initSections() {
   initNav();
 }
 
-/* Section 2 — Instagram & foto (opsional) */
+/* Kedua Mempelai — Instagram & foto (opsional) */
 function initCouple() {
   document.querySelectorAll(".couple").forEach((art) => {
     const p = CONFIG[art.dataset.person];
@@ -438,48 +460,28 @@ function initCouple() {
   });
 }
 
-/* Section 3 — Kisah: satu pulau per babak */
-function initStory(A) {
-  const list = CONFIG.kisah.filter((k) => k && (k.judulPulau || k.cerita));
-  if (!list.length) return;
-  const ol = $("#storyList");
-  for (const k of list) {
-    const li = el("li");
-    li.dataset.reveal = "";
-    li.append(lazyImg(A.islandBase, "island"));
-    const card = el("div", "card");
-    if (k.foto) card.append(lazyImg(k.foto, "story-photo", k.judulPulau || ""));
-    if (k.judulPulau) card.append(el("h3", null, k.judulPulau));
-    if (k.tanggal) card.append(el("time", null, k.tanggal));
-    if (k.cerita) card.append(el("p", null, k.cerita));
-    li.append(card);
-    ol.append(li);
-  }
-  $("#s3").hidden = false;
-}
-
 /* Waktu acara: "09.00 – 11.00 WITA" → [[9,0],[11,0]] */
 const clockTimes = (s) => [...(s || "").matchAll(/(\d{1,2})[.:](\d{2})/g)].map((m) => [+m[1], +m[2]]);
 const eventList = () => CONFIG.acara.filter((a) => a && a.nama && a.waktu);
 
-/* Section 5 — tanggal & daftar acara */
+/* Acara — tanggal & daftar acara */
 function initEvent() {
   const m = CONFIG.tanggalPanjang.match(/(\d{1,2})\s+(\S+)\s+(\d{4})/);
   if (m) {
     $("#dateNum").textContent = m[1];
-    const month = $("#dateMonth");
-    month.append(el("span", null, m[2]), el("small", null, m[3]));
+    $("#dateMonth").append(el("span", null, m[2]), el("small", null, m[3]));
   }
   const box = $("#eventList");
   for (const a of eventList()) {
     const row = el("div", "event");
+    row.dataset.anim = "";
     row.append(el("p", "event-name", a.nama), el("p", "event-time", a.waktu));
     box.append(row);
   }
   $("#btnIcs").addEventListener("click", downloadIcs);
 }
 
-/* Hitung mundur: berdetak hanya selama Section 5 terlihat */
+/* Hitung mundur: berdetak hanya selama Acara terlihat */
 function initCountdown() {
   const target = new Date(CONFIG.countdown).getTime();
   const cells = {};
@@ -504,7 +506,7 @@ function initCountdown() {
   new IntersectionObserver(([e]) => {
     if (e.isIntersecting && !timer) { if (tick()) timer = setInterval(tick, 1000); }
     else if (!e.isIntersecting && timer) { clearInterval(timer); timer = 0; }
-  }).observe($("#s5"));
+  }).observe($("#acara"));
 }
 
 /* Simpan ke Kalender: satu file .ics berisi semua acara */
@@ -539,7 +541,7 @@ function downloadIcs() {
   setTimeout(() => URL.revokeObjectURL(url), 4000);
 }
 
-/* Section 6 — tautan peta & jam mulai */
+/* Lokasi — tautan peta & jam mulai */
 function initLocation() {
   const t = CONFIG.tempat;
   const query = [t.namaPanjang || t.nama, t.alamat].filter(Boolean).join(", ");
@@ -550,57 +552,181 @@ function initLocation() {
   $("#locTime").textContent = [CONFIG.tanggalPanjang, hhmm && "mulai " + hhmm].filter(Boolean).join(" · ");
 }
 
-/* Section 7 — galeri polaroid + lightbox (geser, panah, Esc) */
-function initGallery() {
-  const photos = CONFIG.galeri.filter(Boolean);
-  if (!photos.length) return;
-  const grid = $("#gallery");
-  photos.forEach((src, i) => {
-    const b = el("button");
-    b.type = "button";
-    b.setAttribute("aria-label", `Buka foto ${i + 1}`);
-    b.dataset.reveal = "";
-    b.append(lazyImg(src, null));
-    b.addEventListener("click", () => openLightbox(i));
-    grid.append(b);
-  });
-  grid.hidden = false;
-  $("#galleryEmpty").hidden = true;
-
-  const lb = $("#lightbox"), img = $("#lbImg");
-  let idx = 0, opener = null, x0 = null;
-  const show = (i) => { idx = (i + photos.length) % photos.length; img.src = photos[idx]; img.alt = `Foto ${idx + 1} dari ${photos.length}`; };
-  function openLightbox(i) {
-    opener = document.activeElement;
-    show(i);
-    lb.hidden = false;
-    document.body.classList.add("is-locked");
-    $("#lbClose").focus();
-  }
+/* Lightbox bersama (Galeri & foto Perjalanan): geser, panah, Esc */
+const LB = { photos: [], idx: 0, opener: null };
+function openLightbox(photos, i) {
+  LB.photos = photos;
+  LB.opener = document.activeElement;
+  showLightbox(i);
+  $("#lightbox").hidden = false;
+  document.body.classList.add("is-locked");
+  $("#lbClose").focus();
+}
+function showLightbox(i) {
+  const n = LB.photos.length;
+  LB.idx = (i + n) % n;
+  const img = $("#lbImg");
+  img.src = LB.photos[LB.idx];
+  img.alt = `Foto ${LB.idx + 1} dari ${n}`;
+  $("#lbPrev").hidden = $("#lbNext").hidden = n < 2;
+}
+function initLightbox() {
+  const lb = $("#lightbox");
+  let x0 = null;
   const close = () => {
     lb.hidden = true;
     document.body.classList.remove("is-locked");
-    if (opener) opener.focus();
+    if (LB.opener) LB.opener.focus();
   };
   $("#lbClose").addEventListener("click", close);
-  $("#lbPrev").addEventListener("click", () => show(idx - 1));
-  $("#lbNext").addEventListener("click", () => show(idx + 1));
+  $("#lbPrev").addEventListener("click", () => showLightbox(LB.idx - 1));
+  $("#lbNext").addEventListener("click", () => showLightbox(LB.idx + 1));
   lb.addEventListener("click", (e) => { if (e.target === lb) close(); });
   document.addEventListener("keydown", (e) => {
     if (lb.hidden) return;
     if (e.key === "Escape") close();
-    else if (e.key === "ArrowLeft") show(idx - 1);
-    else if (e.key === "ArrowRight") show(idx + 1);
+    else if (e.key === "ArrowLeft") showLightbox(LB.idx - 1);
+    else if (e.key === "ArrowRight") showLightbox(LB.idx + 1);
   });
   lb.addEventListener("pointerdown", (e) => { x0 = e.clientX; });
   lb.addEventListener("pointerup", (e) => {
     if (x0 == null) return;
     const dx = e.clientX - x0; x0 = null;
-    if (Math.abs(dx) > 40) show(idx + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > 40 && LB.photos.length > 1) showLightbox(LB.idx + (dx < 0 ? 1 : -1));
   });
 }
+const photoButton = (photos, i, label) => {
+  const b = el("button");
+  b.type = "button";
+  b.setAttribute("aria-label", label);
+  b.append(lazyImg(photos[i], null));
+  b.addEventListener("click", () => openLightbox(photos, i));
+  return b;
+};
 
-/* Section 8 — peti hadiah: rekening + alamat kado, tombol salin */
+/* "https://youtu.be/ID", "…watch?v=ID", "…/shorts/ID", "…/embed/ID" atau ID saja → ID */
+function youtubeId(v) {
+  const s = (v || "").trim();
+  if (/^[\w-]{11}$/.test(s)) return s;
+  const m = s.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/)([\w-]{11})/);
+  return m ? m[1] : "";
+}
+
+/* Perjalanan Mempelai — titik singgah + peta kemajuan mini */
+function initTrip() {
+  const ol = $("#tripList");
+  const stops = CONFIG.perjalanan.filter((p) => p && p.judul).slice(0, 3);
+  stops.forEach((p, i) => {
+    const li = el("li", "trip-stop");
+    li.dataset.stop = i;
+    const add = (n) => { n.dataset.anim = ""; li.append(n); return n; };
+    add(el("p", "trip-no", `Titik ${i + 1}`));
+    add(el("h3", null, p.judul));
+    if (p.tanggal) add(el("time", null, p.tanggal));
+    if (p.deskripsi) add(el("p", "trip-desc", p.deskripsi));
+
+    const photos = (p.foto || []).filter(Boolean);
+    if (photos.length) {
+      const row = add(el("div", "trip-photos"));
+      photos.slice(0, 3).forEach((_, j) => row.append(photoButton(photos, j, `Foto ${p.judul} ${j + 1}`)));
+    } else {
+      const empty = add(el("div", "trip-empty"));
+      empty.append(iconSvg("i-image"), el("span", null, "Foto menyusul"));
+    }
+
+    // Video ringan: hanya sampul YouTube; iframe dipasang saat diketuk
+    const id = youtubeId(p.video);
+    if (id) {
+      const b = add(el("button", "trip-video"));
+      b.type = "button";
+      b.setAttribute("aria-label", `Putar video ${p.judul}`);
+      b.append(lazyImg(`https://i.ytimg.com/vi/${id}/hqdefault.jpg`, null));
+      const play = el("span", "play");
+      play.append(iconSvg("i-play"));
+      b.append(play);
+      b.addEventListener("click", () => {
+        const f = el("iframe");
+        f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
+        f.title = `Video ${p.judul}`;
+        f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+        f.allowFullscreen = true;
+        const audio = $("#bgAudio");                  // jeda musik latar saat video diputar
+        if (!audio.paused) { audio.pause(); setMusicIcon(false); }
+        b.replaceChildren(f);
+        b.disabled = true;
+      }, { once: true });
+    } else {
+      const empty = add(el("div", "trip-empty"));
+      empty.append(iconSvg("i-play"), el("span", null, "Video menyusul"));
+    }
+    ol.append(li);
+  });
+  initTripMap(stops.length);
+}
+
+// Peta mini: pinisi kecil berjalan di jalur berkelok mengikuti scroll. Pinisi tepat
+// berada di bendera ke-i saat titik singgah ke-i berada di tengah layar (interpolasi
+// per ruas). Hanya dihitung saat Perjalanan terlihat, sekali per frame scroll.
+function initTripMap(count) {
+  const sec = $("#perjalanan"), map = $("#tripMap");
+  const path = $("#tmPath"), done = $("#tmDone"), ship = $("#tmShip");
+  const flags = [...map.querySelectorAll(".tm-flag")];
+  flags.forEach((f, i) => { f.hidden = i >= count; });
+  if (!count) { map.hidden = true; return; }
+  const total = path.getTotalLength();
+  const at = [0.12, 0.5, 0.88].slice(0, count);        // posisi bendera di jalur (0..1)
+  if (count === 1) at[0] = 0.5;
+  const box = { w: 40, h: 300 };                        // viewBox
+  const place = (node, frac) => {
+    const pt = path.getPointAtLength(total * frac);
+    node.style.left = (pt.x / box.w) * 100 + "%";
+    node.style.top = (pt.y / box.h) * 100 + "%";
+  };
+  flags.slice(0, count).forEach((f, i) => place(f, at[i]));
+  done.style.strokeDasharray = `${total} ${total}`;
+
+  let visible = false, queued = false;
+  const update = () => {
+    queued = false;
+    const mid = innerHeight / 2;
+    const stopsEl = [...sec.querySelectorAll(".trip-stop")];
+    const centers = stopsEl.map((s) => { const r = s.getBoundingClientRect(); return r.top + r.height / 2; });
+    const top = sec.getBoundingClientRect().top, bottom = sec.getBoundingClientRect().bottom;
+    // titik kontrol: [awal section, pusat tiap titik singgah, akhir section] → [0, at…, 1]
+    const xs = [top, ...centers, bottom], ys = [0, ...at, 1];
+    let frac = 0;
+    if (mid <= xs[0]) frac = 0;
+    else if (mid >= xs[xs.length - 1]) frac = 1;
+    else for (let k = 0; k < xs.length - 1; k++) {
+      if (mid >= xs[k] && mid <= xs[k + 1]) {
+        const t = (mid - xs[k]) / Math.max(1, xs[k + 1] - xs[k]);
+        frac = ys[k] + (ys[k + 1] - ys[k]) * t;
+        break;
+      }
+    }
+    place(ship, frac);
+    done.style.strokeDashoffset = total * (1 - frac);
+    flags.forEach((f, i) => f.classList.toggle("is-on", i < count && frac >= at[i] - 0.001));
+  };
+  const onScroll = () => { if (visible && !queued) { queued = true; requestAnimationFrame(update); } };
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) onScroll(); }).observe(sec);
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll, { passive: true });
+  update();
+}
+
+/* Galeri — grid polaroid + lightbox */
+function initGallery() {
+  const photos = CONFIG.galeri.filter(Boolean);
+  if (!photos.length) return;
+  const grid = $("#gallery");
+  photos.forEach((_, i) => grid.append(photoButton(photos, i, `Buka foto ${i + 1}`)));
+  grid.dataset.anim = "";
+  grid.hidden = false;
+  $("#galleryEmpty").hidden = true;
+}
+
+/* Hadiah — peti: rekening + alamat kado, tombol salin */
 function initGifts() {
   const gifts = CONFIG.hadiah.filter((g) => g && g.nomor);
   if (!gifts.length && !CONFIG.alamatKado) return;
@@ -608,8 +734,7 @@ function initGifts() {
   const copyBtn = (text, label) => {
     const b = el("button", "btn-copy");
     b.type = "button";
-    b.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg>'; // ikon statis, bukan data
-    b.append(el("span", null, label));
+    b.append(iconSvg("i-copy"), el("span", null, label));
     b.addEventListener("click", async () => {
       try { await navigator.clipboard.writeText(text); toast("Tersalin"); }
       catch { toast("Gagal menyalin, salin manual ya"); }
@@ -635,10 +760,10 @@ function initGifts() {
     btn.setAttribute("aria-expanded", String(open));
     $("span", btn).textContent = open ? "Tutup Peti" : "Buka Peti";
   });
-  $("#s8").hidden = false;
+  $("#hadiah").hidden = false;
 }
 
-/* Section 9 — kirim doa lewat WhatsApp, menyertakan nama tamu */
+/* Penutup — kirim doa lewat WhatsApp, menyertakan nama tamu */
 function initWhatsApp() {
   const num = (CONFIG.whatsappUcapan || "").replace(/\D/g, "");
   if (!num) return;
@@ -649,21 +774,26 @@ function initWhatsApp() {
   a.hidden = false;
 }
 
-/* Muncul sekali saat masuk layar */
+/* Kemunculan sekali: section masuk layar → bingkai masuk dari tepi, lalu teks berurutan.
+   Tiap titik Perjalanan diamati sendiri karena section itu lebih tinggi dari layar. */
 function initReveal() {
-  const items = document.querySelectorAll("[data-reveal]");
+  const groups = [...document.querySelectorAll(".sec:not(#s1)"), ...document.querySelectorAll(".trip-stop")];
+  groups.forEach((g) => {
+    const own = [...g.querySelectorAll("[data-anim]")].filter((n) => n.closest(".trip-stop, .sec") === g);
+    own.forEach((n, i) => n.style.setProperty("--i", i));
+  });
   if (!("IntersectionObserver" in window) || reduceMotion()) {
-    items.forEach((n) => n.classList.add("is-shown"));
+    groups.forEach((g) => g.classList.add("is-in"));
     return;
   }
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) {
       if (!e.isIntersecting) continue;
-      e.target.classList.add("is-shown");
+      e.target.classList.add("is-in");
       io.unobserve(e.target);
     }
-  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
-  items.forEach((n) => io.observe(n));
+  }, { rootMargin: "0px 0px -15% 0px", threshold: 0.01 });
+  groups.forEach((g) => io.observe(g));
 }
 
 /* Menu mengambang: lompat ke section, item aktif mengikuti posisi scroll */
@@ -711,6 +841,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initMusicToggle();
   initS1();
   initSections();
+  initLightbox();
   if (document.readyState === "complete") loadDeferred();
   else window.addEventListener("load", loadDeferred, { once: true });
   $("#btnBoard").addEventListener("click", openInvitation);
