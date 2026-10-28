@@ -197,10 +197,12 @@ Wabarakatuh" + "Dengan penuh rasa hormat, kami mengundang …". Petunjuk "Gulir 
 ---
 
 ### PRINSIP SECTION 2 – selesai (revisi 29 Okt 2026)
-- Tiap section seperti satu halaman berbingkai, meniru acuan: pita kotak-kotak lipa' sabbe
-  di keempat sisi (pita atas/bawah sekaligus PEMBATAS antar-section), ornamen di tiap sudut,
-  bunga & tangkai di kiri-kanan. Tiap section memakai potongan bunga yang BERBEDA dari lembar
-  aset pemilik (bunga-biru-emas, bunga-biru-kecil, tangkai-biru, daun-hijau, kelapa).
+- Meniru acuan: gugus bunga & tangkai yang rapat di kiri-kanan tiap section (sebagian
+  terpotong di tepi, seperti Cover), berbeda tiap section, dari semua lembar aset pemilik
+  (bunga-biru-emas, bunga-biru-kecil, tangkai-biru, daun-hijau, kelapa).
+- PEMBATAS antar-section = rangkaian bunga & tangkai melintang di garis batas yang mekar
+  saat discroll lalu bergoyang (Mempelai↔Acara dipisah pinisi besar).
+- Pita kotak-kotak lipa' sabbe + ornamen sudut HANYA di section Ayat dan Berikan Ucapan.
 - Judul besar saja (Pinyon Script), tanpa kalimat cerita; teks tanpa kotak.
 - Gerak: saat discroll, pita & ornamen sudut masuk, bunga "mekar" dari pangkalnya, judul
   muncul huruf demi huruf, teks lain naik satu per satu. Sebagian bunga lalu bergoyang pelan
@@ -237,7 +239,7 @@ Tanggal bertumpuk: "Sabtu" di atas, di bawahnya "19 | DESEMBER 2026" sebaris; da
 hitung mundur, tombol "Simpan ke Kalender" (.ics). (Section "Satu Kapal" dihapus.)
 
 ### SECTION 4 — Lokasi · Zona B
-Judul "Lokasi". Mercusuar di kiri & kanan (tanpa sorot cahaya & kompas), nama gedung,
+Judul "Lokasi". Mercusuar besar di kiri & kanan (boleh terpotong; tanpa sorot cahaya & kompas), nama gedung,
 nama panjang, alamat, tanggal & jam mulai, tombol "Buka Peta" (mapsUrl; bila kosong,
 pencarian Google Maps).
 

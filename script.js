@@ -126,6 +126,17 @@ const CONFIG = {
     tkStar:       "assets/img/tk-star.webp",
     leafVine:     "assets/img/leaf-vine.webp",
     leafTwig:     "assets/img/leaf-twig.webp",
+    leafHeart:    "assets/img/leaf-heart.webp",
+    leafLong:     "assets/img/leaf-long.webp",
+    fbSingleC:    "assets/img/fb-single-c.webp",
+    fbSingleD:    "assets/img/fb-single-d.webp",
+    fbBerry:      "assets/img/fb-berry.webp",
+    fbLeafA:      "assets/img/fb-leaf-a.webp",
+    fbLeafB:      "assets/img/fb-leaf-b.webp",
+    fbLeafC:      "assets/img/fb-leaf-c.webp",
+    tkLeafA:      "assets/img/tk-leaf-a.webp",
+    tkLeafB:      "assets/img/tk-leaf-b.webp",
+    tkBloom:      "assets/img/tk-bloom.webp",
     cornerOrnament: "assets/svg/gen/corner-ornament.svg", // sudut bingkai tiap section
     sabbeDrape:  "assets/svg/gen/sabbe-drape.svg", // tirai lipa' sabbe Section 1 (tools/make-sabbe.mjs)
     sailboatMini:"assets/svg/gen/sailboat-mini.svg", // aksen perahu kecil (cadangan)
@@ -450,6 +461,7 @@ function initSections() {
   $("#ayatSrc").textContent = CONFIG.ayat.sumber;
 
   initFrames();
+  initFlora();
   initCouple();
   initEvent();
   initCountdown();
@@ -841,10 +853,148 @@ function initGifts() {
   $("#hadiah").hidden = false;
 }
 
-/* Bingkai tiap section: pita lipa' sabbe di empat sisi + ornamen di empat sudut */
+/* -------- Bunga & tangkai: gugus di kiri-kanan tiap section + rangkaian pembatas -------- */
+// Ukuran asli tiap potongan (untuk atribut width/height, mencegah geser tata letak).
+const FL_SIZE = {
+  bloomCascade: [380, 461], bloomTall: [340, 505], bloomWide: [400, 366], sprigBerry: [160, 413],
+  sprigStem: [220, 427], sprigBranch: [300, 257], leafBush: [280, 284], palmLean: [360, 447],
+  palmCurve: [360, 466], lighthouse: [120, 260],
+  fbWideA: [420, 207], fbWideB: [420, 218], fbWideC: [420, 145], fbWideD: [420, 218],
+  fbCornerA: [340, 208], fbCornerB: [300, 295], fbCornerC: [300, 277],
+  fbSingleA: [140, 136], fbSingleB: [140, 143], fbSingleC: [120, 130], fbSingleD: [140, 141],
+  fbSprigA: [138, 340], fbSprigB: [78, 340], fbSprigC: [90, 340], fbBerry: [126, 300],
+  fbLeafA: [98, 260], fbLeafB: [98, 260], fbLeafC: [97, 260],
+  tkFlower: [140, 132], tkFern: [280, 376], tkTulip: [260, 397], tkBranch: [260, 394],
+  tkStar: [160, 155], tkBloom: [120, 106], tkLeafA: [200, 139], tkLeafB: [200, 115],
+  leafVine: [280, 243], leafTwig: [280, 273], leafHeart: [300, 297], leafLong: [163, 320],
+};
+
+// Gugus samping per section: [aset, posisi, lebar px, x, y, kelas]. Posisi: tl tr bl br (sudut,
+// x/y dari tepi), lp rp (kiri/kanan, y = jarak dari atas dalam %), tc bc (tengah atas/bawah).
+// x negatif = sebagian terpotong di luar tepi, seperti bingkai bunga di Cover.
+const FLORA = {
+  ayat: [
+    ["tkFern", "tl", 116, "-26px", "34px", "sway"], ["fbSingleC", "tl", 40, "70px", "96px"],
+    ["fbCornerB", "tr", 118, "-20px", "30px", "sway s2 flip"], ["fbLeafB", "tr", 34, "86px", "92px", "sway s3 flip"],
+    ["fbBerry", "lp", 44, "4px", "40%", "sway s2"], ["fbLeafC", "rp", 34, "8px", "46%", "sway flip"],
+    ["leafHeart", "bl", 130, "-24px", "20px", "sway s3"], ["fbSingleD", "bl", 42, "92px", "40px"],
+    ["tkTulip", "br", 108, "-14px", "24px", "sway s2 flip"], ["tkBloom", "br", 34, "90px", "60px"],
+  ],
+  mempelai: [
+    ["bloomCascade", "tl", 160, "-46px", "-4px", "sway"], ["sprigStem", "tl", 64, "84px", "-14px", "sway s3"],
+    ["fbSingleC", "tl", 38, "104px", "84px"],
+    ["fbCornerB", "tr", 132, "-30px", "14px", "sway flip"], ["fbLeafB", "tr", 38, "70px", "-8px", "sway s2 flip"],
+    ["fbBerry", "lp", 48, "-8px", "24%", "sway s2"], ["fbLeafC", "lp", 34, "-6px", "29%", "sway"],
+    ["tkBranch", "rp", 90, "-46px", "26%", "sway s3 flip"],
+    ["leafLong", "lp", 70, "-28px", "47%", "sway"], ["tkBloom", "lp", 30, "14px", "53%"],
+    ["fbSprigC", "rp", 40, "-4px", "50%", "sway s2 flip"], ["fbSingleA", "rp", 36, "6px", "57%"],
+    ["tkTulip", "lp", 92, "-46px", "70%", "sway s2"],
+    ["fbLeafA", "rp", 40, "-8px", "74%", "sway flip"], ["tkStar", "rp", 32, "10px", "80%"],
+    ["fbCornerA", "bl", 140, "-30px", "-6px", "sway"], ["fbSingleD", "bl", 44, "90px", "40px"],
+    ["bloomTall", "br", 128, "-36px", "-12px", "sway s2"], ["sprigBerry", "br", 48, "92px", "-4px", "sway s3 flip"],
+  ],
+  acara: [
+    ["fbCornerA", "tl", 132, "-24px", "-2px", "sway"], ["tkFern", "tl", 90, "-30px", "70px", "sway s3"],
+    ["fbSingleA", "tl", 40, "96px", "62px"],
+    ["bloomCascade", "tr", 144, "-42px", "-8px", "sway s2 flip"], ["fbLeafA", "tr", 34, "92px", "20px", "sway flip"],
+    ["tkBranch", "lp", 86, "-46px", "42%", "sway s2"], ["fbSprigA", "rp", 48, "-6px", "44%", "sway s3 flip"],
+    ["fbLeafB", "lp", 34, "-4px", "62%", "sway"], ["tkBloom", "rp", 32, "8px", "64%"],
+    ["fbWideD", "bl", 170, "-56px", "-8px", "sway s2"], ["tkStar", "bl", 40, "100px", "34px"],
+    ["fbCornerC", "br", 130, "-30px", "-6px", "sway flip"], ["leafTwig", "br", 84, "86px", "-12px", "sway s3"],
+  ],
+  lokasi: [
+    ["leafTwig", "tl", 116, "-20px", "-6px", "sway"], ["fbCornerB", "tl", 96, "50px", "-10px", "sway s3"],
+    ["leafVine", "tr", 120, "-20px", "-4px", "sway s2 flip"], ["fbSingleC", "tr", 38, "70px", "70px"],
+    ["fbBerry", "lp", 42, "-6px", "32%", "sway s2"], ["fbLeafC", "rp", 34, "-4px", "34%", "sway flip"],
+    ["lighthouse", "bl", 150, "-52px", "0px", "lh"], ["lighthouse", "br", 150, "-52px", "0px", "lh flip"],
+    ["leafBush", "bl", 120, "-40px", "-30px", "sway"], ["fbWideB", "br", 150, "-50px", "-18px", "sway s2"],
+  ],
+  perjalanan: [
+    ["tkFern", "tl", 110, "-34px", "-6px", "sway"], ["fbSingleB", "tl", 38, "76px", "70px"],
+    ["bloomCascade", "tr", 140, "-40px", "-6px", "sway s2 flip"], ["fbLeafA", "tr", 34, "92px", "14px", "sway flip"],
+    ["fbSprigC", "rp", 40, "-6px", "22%", "sway s3 flip"], ["leafLong", "rp", 64, "-26px", "40%", "sway flip"],
+    ["tkBloom", "rp", 30, "8px", "52%"], ["tkBranch", "rp", 84, "-46px", "62%", "sway s2 flip"],
+    ["fbBerry", "rp", 44, "-8px", "82%", "sway flip"],
+    ["leafTwig", "bl", 110, "-30px", "-6px", "sway s3"], ["fbCornerC", "br", 130, "-30px", "-6px", "sway"],
+  ],
+  ucapan: [
+    ["tkFlower", "tl", 40, "40px", "110px"], ["tkStar", "tr", 42, "40px", "110px"],
+    ["leafLong", "bl", 60, "18px", "16px", "sway s3"], ["fbSingleC", "br", 40, "40px", "40px"],
+    ["fbBerry", "lp", 40, "0px", "30%", "sway s2"], ["fbBerry", "rp", 40, "0px", "34%", "sway s3 flip"],
+    ["fbLeafB", "lp", 32, "2px", "66%", "sway"], ["fbLeafC", "rp", 32, "2px", "70%", "sway s2 flip"],
+  ],
+  hadiah: [
+    ["leafHeart", "tl", 116, "-30px", "-4px", "sway"], ["fbSingleD", "tl", 40, "86px", "64px"],
+    ["bloomCascade", "tr", 140, "-36px", "10px", "sway flip"],
+    ["fbLeafA", "lp", 36, "-4px", "46%", "sway s3"], ["fbSprigA", "rp", 46, "-6px", "48%", "sway s2 flip"],
+    ["sprigBerry", "bl", 56, "26px", "-4px", "sway s2"], ["fbCornerA", "bl", 120, "-34px", "-8px", "sway s3"],
+    ["fbCornerC", "br", 120, "-24px", "-6px", "sway s3"],
+  ],
+  penutup: [
+    ["palmCurve", "bl", 160, "-56px", "0px", "dusk sway"], ["palmLean", "br", 160, "-56px", "0px", "dusk sway s2 flip"],
+    ["bloomWide", "tl", 136, "-34px", "26px", "sway s3"], ["fbSingleC", "tl", 36, "100px", "100px"],
+    ["fbCornerB", "tr", 104, "-20px", "30px", "sway flip"], ["tkBloom", "tr", 30, "90px", "110px"],
+    ["leafLong", "lp", 60, "-24px", "44%", "dusk sway"], ["fbLeafC", "rp", 32, "-2px", "46%", "sway s2 flip"],
+  ],
+};
+
+// Rangkaian bunga pembatas di tepi atas section: [aset, posisi kiri %, lebar px, pusat vertikal
+// terhadap garis batas (px), putar°, kelas]. Tiga variasi bergantian.
+const GARLANDS = [
+  [["tkFern", 9, 110, -10, -62, "sway s2"], ["tkFern", 91, 110, -10, 62, "sway s3 mir"],
+   ["fbLeafB", 25, 34, -6, -96, "sway"], ["fbLeafC", 75, 34, -6, 96, "sway s2 mir"],
+   ["fbSingleC", 33, 40, 8], ["fbSingleD", 67, 42, 4], ["fbWideB", 50, 200, -4, 0, "sway"]],
+  [["leafTwig", 6, 100, -14, -24, "sway"], ["leafTwig", 94, 100, -14, 24, "sway s2 mir"],
+   ["sprigBranch", 22, 120, -6, -8, "sway s3"], ["sprigBranch", 78, 120, -6, 8, "sway mir"],
+   ["tkBloom", 37, 34, 18], ["tkStar", 63, 36, 16], ["bloomWide", 50, 160, -12, 0, "sway s2"]],
+  [["leafVine", 7, 104, -12, -18, "sway s2"], ["leafVine", 93, 104, -12, 18, "sway mir"],
+   ["fbSprigA", 22, 52, -4, -72, "sway s3"], ["fbSprigA", 78, 52, -4, 72, "sway s2 mir"],
+   ["fbSingleA", 36, 38, 14], ["fbSingleB", 64, 38, 12], ["fbWideD", 50, 190, -6, 0, "sway"]],
+];
+const GARLAND_AT = ["mempelai", "lokasi", "perjalanan", "ucapan", "hadiah", "penutup"];
+
+function floraImg(key, w, cls) {
+  const [W, H] = FL_SIZE[key];
+  const img = lazyImg(CONFIG.assets[key], `fl ${cls || ""}`.trim());
+  img.width = W; img.height = H;
+  img.style.setProperty("--w", w + "px");
+  return img;
+}
+
+function initFlora() {
+  for (const [id, pieces] of Object.entries(FLORA)) {
+    const frame = $(`#${id} .frame`);
+    if (!frame) continue;
+    for (const [key, pos, w, x, y, cls] of pieces) {
+      const img = floraImg(key, w, `${pos} ${cls || ""}`);
+      img.style.setProperty("--x", x);
+      img.style.setProperty("--y", y);
+      frame.append(img);
+    }
+  }
+  GARLAND_AT.forEach((id, i) => {
+    const sec = document.getElementById(id);
+    if (!sec) return;
+    const row = el("div", "divider");
+    row.setAttribute("aria-hidden", "true");
+    for (const [key, left, w, cy, rot = 0, cls = ""] of GARLANDS[i % GARLANDS.length]) {
+      const [W, H] = FL_SIZE[key];
+      const img = floraImg(key, w, `dv ${cls}`.replace(" mir", ""));
+      img.style.setProperty("--l", left + "%");
+      img.style.setProperty("--t", Math.round(cy - (w * H) / W / 2) + "px");
+      img.style.setProperty("--r", rot + "deg");
+      if (/\bmir\b/.test(cls)) img.style.setProperty("--sx", -1);
+      img.style.setProperty("--d", (Math.abs(left - 50) * 0.012).toFixed(2) + "s"); // mekar dari tengah
+      row.append(img);
+    }
+    sec.prepend(row);
+  });
+}
+
+/* Bingkai Ayat & Ucapan (data-boxed): pita lipa' sabbe di empat sisi + ornamen di empat sudut */
 function initFrames() {
   const src = CONFIG.assets.cornerOrnament;
-  document.querySelectorAll(".sec .frame").forEach((f) => {
+  document.querySelectorAll(".sec .frame[data-boxed]").forEach((f) => {
     const parts = ["t", "b", "l", "r"].map((side) => el("span", `band band-${side}`));
     for (const c of ["tl", "tr", "bl", "br"]) {
       const img = lazyImg(src, `corner c-${c}`);

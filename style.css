@@ -761,6 +761,7 @@ body.is-locked { overflow:hidden; height:100svh; }
   position:absolute; z-index:2; width:var(--w); height:auto;
   opacity:0; scale:.35;
   transition:opacity .8s ease, scale 1.3s cubic-bezier(.2,.9,.3,1.15);
+  transition-delay:var(--d, 0s);
   filter:drop-shadow(0 6px 10px rgba(10,18,38,.35));
 }
 .fl.flip { transform:scaleX(-1); }
@@ -770,12 +771,22 @@ body.is-locked { overflow:hidden; height:100svh; }
 .fl.br { right:var(--x); bottom:var(--y); transform-origin:100% 100%; }
 .fl.ml { left:var(--x); top:50%; margin-top:calc(var(--w) * -1.2); transform-origin:0 50%; }
 .fl.mr { right:var(--x); top:50%; margin-top:calc(var(--w) * -1.2); transform-origin:100% 50%; }
+.fl.lp { left:var(--x); top:var(--y); transform-origin:0 50%; }
+.fl.rp { right:var(--x); top:var(--y); transform-origin:100% 50%; }
 .fl.tc { left:50%; top:var(--y); margin-left:calc(var(--w) / -2); transform-origin:50% 0; }
 .fl.bc { left:50%; bottom:var(--y); margin-left:calc(var(--w) / -2); transform-origin:50% 100%; }
 /* yang dicerminkan berporos di tengah mendatar, agar tetap di tempat */
 .fl.flip.tl, .fl.flip.tr, .fl.flip.tc { transform-origin:50% 0; }
 .fl.flip.bl, .fl.flip.br, .fl.flip.bc, .fl.arch-fl.flip { transform-origin:50% 100%; }
-.fl.flip.ml, .fl.flip.mr { transform-origin:50% 50%; }
+.fl.flip.ml, .fl.flip.mr, .fl.flip.lp, .fl.flip.rp { transform-origin:50% 50%; }
+
+/* Pembatas antar-section: rangkaian bunga & tangkai melintang di garis batas (dibuat script.js),
+   mekar dari tengah ke tepi lalu bergoyang pelan. */
+.divider { position:absolute; z-index:4; top:0; left:0; right:0; height:0; pointer-events:none; }
+.fl.dv {
+  left:var(--l); top:var(--t); margin-left:calc(var(--w) / -2);
+  transform:rotate(var(--r, 0deg)) scaleX(var(--sx, 1)); transform-origin:50% 50%;
+}
 .fl.is-shown { opacity:1; scale:1; }
 .fl.sway.is-shown { animation:sway 6s ease-in-out 1.3s infinite alternate; }
 .fl.sway.s2.is-shown { animation-duration:7.5s; animation-delay:1.6s; }
@@ -1032,7 +1043,7 @@ textarea.wf-input { resize:vertical; min-height:110px; }
 }
 
 /* ---- Penutup (senja) ---- */
-#penutup { padding-bottom:calc(env(safe-area-inset-bottom) + 150px); overflow:hidden; }
+#penutup { padding-bottom:calc(env(safe-area-inset-bottom) + 150px); }   /* tanpa overflow:hidden: pembatas bunga di atasnya */
 .end-logo { display:block; height:60px; width:auto; margin:0 auto 20px; }
 .proverb { margin:0; }
 .pv-bugis { margin:0; font-family:var(--f-body); font-style:italic; font-size:19px; line-height:1.45; color:var(--gold-soft); }

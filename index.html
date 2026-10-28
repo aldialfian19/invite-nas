@@ -205,9 +205,10 @@
       </section>
 
       <!-- ============ SECTION 2 – selesai: section berbingkai di atas 6 zona latar ============
-           Tiap section punya .frame: pita kotak-kotak lipa' sabbe di keempat sisi + ornamen di tiap
-           sudut (disisipkan script.js) + bunga/tangkai dari lembar aset pemilik yang berbeda tiap
-           section. Pita atas/bawah sekaligus menjadi pembatas antar-section. Tiap .zone punya
+           Tiap section punya .frame berisi gugus bunga & tangkai di kiri-kanan, dan di atasnya
+           rangkaian bunga (.divider) sebagai pembatas antar-section — keduanya disusun script.js
+           dari resep FLORA. Hanya Ayat & Ucapan (data-boxed) yang memakai pita lipa' sabbe +
+           ornamen sudut. Tiap .zone punya
            panel latar sticky (.zone-bg) dengan tepi atas memudar, jadi latar baru naik menyambung
            di atas latar lama. P1 polos · A pesisir abu-abu · P2 polos (kapal + Acara) ·
            B dermaga abu-abu · P3 polos · C senja. Teks data diisi dari CONFIG lewat data-text. -->
@@ -216,12 +217,7 @@
 
         <!-- ===== AYAT — QS Ar-Rum 21 ===== -->
         <section id="ayat" class="sec sec-short" data-nav="s1" aria-label="QS Ar-Rum ayat 21">
-          <div class="frame" aria-hidden="true">
-            <img class="fl tl sway" style="--w:46px;--x:34px;--y:64px" data-defer="fbSprigB" alt="" width="78" height="340" decoding="async" loading="lazy">
-            <img class="fl bl sway s2" style="--w:150px;--x:-30px;--y:-10px" data-defer="tkFern" alt="" width="280" height="376" decoding="async" loading="lazy">
-            <img class="fl br sway s3" style="--w:120px;--x:-18px;--y:-6px" data-defer="tkTulip" alt="" width="260" height="397" decoding="async" loading="lazy">
-            <img class="fl tr" style="--w:54px;--x:40px;--y:70px" data-defer="fbSingleA" alt="" width="140" height="136" decoding="async" loading="lazy">
-          </div>
+          <div class="frame" data-boxed aria-hidden="true"></div>
           <div class="sec-body">
             <img class="ayat-logo" data-defer="monogram" alt="" width="144" height="240" decoding="async" loading="lazy" data-anim="zoom">
             <blockquote class="ayat">
@@ -239,14 +235,7 @@
 
         <!-- ===== KEDUA MEMPELAI ===== -->
         <section id="mempelai" class="sec" data-nav="mempelai" aria-labelledby="mempelai-title">
-          <div class="frame" aria-hidden="true">
-            <img class="fl tl sway" style="--w:150px;--x:-40px;--y:10px" data-defer="bloomCascade" alt="" width="380" height="461" decoding="async" loading="lazy">
-            <img class="fl tr sway s2 flip" style="--w:80px;--x:-14px;--y:40px" data-defer="sprigStem" alt="" width="220" height="427" decoding="async" loading="lazy">
-            <img class="fl ml sway s3" style="--w:40px;--x:14px;--y:0px" data-defer="fbSprigC" alt="" width="90" height="340" decoding="async" loading="lazy">
-            <img class="fl mr sway flip" style="--w:52px;--x:8px;--y:0px" data-defer="fbSprigA" alt="" width="138" height="340" decoding="async" loading="lazy">
-            <img class="fl bl" style="--w:130px;--x:-30px;--y:-10px" data-defer="fbCornerA" alt="" width="340" height="208" decoding="async" loading="lazy">
-            <img class="fl br sway s2" style="--w:120px;--x:-34px;--y:-14px" data-defer="bloomTall" alt="" width="340" height="505" decoding="async" loading="lazy">
-          </div>
+          <div class="frame" aria-hidden="true"></div>
           <div class="sec-body">
             <h2 class="sec-title" id="mempelai-title" data-anim="letters">Kedua Mempelai</h2>
             <article class="couple" data-person="bride">
@@ -302,14 +291,7 @@
 
         <!-- ===== ACARA ===== -->
         <section id="acara" class="sec sec-short" data-nav="acara" aria-labelledby="acara-title">
-          <div class="frame" aria-hidden="true">
-            <img class="fl tl sway" style="--w:118px;--x:-20px;--y:24px" data-defer="fbCornerA" alt="" width="340" height="208" decoding="async" loading="lazy">
-            <img class="fl ml sway s2" style="--w:86px;--x:-20px;--y:0px" data-defer="tkBranch" alt="" width="260" height="394" decoding="async" loading="lazy">
-            <img class="fl bl sway s3" style="--w:52px;--x:30px;--y:30px" data-defer="fbSprigA" alt="" width="138" height="340" decoding="async" loading="lazy">
-            <img class="fl tr sway flip" style="--w:104px;--x:-22px;--y:24px" data-defer="fbCornerB" alt="" width="300" height="295" decoding="async" loading="lazy">
-            <img class="fl mr sway s3 flip" style="--w:84px;--x:-18px;--y:0px" data-defer="tkTulip" alt="" width="260" height="397" decoding="async" loading="lazy">
-            <img class="fl br sway s2" style="--w:150px;--x:-40px;--y:-4px" data-defer="fbWideD" alt="" width="420" height="218" decoding="async" loading="lazy">
-          </div>
+          <div class="frame" aria-hidden="true"></div>
           <div class="sec-body">
             <h2 class="sec-title" id="acara-title" data-anim="letters">Acara</h2>
             <div class="date-big" data-anim>
@@ -336,14 +318,7 @@
 
         <!-- ===== LOKASI — mercusuar di kiri & kanan ===== -->
         <section id="lokasi" class="sec sec-short" data-nav="lokasi" aria-labelledby="lokasi-title">
-          <div class="frame" aria-hidden="true">
-            <img class="fl tl sway" style="--w:110px;--x:-16px;--y:34px" data-defer="leafTwig" alt="" width="280" height="273" decoding="async" loading="lazy">
-            <img class="fl tr sway s2 flip" style="--w:110px;--x:-16px;--y:34px" data-defer="leafVine" alt="" width="280" height="243" decoding="async" loading="lazy">
-            <img class="fl bl lh" style="--w:88px;--x:26px;--y:110px" data-defer="lighthouse" alt="" width="120" height="260" decoding="async" loading="lazy">
-            <img class="fl br lh flip" style="--w:88px;--x:26px;--y:110px" data-defer="lighthouse" alt="" width="120" height="260" decoding="async" loading="lazy">
-            <img class="fl bl" style="--w:46px;--x:92px;--y:34px" data-defer="fbSingleB" alt="" width="140" height="143" decoding="async" loading="lazy">
-            <img class="fl br" style="--w:50px;--x:94px;--y:30px" data-defer="tkStar" alt="" width="160" height="155" decoding="async" loading="lazy">
-          </div>
+          <div class="frame" aria-hidden="true"></div>
           <div class="sec-body">
             <h2 class="sec-title" id="lokasi-title" data-anim="letters">Lokasi</h2>
             <p class="loc-name" data-text="tempat.nama" data-anim></p>
@@ -362,12 +337,7 @@
 
         <!-- ===== PERJALANAN MEMPELAI — 3 titik singgah + peta kemajuan mini ===== -->
         <section id="perjalanan" class="sec" data-nav="perjalanan" aria-labelledby="perjalanan-title">
-          <div class="frame" aria-hidden="true">
-            <img class="fl tr sway flip" style="--w:86px;--x:-18px;--y:50px" data-defer="tkBranch" alt="" width="260" height="394" decoding="async" loading="lazy">
-            <img class="fl mr sway s2" style="--w:40px;--x:12px;--y:0px" data-defer="fbSprigC" alt="" width="90" height="340" decoding="async" loading="lazy">
-            <img class="fl br sway s3" style="--w:110px;--x:-24px;--y:-6px" data-defer="leafTwig" alt="" width="280" height="273" decoding="async" loading="lazy">
-            <img class="fl tl" style="--w:44px;--x:60px;--y:70px" data-defer="fbSingleA" alt="" width="140" height="136" decoding="async" loading="lazy">
-          </div>
+          <div class="frame" aria-hidden="true"></div>
           <div class="sec-body">
             <h2 class="sec-title" id="perjalanan-title" data-anim="letters">Perjalanan Mempelai</h2>
             <ol class="trip" id="tripList"></ol>
@@ -385,12 +355,7 @@
 
         <!-- ===== BERIKAN UCAPAN ===== -->
         <section id="ucapan" class="sec sec-short" data-nav="ucapan" aria-labelledby="ucapan-title">
-          <div class="frame" aria-hidden="true">
-            <img class="fl tc sway" style="--w:190px;--x:0px;--y:34px" data-defer="fbWideA" alt="" width="420" height="207" decoding="async" loading="lazy">
-            <img class="fl tl" style="--w:46px;--x:40px;--y:96px" data-defer="tkFlower" alt="" width="140" height="132" decoding="async" loading="lazy">
-            <img class="fl tr" style="--w:48px;--x:40px;--y:96px" data-defer="tkStar" alt="" width="160" height="155" decoding="async" loading="lazy">
-            <img class="fl bc sway s2" style="--w:200px;--x:0px;--y:30px" data-defer="fbWideC" alt="" width="420" height="145" decoding="async" loading="lazy">
-          </div>
+          <div class="frame" data-boxed aria-hidden="true"></div>
           <div class="sec-body">
             <h2 class="sec-title" id="ucapan-title" data-anim="letters">Berikan Ucapan</h2>
             <form class="wish-form" id="wishForm" data-anim novalidate>
@@ -415,11 +380,7 @@
 
         <!-- ===== HADIAH — tampil hanya bila ada data ===== -->
         <section id="hadiah" class="sec sec-short" data-nav="hadiah" aria-labelledby="hadiah-title" hidden>
-          <div class="frame" aria-hidden="true">
-            <img class="fl tr sway flip" style="--w:140px;--x:-34px;--y:20px" data-defer="bloomCascade" alt="" width="380" height="461" decoding="async" loading="lazy">
-            <img class="fl bl sway s2" style="--w:58px;--x:26px;--y:-4px" data-defer="sprigBerry" alt="" width="160" height="413" decoding="async" loading="lazy">
-            <img class="fl br sway s3" style="--w:110px;--x:-24px;--y:-6px" data-defer="fbCornerC" alt="" width="300" height="277" decoding="async" loading="lazy">
-          </div>
+          <div class="frame" aria-hidden="true"></div>
           <div class="sec-body">
             <h2 class="sec-title" id="hadiah-title" data-anim="letters">Hadiah</h2>
             <img class="chest" data-defer="chestOpen" alt="" width="160" height="136" decoding="async" loading="lazy" aria-hidden="true" data-anim="zoom">
@@ -438,12 +399,7 @@
 
         <!-- ===== PENUTUP (senja) ===== -->
         <section id="penutup" class="sec sec-short" data-nav="penutup" aria-labelledby="penutup-title">
-          <div class="frame" aria-hidden="true">
-            <img class="fl bl dusk sway" style="--w:150px;--x:-50px;--y:0px" data-defer="palmCurve" alt="" width="360" height="466" decoding="async" loading="lazy">
-            <img class="fl br dusk sway s2 flip" style="--w:150px;--x:-50px;--y:0px" data-defer="palmLean" alt="" width="360" height="447" decoding="async" loading="lazy">
-            <img class="fl tl sway s3" style="--w:130px;--x:-34px;--y:30px" data-defer="bloomWide" alt="" width="400" height="366" decoding="async" loading="lazy">
-            <img class="fl tr sway flip" style="--w:96px;--x:-20px;--y:34px" data-defer="fbCornerB" alt="" width="300" height="295" decoding="async" loading="lazy">
-          </div>
+          <div class="frame" aria-hidden="true"></div>
           <div class="sec-body">
             <img class="end-logo" data-defer="monogram" alt="" width="144" height="240" decoding="async" loading="lazy" aria-hidden="true" data-anim="zoom">
             <h2 class="visually-hidden" id="penutup-title">Penutup</h2>

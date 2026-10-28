@@ -84,15 +84,20 @@ is the image optimizer you must create as the first task:
   stops while Section 1 is off screen. Waves extend 24px below the edge so parallax never
   opens a gap. Texts come from `CONFIG.s1`; the Basmalah font is an Amiri subset whose
   `text=` parameter in `index.html` must be regenerated if the Basmalah string changes.
-- **Below Section 1 every section is a framed "page"** (owner's reference: satu.love
-  "Dandelion Quartz – Celeste", spec BAGIAN 2): `initFrames()` puts lipa' sabbe plaid `.band`s on
-  all four sides (CSS gradients; the top/bottom bands double as section dividers) and
-  `corner-ornament.svg` in the four corners of each `.frame`; the frame also holds `.fl` flowers
-  positioned by `--w/--x/--y` and a position class (`tl tr ml mr bl br tc bc`), each section
-  using different cut-outs (the owner asked for variety: `fb-*` from bunga-biru-kecil, `tk-*`
-  from tangkai-biru, `leaf-vine/twig` from daun-hijau, plus the older bloom/sprig/palm pieces).
-  Mirror with `.flip` (CSS `transform`), never the `scale` property — `scale` is the entrance.
-  Big script title only, text straight on the background (no cards).
+- **Below Section 1, flowers frame and separate the sections** (owner's reference: satu.love
+  "Dandelion Quartz – Celeste"; spec BAGIAN 2). All flora is built by `initFlora()` from two
+  recipe tables in `script.js`: `FLORA` (dense clusters per section along the left/right edges,
+  `[asset, position, width, x, y, classes]`, positions `tl tr bl br` / `lp rp` with y in % /
+  `tc bc`, negative x = cropped at the edge like the Cover) and `GARLANDS` (a row of flowers and
+  sprigs straddling the top edge of the sections in `GARLAND_AT` — these ARE the section
+  dividers; none between Section 1 and Ayat, and the `.voyage` ship separates Mempelai/Acara).
+  `FL_SIZE` holds each cut-out's pixel size for width/height. Edit the tables, not the HTML.
+  Only Ayat and Ucapan (`.frame[data-boxed]`) get the lipa' sabbe plaid `.band`s and
+  `corner-ornament.svg` corners (`initFrames()`). Use many different cut-outs (owner's
+  request): `fb-*` (bunga-biru-kecil), `tk-*` (tangkai-biru), `leaf-*` (daun-hijau), plus the
+  watercolour bloom/sprig pieces and palms. Mirror with `.flip` (CSS `transform`) or the garland
+  `mir` flag, never the `scale` property — `scale` is the bloom entrance. Big script title
+  only, text straight on the background (no cards).
 - **Reveal**: sections get `.is-in` (bands + corners) and `.is-vis` (while visible); each `.fl`
   "blooms" (scale from its anchored corner) when it enters view, then `.sway` ones rotate
   gently, paused while their section is off screen — an owner-approved exception to the
