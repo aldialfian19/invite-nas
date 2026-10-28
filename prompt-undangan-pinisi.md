@@ -228,9 +228,12 @@ disembunyikan tidak tampil). Menu baru muncul saat tamu mulai menggulir Section 
 Section singkat: ornamen kecil, ayat (italic) + "QS. Ar-Rum: 21". Bingkai pita sabbe tegak.
 
 ### SECTION 2 — Kedua Mempelai · Zona A
-Judul "Kedua Mempelai". Potret lengkung besar berbingkai emas: rumah adat (house-1; untuk
-pria dicerminkan menghadap kanan) di belakang, ilustrasi mempelai dipotong sebatas lutut,
-bunga di kaki lengkung; foto asli (CONFIG.*.foto) mengisi lengkung bila ada. Lalu panggilan,
+Judul "Kedua Mempelai". Potret dalam bingkai BELAH KETUPAT berlapis (emas, pita kotak-kotak
+sabbe, garis emas, kancing emas di keempat ujung); rumah adat (house-1; untuk pria dicerminkan
+menghadap kanan) di belakang, mempelai sebatas pinggang. Tanpa bunga di potret (terkesan duka):
+wanita = dua kipas yang terbuka & berkibas; pria = songkok recca + pinisi. Foto asli
+(CONFIG.*.foto) mengisi belah ketupat bila ada. Kipas juga muncul berpasangan di bawah Ayat
+dan Ucapan. Lalu panggilan,
 nama lengkap, keterangan, orang tua, Instagram bila ada. "&" besar di antaranya.
 
 ### SECTION 3 — Acara · Zona B

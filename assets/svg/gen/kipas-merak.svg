@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 130" width="224" height="130">
+  <!-- Kipas lipat bermotif mata merak (tools/make-kipas.mjs — ubah generatornya, bukan file ini) -->
+  <g transform="rotate(-78.0 112 122)">
+    <path d="M110 116L102.5 24A9.5 9.5 0 0 1 121.5 24L114 116Z" fill="#9EC0E8" stroke="#1F2F52" stroke-width="1"/>
+    <circle cx="112" cy="23" r="6.4" fill="#4F86CF" stroke="#1F2F52" stroke-width=".8"/>
+    <circle cx="112" cy="23" r="2.6" fill="#F3C7CB"/>
+    <circle cx="112" cy="42" r="3.6" fill="#E9B949"/>
+    <circle cx="112" cy="56" r="2.2" fill="#4F86CF"/>
+    <circle cx="112" cy="68" r="1.8" fill="#F3C7CB"/></g><g transform="rotate(-65.0 112 122)">
+    <path d="M110 116L102.5 24A9.5 9.5 0 0 1 121.5 24L114 116Z" fill="#9EC0E8" stroke="#1F2F52" stroke-width="1"/>
+    <circle cx="112" cy="23" r="6.4" fill="#4F86CF" stroke="#1F2F52" stroke-width=".8"/>
+    <circle cx="112" cy="23" r="2.6" fill="#F3C7CB"/>
+    <circle cx="112" cy="42" r="3.6" fill="#E9B949"/>
+    <circle cx="112" cy="56" r="2.2" fill="#4F86CF"/>
+    <circle cx="112" cy="68" r="1.8" fill="#F3C7CB"/></g><g transform="rotate(-52.0 112 122)">
+    <path d="M110 116L102.5 24A9.5 9.5 0 0 1 121.5 24L114 116Z" fill="#9EC0E8" stroke="#1F2F52" stroke-width="1"/>
+    <circle cx="112" cy="23" r="6.4" fill="#4F86CF" stroke="#1F2F52" stroke-width=".8"/>
+    <circle cx="112" cy="23" r="2.6" fill="#F3C7CB"/>
+    <circle cx="112" cy="42" r="3.6" fill="#E9B949"/>
+    <circle cx="112" cy="56" r="2.2" fill="#4F86CF"/>
+    <circle cx="112" cy="68" r="1.8" fill="#F3C7CB"/></g><g transform="rotate(-39.0 112 122)">
+    <path d="M110 116L102.5 24A9.5 9.5 0 0 1 121.5 24L114 116Z" fill="#9EC0E8" stroke="#1F2F52" stroke-width="1"/>
+    <circle cx="112" cy="23" r="6.4" fill="#4F86CF" stroke="#1F2F52" stroke-width=".8"/>
+    <circle cx="112" cy="23" r="2.6" fill="#F3C7CB"/>
+    <circle cx="112" cy="42" r="3.6" fill="#E9B949"/>
+    <circle cx="112" cy="56" r="2.2" fill="#4F86CF"/>
+    <circle cx="112" cy="68" r="1.8" fill="#F3C7CB"/></g><g transform="rotate(-26.0 112 122)">
+    <path d="M110 116L102.5 24A9.5 9.5 0 0 1 121.5 24L114 116Z" fill="#9EC0E8" stroke="#1F2F52" stroke-width="1"/>
+    <circle cx="112" cy="23" r="6.4" fill="#4F86CF" stroke="#1F2F52" stroke-width=".8"/>
+    <circle cx="112" cy="23" r="2.6" fill="#F3C7CB"/>
+    <circle cx="112" cy="42" r="3.6" fill="#E9B949"/>
+    <circle cx="112" cy="56" r="2.2" fill="#4F86CF"/>
+    <circle cx="112" cy="68" r="1.8" fill="#F3C7CB"/></g><g transform="rotate(-13.0 112 122)">
+    <path d="M110 116L102.5 24A9.5 9.5 0 0 1 121.5 24L114 116Z" fill="#9EC0E8" stroke="#1F2F52" stroke-width="1"/>
+    <circle cx="112" cy="23" r="6.4" fill="#4F86CF" stroke="#1F2F52" stroke-width=".8"/>
+    <circle cx="112" cy="23" r="2.6" fill="#F3C7CB"/>
+    <circle cx="112" cy="42" r="3.6" fill="#E9B949"/>
+    <circle cx="112" cy="56" r="2.2" fill="#4F86CF"/>
+    <circle cx="112" cy="68" r="1.8" fill="#F3C7CB"/></g><g transform="rotate(0.0 112 122)">
+    <path d="M110 116L102.5 24A9.5 9.5 0 0 1 121.5 24L114 116Z" fill="#9EC0E8" stroke="#1F2F52" stroke-width="1"/>
+    <circle cx="112" cy="23" r="6.4" fill="#4F86CF" stroke="#1F2F52" stroke-width=".8"/>
+    <circle cx="112" cy="23" r="2.6" fill="#F3C7CB"/>
+    <circle cx="112" cy="42" r="3.6" fill="#E9B949"/>
+    <circle cx="112" cy="56" r="2.2" fill="#4F86CF"/>
+    <circle cx="112" cy="68" r="1.8" fill="#F3C7CB"/></g><g transform="rotate(13.0 112 122)">
+    <path d="M110 116L102.5 24A9.5 9.5 0 0 1 121.5 24L114 116Z" fill="#9EC0E8" stroke="#1F2F52" stroke-width="1"/>
+    <circle cx="112" cy="23" r="6.4" fill="#4F86CF" stroke="#1F2F52" stroke-width=".8"/>
+    <circle cx="112" cy="23" r="2.6" fill="#F3C7CB"/>
+    <circle cx="112" cy="42" r="3.6" fill="#E9B949"/>
+    <circle cx="112" cy="56" r="2.2" fill="#4F86CF"/>
+    <circle cx="112" cy="68" r="1.8" fill="#F3C7CB"/></g><g transform="rotate(26.0 112 122)">
+    <path d="M110 116L102.5 24A9.5 9.5 0 0 1 121.5 24L114 116Z" fill="#9EC0E8" stroke="#1F2F52" stroke-width="1"/>
+    <circle cx="112" cy="23" r="6.4" fill="#4F86CF" stroke="#1F2F52" stroke-width=".8"/>
+    <circle cx="112" cy="23" r="2.6" fill="#F3C7CB"/>
+    <circle cx="112" cy="42" r="3.6" fill="#E9B949"/>
+    <circle cx="112" cy="56" r="2.2" fill="#4F86CF"/>
+    <circle cx="112" cy="68" r="1.8" fill="#F3C7CB"/></g><g transform="rotate(39.0 112 122)">
+    <path d="M110 116L102.5 24A9.5 9.5 0 0 1 121.5 24L114 116Z" fill="#9EC0E8" stroke="#1F2F52" stroke-width="1"/>
+    <circle cx="112" cy="23" r="6.4" fill="#4F86CF" stroke="#1F2F52" stroke-width=".8"/>
+    <circle cx="112" cy="23" r="2.6" fill="#F3C7CB"/>
+    <circle cx="112" cy="42" r="3.6" fill="#E9B949"/>
+    <circle cx="112" cy="56" r="2.2" fill="#4F86CF"/>
+    <circle cx="112" cy="68" r="1.8" fill="#F3C7CB"/></g><g transform="rotate(52.0 112 122)">
+    <path d="M110 116L102.5 24A9.5 9.5 0 0 1 121.5 24L114 116Z" fill="#9EC0E8" stroke="#1F2F52" stroke-width="1"/>
+    <circle cx="112" cy="23" r="6.4" fill="#4F86CF" stroke="#1F2F52" stroke-width=".8"/>
+    <circle cx="112" cy="23" r="2.6" fill="#F3C7CB"/>
+    <circle cx="112" cy="42" r="3.6" fill="#E9B949"/>
+    <circle cx="112" cy="56" r="2.2" fill="#4F86CF"/>
+    <circle cx="112" cy="68" r="1.8" fill="#F3C7CB"/></g><g transform="rotate(65.0 112 122)">
+    <path d="M110 116L102.5 24A9.5 9.5 0 0 1 121.5 24L114 116Z" fill="#9EC0E8" stroke="#1F2F52" stroke-width="1"/>
+    <circle cx="112" cy="23" r="6.4" fill="#4F86CF" stroke="#1F2F52" stroke-width=".8"/>
+    <circle cx="112" cy="23" r="2.6" fill="#F3C7CB"/>
+    <circle cx="112" cy="42" r="3.6" fill="#E9B949"/>
+    <circle cx="112" cy="56" r="2.2" fill="#4F86CF"/>
+    <circle cx="112" cy="68" r="1.8" fill="#F3C7CB"/></g><g transform="rotate(78.0 112 122)">
+    <path d="M110 116L102.5 24A9.5 9.5 0 0 1 121.5 24L114 116Z" fill="#9EC0E8" stroke="#1F2F52" stroke-width="1"/>
+    <circle cx="112" cy="23" r="6.4" fill="#4F86CF" stroke="#1F2F52" stroke-width=".8"/>
+    <circle cx="112" cy="23" r="2.6" fill="#F3C7CB"/>
+    <circle cx="112" cy="42" r="3.6" fill="#E9B949"/>
+    <circle cx="112" cy="56" r="2.2" fill="#4F86CF"/>
+    <circle cx="112" cy="68" r="1.8" fill="#F3C7CB"/></g><path d="M74.5 116.1A38 38 0 0 1 149.5 116.1" fill="none" stroke="#1F2F52" stroke-width="1.1"/><path d="M70.5 115.4A42 42 0 0 1 153.5 115.4" fill="none" stroke="#1F2F52" stroke-width="1.1"/>
+  <circle cx="112" cy="122" r="5" fill="#E9B949" stroke="#1F2F52" stroke-width="1.4"/>
+  <circle cx="112" cy="122" r="1.8" fill="#1F2F52"/>
+</svg>

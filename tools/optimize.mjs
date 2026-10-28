@@ -133,6 +133,8 @@ const JOBS = [
     alphaQuality: 80, modulate: { saturation: 0.7, brightness: 0.85 } },
   { src: 'cut/daun-hijau-06.png', out: 'leaf-twig.webp', width: 280, capKB: 18, trim: false, cleanAlpha: true,
     alphaQuality: 80, modulate: { saturation: 0.7, brightness: 0.85 } },
+  // Songkok recca (pemilik) — aksen bingkai potret mempelai pria.
+  { src: 'songkok-recca.png', out: 'songkok-recca.webp', width: 300, capKB: 20, trim: true, alphaQuality: 80 },
   { src: 'NA-emas.png', out: 'monogram-na-gold.webp', height: 240, capKB: 12, trim: true },
 
   // Divider ribbon — tileable, so NO trim (trimming would break repeat-x).

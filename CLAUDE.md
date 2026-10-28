@@ -113,8 +113,17 @@ is the image optimizer you must create as the first task:
   24svh, sticky at `top:-24svh`, so the previous panel stays pinned 24svh past its zone and the
   next panel's faded top slides over it like a comic panel. Needs `#app { overflow:clip }` —
   `overflow:hidden` makes `#app` a scroll container and silently breaks sticky.
-- **Kedua Mempelai**: big arched portraits — `house-1` behind (mirrored for the groom), the
-  illustration cropped at the knees, flowers at the arch base; `CONFIG.*.foto` fills the arch.
+- **Kedua Mempelai**: each portrait sits in a layered diamond (belah ketupat) frame — gold,
+  lipa' sabbe plaid, gold line, then the picture (`house-1` behind, mirrored for the groom;
+  illustration cropped at the waist) with gold studs at the four points. The owner found the
+  old arch + white flowers funereal: no flowers on the portraits. The bride's frame has two
+  fans (`kipas-merak.svg`) that unfold (`scale` from .12 on X) and flutter; the groom's has
+  `songkok-recca.webp` and a bobbing pinisi. `CONFIG.*.foto` fills the diamond instead.
+- **Fans** are Claude-made (`node tools/make-kipas.mjs` → `kipas-merak.svg`, `kipas-emas.svg`;
+  edit the generator). The owner's `kipas1.png`/`kipas2.png` carry stock-site watermarks
+  (depositphotos) and are deliberately not used or committed — swap the paths in
+  `CONFIG.assets` if clean versions arrive. Besides the bride's portrait, a pair of fans
+  (`fan pair-l/pair-r` in `FLORA`) sits at the bottom of Ayat and Ucapan.
 - **Berikan Ucapan** (replaced Galeri): name (pre-filled from `?to=`), attendance, message.
   With `CONFIG.ucapan.endpoint` (a Google Apps Script web app, `tools/ucapan-apps-script.gs`,
   setup steps inside) wishes are POSTed as text/plain JSON and the list is fetched when the

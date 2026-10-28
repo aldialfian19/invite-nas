@@ -136,6 +136,9 @@ const CONFIG = {
     tkLeafA:      "assets/img/tk-leaf-a.webp",
     tkLeafB:      "assets/img/tk-leaf-b.webp",
     tkBloom:      "assets/img/tk-bloom.webp",
+    kipasMerak:   "assets/svg/gen/kipas-merak.svg",  // kipas lipat (tools/make-kipas.mjs)
+    kipasEmas:    "assets/svg/gen/kipas-emas.svg",
+    songkokRecca: "assets/img/songkok-recca.webp",   // aksen potret mempelai pria
     cornerOrnament: "assets/svg/gen/corner-ornament.svg", // sudut bingkai tiap section
     sabbeDrape:  "assets/svg/gen/sabbe-drape.svg", // tirai lipa' sabbe Section 1 (tools/make-sabbe.mjs)
     sailboatMini:"assets/svg/gen/sailboat-mini.svg", // aksen perahu kecil (cadangan)
@@ -869,6 +872,7 @@ const FL_SIZE = {
   tkFlower: [140, 132], tkFern: [280, 376], tkTulip: [260, 397], tkBranch: [260, 394],
   tkStar: [160, 155], tkBloom: [120, 106], tkLeafA: [200, 139], tkLeafB: [200, 115],
   leafVine: [280, 243], leafTwig: [280, 273], leafHeart: [300, 297], leafLong: [163, 320],
+  kipasMerak: [224, 130], kipasEmas: [224, 130], songkokRecca: [300, 225],
 };
 
 // Gugus samping per section: [aset, posisi, lebar px, x, y, kelas]. Posisi: tl tr bl br (sudut,
@@ -881,6 +885,7 @@ const FLORA = {
     ["fbBerry", "lp", 44, "4px", "40%", "sway s2"], ["fbLeafC", "rp", 34, "8px", "46%", "sway flip"],
     ["leafHeart", "bl", 130, "-24px", "20px", "sway s3"], ["fbSingleD", "bl", 42, "92px", "40px"],
     ["tkTulip", "br", 108, "-14px", "24px", "sway s2 flip"], ["tkBloom", "br", 34, "90px", "60px"],
+    ["kipasEmas", "bc", 104, "0px", "64px", "fan pair-l"], ["kipasEmas", "bc", 104, "0px", "64px", "fan pair-r s2"],
   ],
   mempelai: [
     ["bloomCascade", "tl", 160, "-46px", "-4px", "sway"], ["sprigStem", "tl", 64, "84px", "-14px", "sway s3"],
@@ -922,6 +927,7 @@ const FLORA = {
   ucapan: [
     ["tkFlower", "tl", 40, "40px", "110px"], ["tkStar", "tr", 42, "40px", "110px"],
     ["leafLong", "bl", 60, "18px", "16px", "sway s3"], ["fbSingleC", "br", 40, "40px", "40px"],
+    ["kipasMerak", "bc", 104, "0px", "52px", "fan pair-l"], ["kipasMerak", "bc", 104, "0px", "52px", "fan pair-r s2"],
     ["fbBerry", "lp", 40, "0px", "30%", "sway s2"], ["fbBerry", "rp", 40, "0px", "34%", "sway s3 flip"],
     ["fbLeafB", "lp", 32, "2px", "66%", "sway"], ["fbLeafC", "rp", 32, "2px", "70%", "sway s2 flip"],
   ],

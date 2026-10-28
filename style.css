@@ -815,6 +815,7 @@ body.is-locked { overflow:hidden; height:100svh; }
 .is-shown .ch { opacity:1; translate:0 0; rotate:0deg; scale:1; }
 
 /* ---- Ayat (QS Ar-Rum 21) ---- */
+#ayat, #ucapan { padding-bottom:180px; }   /* ruang lambang kipas bersilang */
 .ayat-logo { display:block; height:58px; width:auto; margin:0 auto 24px; }
 .ayat { margin:0; }
 .ayat p {
@@ -826,32 +827,67 @@ body.is-locked { overflow:hidden; height:100svh; }
   font-size:12px; letter-spacing:.2em; color:var(--gold);
 }
 
-/* ---- Kedua Mempelai: potret lengkung besar (rumah di belakang, mempelai sebatas lutut) ---- */
+/* ---- Kedua Mempelai: potret dalam bingkai belah ketupat berlapis ----
+   Emas → pita kotak-kotak lipa' sabbe → garis emas → potret (rumah adat di belakang,
+   mempelai sebatas pinggang), kancing emas di keempat ujung. Aksen: kipas (wanita),
+   songkok recca + pinisi (pria). */
 .couple { position:relative; }
-.portrait { position:relative; width:min(100%, 270px); margin:0 auto 20px; }
-.arch {
-  position:relative; aspect-ratio:4 / 5; overflow:hidden;
-  border-radius:999px 999px 14px 14px;
-  background:linear-gradient(to bottom, #A9B8CF, #5B759F 55%, #2E4170);
-  box-shadow:0 0 0 3px var(--gold), 0 0 0 7px rgba(20,33,61,.85), 0 0 0 8px rgba(201,169,110,.7), 0 18px 34px rgba(10,18,38,.5);
+.portrait {
+  position:relative; width:min(100%, 300px); aspect-ratio:1; margin:0 auto 22px;
+  filter:drop-shadow(0 16px 26px rgba(10,18,38,.5));
 }
-.arch::after {                           /* kilau lembut di tepi dalam bingkai */
-  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35), inset 0 -40px 50px rgba(20,33,61,.45);
+.dia { position:absolute; inset:0; clip-path:polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.dia-gold { background:linear-gradient(135deg, #F1DDA9, #B08A45 45%, #E9CF94 70%, #9C7638); }
+.dia-band {
+  inset:7px;
+  background:
+    repeating-linear-gradient(45deg, transparent 0 9px, rgba(245,247,250,.85) 9px 11px, transparent 11px 18px, rgba(226,200,143,.95) 18px 19px, transparent 19px 28px),
+    repeating-linear-gradient(-45deg, transparent 0 9px, rgba(245,247,250,.85) 9px 11px, transparent 11px 18px, rgba(226,200,143,.95) 18px 19px, transparent 19px 28px),
+    repeating-linear-gradient(45deg, rgba(14,23,44,.5) 0 5px, transparent 5px 14px),
+    #3A64AA;
 }
-.arch-house {
-  position:absolute; left:-18%; bottom:2%; width:120%; height:auto; opacity:.55;
+.dia-line { inset:27px; background:linear-gradient(135deg, #F1DDA9, #B08A45 50%, #E9CF94); }
+.dia-photo {
+  inset:31px; overflow:hidden;
+  background:linear-gradient(to bottom, #B9C7DC, #6F88B2 50%, #2E4170);
+}
+.dia-house {
+  position:absolute; left:-4%; bottom:10%; width:108%; height:auto; opacity:.5;
   filter:saturate(.6) brightness(.95);
 }
-.arch-house.flip { transform:scaleX(-1); }
+.dia-house.flip { transform:scaleX(-1); }   /* rumah pria menghadap kanan */
 .couple-person {
-  position:absolute; left:50%; top:7%; width:70%; height:auto; translate:-50% 0;
+  position:absolute; left:50%; top:12%; width:54%; height:auto; translate:-50% 0;
   filter:drop-shadow(0 8px 12px rgba(10,18,38,.45));
 }
 .couple.has-photo .couple-person { top:0; width:100%; height:100%; object-fit:cover; filter:none; }
-.arch-fl { z-index:3; }
-.arch-fl.is-l { left:var(--x); bottom:var(--y); transform-origin:0 100%; }
-.arch-fl.is-r { right:var(--x); bottom:var(--y); transform-origin:100% 100%; }
+.stud {                                  /* kancing belah ketupat emas di tiap ujung */
+  position:absolute; z-index:2; width:20px; height:20px; margin:-10px 0 0 -10px; rotate:45deg;
+  background:radial-gradient(circle, #14213D 0 3px, transparent 3.5px), linear-gradient(135deg, #F1DDA9, #B08A45);
+  box-shadow:0 0 0 2px #14213D, 0 0 0 3px #C9A96E;
+}
+.stud.s-t { left:50%; top:0; }   .stud.s-b { left:50%; top:100%; }
+.stud.s-l { left:0; top:50%; }   .stud.s-r { left:100%; top:50%; }
+/* Aksen di sudut bawah luar belah ketupat */
+.fl.acc { z-index:3; }
+.acc-l { left:-8%; bottom:-2%; }
+.acc-r { right:-8%; bottom:-2%; }
+.fl.acc.fan { width:52%; transform-origin:50% 94%; transform:rotate(-30deg); }
+.fl.acc.fan.mirror { transform:scaleX(-1) rotate(-30deg); }
+.fl.acc.hat { width:40%; left:-4%; bottom:4%; transform:rotate(-10deg); transform-origin:50% 100%; }
+.fl.acc.ship { width:50%; right:-12%; bottom:2%; transform-origin:50% 100%; }
+.fl.acc.ship.is-shown { animation:voyage-bob 5s ease-in-out 1.3s infinite; }
+
+/* Kipas: membuka dari terlipat (scaleX) lalu dikibaskan pelan; poros di pangkal kipas */
+.fl.fan { scale:.12 1; }
+.fl.fan.is-shown { scale:1; animation:fan-flutter 2.6s ease-in-out 1.4s infinite alternate; }
+.fl.fan.s2.is-shown { animation-duration:3.1s; animation-delay:1.7s; }
+@keyframes fan-flutter { from { rotate:-7deg; } to { rotate:7deg; } }
+/* Lambang kipas bersilang di tengah bawah section (Ayat, Ucapan) */
+.frame .fl.fan { transform-origin:50% 94%; }
+.fl.fan.pair-l { margin-left:calc(var(--w) * -0.86); transform:rotate(-26deg); }
+.fl.fan.pair-r { margin-left:calc(var(--w) * -0.14); transform:rotate(26deg); }
+
 .couple-call { margin:0; font-family:var(--f-script); font-size:56px; line-height:1.05; color:var(--gold); }
 .couple-name { margin:6px 0 10px; font-family:var(--f-body); font-weight:600; font-size:21px; line-height:1.3; color:var(--cream); text-shadow:0 1px 10px rgba(10,18,38,.75); }
 .couple-rel {
@@ -1141,7 +1177,7 @@ textarea.wf-input { resize:vertical; min-height:110px; }
   #s1 *, #s1 *::before { animation:none !important; }
   /* Section 2 – selesai: tampil tanpa efek muncul, bunga & kapal diam */
   .fl, .band, .corner, [data-anim], .ch, .sec-title::after { opacity:1 !important; translate:none !important; scale:1 !important; rotate:none !important; transition:none !important; }
-  .fl, .voyage-ship { animation:none !important; }
+  .fl, .voyage-ship, .fl.acc.ship { animation:none !important; }
   .falling { display:none; }
   .fnav, .toast { transition:none; }
   * { scroll-behavior:auto !important; }
