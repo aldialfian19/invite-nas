@@ -43,13 +43,12 @@ const CONFIG = {
   hari: "Sabtu",
   tanggalCover: "19 · 12 · 2026",
   tanggalPanjang: "Sabtu, 19 Desember 2026",
-  countdown: "2026-12-19T09:00:00+08:00",
+  countdown: "2026-12-19T11:00:00+08:00", // mulai resepsi
 
   /* ---- Acara (item tanpa data tidak ditampilkan) ---- */
   acara: [
     // { nama:"Mappacci", waktu:"" }, // hapus/isi bila dicantumkan
-    { nama: "Akad Nikah", waktu: "09.00 – 11.00 WITA" },
-    { nama: "Resepsi",    waktu: "11.00 WITA – Selesai" },
+    { nama: "Resepsi", waktu: "11.00 WITA – Selesai" },
   ],
 
   /* ---- Tempat ---- */
@@ -462,6 +461,7 @@ function initSections() {
 
   initFrames();
   initFlora();
+  initFallingLeaves();
   initCouple();
   initEvent();
   initCountdown();
@@ -506,11 +506,13 @@ function initEvent() {
     $("#dateNum").textContent = m[1];
     $("#dateMonth").append(el("span", null, m[2]), el("small", null, m[3]));
   }
+  // Satu acara (judul sudah "Acara Resepsi"): cukup jamnya; lebih dari satu: nama + jam
   const box = $("#eventList");
-  for (const a of eventList()) {
+  const list = eventList();
+  for (const a of list) {
     const row = el("div", "event");
     row.dataset.anim = "";
-    row.append(el("p", "event-name", a.nama), el("p", "event-time", a.waktu));
+    row.append(el("p", "event-name", list.length > 1 ? a.nama : "Pukul"), el("p", "event-time", a.waktu));
     box.append(row);
   }
   $("#btnIcs").addEventListener("click", downloadIcs);
@@ -952,6 +954,32 @@ const GARLANDS = [
    ["fbSingleA", 36, 38, 14], ["fbSingleB", 64, 38, 12], ["fbWideD", 50, 190, -6, 0, "sway"]],
 ];
 const GARLAND_AT = ["mempelai", "lokasi", "perjalanan", "ucapan", "hadiah", "penutup"];
+
+// Daun kecil yang berguguran di section Acara: [aset, kiri %, lebar px, durasi s, jeda s, ayun px].
+// Jeda negatif = daun sudah di tengah jalan saat section muncul, jadi tak ada layar kosong.
+const FALLING = [
+  ["fbLeafA", 8, 16, 11, -2, 26], ["tkLeafA", 22, 22, 13, -8, -30], ["fbLeafB", 36, 14, 10, -5, 22],
+  ["tkLeafB", 50, 20, 14, -11, -26], ["fbLeafC", 64, 15, 12, -3, 28], ["tkLeafA", 78, 18, 11, -7, -22],
+  ["fbLeafB", 92, 16, 13, -10, 24], ["fbLeafA", 15, 12, 15, -13, -20], ["tkLeafB", 58, 16, 16, -1, 30],
+  ["fbLeafC", 85, 13, 14, -6, -24],
+];
+
+function initFallingLeaves() {
+  const sec = $("#acara");
+  if (!sec) return;
+  const box = el("div", "falling");
+  box.setAttribute("aria-hidden", "true");
+  for (const [key, left, w, dur, delay, sway] of FALLING) {
+    const img = floraImg(key, w, "leaf");
+    img.classList.remove("fl");                  // tak ikut kemunculan bunga; gerak sendiri
+    img.style.setProperty("--l", left + "%");
+    img.style.setProperty("--dur", dur + "s");
+    img.style.setProperty("--delay", delay + "s");
+    img.style.setProperty("--sw", sway + "px");
+    box.append(img);
+  }
+  sec.prepend(box);
+}
 
 function floraImg(key, w, cls) {
   const [W, H] = FL_SIZE[key];

@@ -129,6 +129,10 @@ is the image optimizer you must create as the first task:
   left (`#tripMap`) moves a small pinisi along a dashed path: `initTripMap()` interpolates so
   the ship reaches flag *i* when stop *i* is at mid-screen; it only recalculates on scroll while
   the section is visible (no loop). The old "Kisah", "Satu Kapal" and "Galeri" sections were removed.
+- **Acara = reception only** (owner removed the akad): `CONFIG.acara` has one item, the
+  countdown targets 11.00 WITA, and a single event shows as "Pukul …". `FALLING` in
+  `script.js` drives the small leaves that keep falling behind Acara (CSS loop, paused while
+  off screen, hidden for reduced motion).
 - **Floating menu** `#fnav` (bottom centre) appears when the opening finishes (`showNav()` in
   `finish()`); items map to sections by `data-to` ↔ `data-nav` (Ayat counts as Pembuka, the
   closing section has no item; Galeri became Ucapan). The music button sits above it. The countdown only ticks while

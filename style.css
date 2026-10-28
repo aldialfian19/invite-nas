@@ -888,23 +888,23 @@ body.is-locked { overflow:hidden; height:100svh; }
 }
 
 /* ---- Acara ---- */
-.date-big { display:flex; flex-direction:column; align-items:center; gap:6px; margin:0 0 22px; }
-.d-day { font-family:var(--f-script); font-size:40px; line-height:1; color:var(--cream); }
-.d-row { display:flex; align-items:center; gap:14px; }
-.d-num {
-  padding-right:14px; font-family:var(--f-title); font-size:66px; line-height:1; color:var(--gold);
-  border-right:1px solid rgba(201,169,110,.6);
+/* Tanggal bertumpuk tegak: Sabtu / 19 / DESEMBER / 2026 */
+.date-big { display:flex; flex-direction:column; align-items:center; gap:4px; margin:0 0 24px; }
+.d-day { font-family:var(--f-script); font-size:42px; line-height:1; color:var(--cream); }
+.d-num { font-family:var(--f-title); font-size:76px; line-height:1; color:var(--gold); }
+.d-month { display:flex; flex-direction:column; align-items:center; gap:6px; }
+.d-month span { font-family:var(--f-title); font-weight:600; font-size:22px; letter-spacing:.24em; text-transform:uppercase; color:var(--cream); }
+.d-month small {
+  padding-top:6px; border-top:1px solid rgba(201,169,110,.6);
+  font-family:var(--f-title); font-size:18px; letter-spacing:.34em; color:var(--gold-soft);
 }
-.d-month { display:flex; flex-direction:column; align-items:flex-start; gap:4px; text-align:left; }
-.d-month span { font-family:var(--f-title); font-weight:600; font-size:20px; letter-spacing:.16em; text-transform:uppercase; color:var(--cream); }
-.d-month small { font-family:var(--f-title); font-size:18px; letter-spacing:.3em; color:var(--gold-soft); }
 .events { display:flex; justify-content:center; gap:18px; flex-wrap:wrap; }
 .event { flex:1 1 120px; margin:0; }
 .event-name {
-  margin:0; font-family:var(--f-title); font-weight:600; font-size:13px; letter-spacing:.16em;
+  margin:0; font-family:var(--f-title); font-weight:600; font-size:13px; letter-spacing:.2em;
   text-transform:uppercase; color:var(--gold);
 }
-.event-time { margin:4px 0 0; font-size:17px; color:var(--cream); }
+.event-time { margin:4px 0 0; font-family:var(--f-body); font-weight:600; font-size:28px; line-height:1.2; color:var(--cream); }
 .cd { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:26px; }
 .cd span {
   display:flex; flex-direction:column; align-items:center; gap:2px; padding:10px 0 8px;
@@ -914,6 +914,26 @@ body.is-locked { overflow:hidden; height:100svh; }
 .cd b { font-family:var(--f-title); font-weight:400; font-size:26px; letter-spacing:0; color:var(--cream); }
 .cd[hidden], .cd-done[hidden] { display:none; }
 .cd-done { margin:24px 0 0; font-family:var(--f-script); font-size:34px; color:var(--gold); }
+
+/* Daun kecil berguguran (dibuat script.js): jatuh sambil berayun kiri-kanan dan berputar,
+   berulang; dijeda saat Acara tak terlihat. Hanya transform/opacity. */
+.falling { position:absolute; inset:0; z-index:1; overflow:hidden; pointer-events:none; }
+.falling .leaf {
+  position:absolute; top:-30px; left:var(--l); width:var(--w); height:auto; opacity:0;
+  filter:drop-shadow(0 2px 3px rgba(10,18,38,.35));
+  animation:leaf-fall var(--dur) linear var(--delay) infinite, leaf-spin calc(var(--dur) / 3) ease-in-out var(--delay) infinite alternate;
+}
+@keyframes leaf-fall {
+  0%   { translate:0 0;                      opacity:0; }
+  8%   { opacity:.9; }
+  25%  { translate:var(--sw) 28svh; }
+  50%  { translate:calc(var(--sw) * -1) 56svh; }
+  75%  { translate:var(--sw) 84svh; }
+  92%  { opacity:.9; }
+  100% { translate:0 112svh;                 opacity:0; }
+}
+@keyframes leaf-spin { from { rotate:-40deg; } to { rotate:70deg; } }
+.sec:not(.is-vis) .falling .leaf { animation-play-state:paused; }
 
 /* ---- Lokasi ---- */
 #lokasi .sec-body { max-width:250px; }
@@ -1122,6 +1142,7 @@ textarea.wf-input { resize:vertical; min-height:110px; }
   /* Section 2 – selesai: tampil tanpa efek muncul, bunga & kapal diam */
   .fl, .band, .corner, [data-anim], .ch, .sec-title::after { opacity:1 !important; translate:none !important; scale:1 !important; rotate:none !important; transition:none !important; }
   .fl, .voyage-ship { animation:none !important; }
+  .falling { display:none; }
   .fnav, .toast { transition:none; }
   * { scroll-behavior:auto !important; }
 }

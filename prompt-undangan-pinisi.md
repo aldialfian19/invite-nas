@@ -235,8 +235,10 @@ nama lengkap, keterangan, orang tua, Instagram bila ada. "&" besar di antaranya.
 
 ### SECTION 3 — Acara · Zona B
 Didahului pinisi besar di atas ombak (pemisah, "kapal siap berangkat"). Judul "Acara".
-Tanggal bertumpuk: "Sabtu" di atas, di bawahnya "19 | DESEMBER 2026" sebaris; daftar acara,
-hitung mundur, tombol "Simpan ke Kalender" (.ics). (Section "Satu Kapal" dihapus.)
+Judul "Acara Resepsi" (akad nikah tidak dicantumkan). Tanggal tegak bertumpuk: Sabtu / 19 /
+DESEMBER / 2026; "Pukul 11.00 WITA – Selesai" besar; hitung mundur ke 11.00 WITA; tombol
+"Simpan ke Kalender" (.ics). Daun-daun kecil berguguran pelan di latar section ini.
+(Section "Satu Kapal" dihapus.)
 
 ### SECTION 4 — Lokasi · Zona B
 Judul "Lokasi". Mercusuar besar di kiri & kanan (boleh terpotong; tanpa sorot cahaya & kompas), nama gedung,
