@@ -6,8 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A one-page digital wedding invitation for Nunu & Aldi (19 December 2026, Palopo), themed
 around a Bugis *pinisi* voyage ("Satu Pelayaran"), built section by section. All sections
-exist: Cover, Section 1, then Ayat, Kedua Mempelai, Acara, Lokasi, Perjalanan Mempelai, Galeri,
-Hadiah (hidden until its data is in `CONFIG`) and Penutup.
+exist: Cover, Section 1, then Ayat, Kedua Mempelai, a ship divider, Acara, Lokasi, Perjalanan Mempelai, Ucapan,
+Hadiah (hidden until its data is in `CONFIG`) and Penutup. Ucapan replaced Galeri.
 
 The full, authoritative spec lives in
 [prompt-undangan-pinisi.md](prompt-undangan-pinisi.md).
@@ -84,34 +84,49 @@ is the image optimizer you must create as the first task:
   stops while Section 1 is off screen. Waves extend 24px below the edge so parallax never
   opens a gap. Texts come from `CONFIG.s1`; the Basmalah font is an Amiri subset whose
   `text=` parameter in `index.html` must be regenerated if the Basmalah string changes.
-- **Below Section 1 the page follows the owner's reference** (satu.love "Dandelion Quartz –
-  Celeste", spec BAGIAN 2): short sections (`.sec-short` = min 100svh, centred), a big script
-  title only (no subtitles/story lines), text straight on the background without cards, and a
-  different left/right `.frame` per section (owner's flora cut-outs, `motif-border` sabbe
-  ribbons, `edge-wave.svg` vertical waves, palms). When a section enters view `.is-in` is added
-  once: `.fr` frame pieces slide in from the edges, then `[data-anim]` items fade up (titles and
-  `data-anim="zoom"` items zoom out) staggered by `--i` set in `initReveal()`. Journey stops get
-  their own `.is-in` because that section is taller than the screen.
-- **Background zones**: `.zone-p1` plain CSS texture (Ayat), `.zone-a` `bg-pesisir` (Mempelai),
-  `.zone-b` `bg-dermaga` (Acara, Lokasi), `.zone-p2` plain texture (Perjalanan, Galeri, Hadiah),
-  `.zone-c` `bg-sunset` in full colour (Penutup only). Pesisir & dermaga are greyed with the
-  same navy `duotone` as the Cover's latar0. Each zone has a sticky `.zone-bg` 124svh tall with
-  a faded top 24svh, stuck at `top:-24svh`, and zones overlap by 24svh: the next background
-  slides up over the previous one like a comic panel, and the faded strip is off screen once
-  stuck. This needs `#app { overflow:clip }` — `overflow:hidden` makes `#app` a scroll
-  container and silently breaks sticky. Text nodes are filled from `CONFIG` via
-  `data-text="bride.nama"` paths.
+- **Below Section 1 every section is a framed "page"** (owner's reference: satu.love
+  "Dandelion Quartz – Celeste", spec BAGIAN 2): `initFrames()` puts lipa' sabbe plaid `.band`s on
+  all four sides (CSS gradients; the top/bottom bands double as section dividers) and
+  `corner-ornament.svg` in the four corners of each `.frame`; the frame also holds `.fl` flowers
+  positioned by `--w/--x/--y` and a position class (`tl tr ml mr bl br tc bc`), each section
+  using different cut-outs (the owner asked for variety: `fb-*` from bunga-biru-kecil, `tk-*`
+  from tangkai-biru, `leaf-vine/twig` from daun-hijau, plus the older bloom/sprig/palm pieces).
+  Mirror with `.flip` (CSS `transform`), never the `scale` property — `scale` is the entrance.
+  Big script title only, text straight on the background (no cards).
+- **Reveal**: sections get `.is-in` (bands + corners) and `.is-vis` (while visible); each `.fl`
+  "blooms" (scale from its anchored corner) when it enters view, then `.sway` ones rotate
+  gently, paused while their section is off screen — an owner-approved exception to the
+  "only Section 1 loops" rule, like the bobbing pinisi in `.voyage`. Each `[data-anim]` item
+  rises 40px when it enters view, items entering together are staggered by `--d`;
+  `data-anim="letters"` titles/names are split per letter by `splitLetters()` (wrapped per word,
+  `aria-label` keeps the text readable) and drop in one by one.
+- **Background zones**: `.zone-p1` plain texture (Ayat), `.zone-a` `bg-pesisir` (Mempelai),
+  `.zone-p2` `.zone-sea` gradient (the `.voyage` ship divider + Acara), `.zone-b` `bg-dermaga`
+  (Lokasi), `.zone-p3` plain texture (Perjalanan, Ucapan, Hadiah), `.zone-c` `bg-sunset` in full
+  colour (Penutup). Pesisir & dermaga are greyed with the Cover's navy `duotone`. Zones do NOT
+  overlap (sections would overlap their frames): each `.zone-bg` is 124svh with a faded top
+  24svh, sticky at `top:-24svh`, so the previous panel stays pinned 24svh past its zone and the
+  next panel's faded top slides over it like a comic panel. Needs `#app { overflow:clip }` —
+  `overflow:hidden` makes `#app` a scroll container and silently breaks sticky.
+- **Kedua Mempelai**: big arched portraits — `house-1` behind (mirrored for the groom), the
+  illustration cropped at the knees, flowers at the arch base; `CONFIG.*.foto` fills the arch.
+- **Berikan Ucapan** (replaced Galeri): name (pre-filled from `?to=`), attendance, message.
+  With `CONFIG.ucapan.endpoint` (a Google Apps Script web app, `tools/ucapan-apps-script.gs`,
+  setup steps inside) wishes are POSTed as text/plain JSON and the list is fetched when the
+  section nears view; without it they go to WhatsApp (`whatsappUcapan`); with neither the
+  button is disabled with a note.
 - **Perjalanan Mempelai** (`CONFIG.perjalanan`, 3 stops: Pertemuan, Lamaran, Pernikahan): each
   stop has a one-line description, up to 3 photos (shared lightbox with Galeri) and a "lite"
   YouTube preview — only the `i.ytimg.com` thumbnail loads; the `youtube-nocookie` iframe is
   inserted on tap and background music pauses. Empty photos/video show "menyusul" boxes. The
-  descriptions in `CONFIG` are placeholders for the couple to replace. A sticky mini map on the
+  descriptions in `CONFIG` are placeholders for the couple to replace. It reuses the shared
+  lightbox. A sticky mini map on the
   left (`#tripMap`) moves a small pinisi along a dashed path: `initTripMap()` interpolates so
   the ship reaches flag *i* when stop *i* is at mid-screen; it only recalculates on scroll while
-  the section is visible (no loop). The old "Kisah" and "Satu Kapal" sections were removed.
+  the section is visible (no loop). The old "Kisah", "Satu Kapal" and "Galeri" sections were removed.
 - **Floating menu** `#fnav` (bottom centre) appears when the opening finishes (`showNav()` in
   `finish()`); items map to sections by `data-to` ↔ `data-nav` (Ayat counts as Pembuka, the
-  closing section has no item). The music button sits above it. The countdown only ticks while
+  closing section has no item; Galeri became Ucapan). The music button sits above it. The countdown only ticks while
   Acara is visible.
 - `latar1.png` was replaced by `latardermaga.png`. `tools/optimize.mjs` still has a `recolor`
   option (pulls pixels darker than `maxLum` inside a fractional box toward a colour); it is no

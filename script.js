@@ -68,10 +68,13 @@ const CONFIG = {
     { judul: "Lamaran",    tanggal: "", deskripsi: "Dengan restu keluarga, kami sepakat menuju tujuan yang sama.", foto: [], video: "" },
     { judul: "Pernikahan", tanggal: "19 Desember 2026", deskripsi: "Layar terkembang, kami memulai pelayaran sebagai satu awak.", foto: [], video: "" },
   ],
-  galeri: [],  // path foto hasil optimasi, mis. "assets/img/galeri/01.webp"
   hadiah: [],  // { bank, nomor, atasNama }
   alamatKado: "",
-  whatsappUcapan: "", // 62xxx — kosong = tombol disembunyikan
+  /* Berikan Ucapan: endpoint = URL Web App Google Apps Script (lihat tools/ucapan-apps-script.gs)
+     yang menyimpan & menampilkan ucapan. Kosong → ucapan dikirim lewat WhatsApp ke nomor
+     whatsappUcapan. Keduanya kosong → tombol kirim dinonaktifkan. */
+  ucapan: { endpoint: "" },
+  whatsappUcapan: "", // 62xxx
 
   /* ---- Semua path aset di satu tempat ---- */
   assets: {
@@ -103,9 +106,29 @@ const CONFIG = {
     sprigStem:    "assets/img/sprig-stem.webp",
     sprigBranch:  "assets/img/sprig-branch.webp",
     leafBush:     "assets/img/leaf-bush.webp",
+    // Bingkai Section 2 dst.: potongan lain dari lembar aset pemilik (tools/slice.mjs)
+    fbWideA:      "assets/img/fb-wide-a.webp",
+    fbWideB:      "assets/img/fb-wide-b.webp",
+    fbWideC:      "assets/img/fb-wide-c.webp",
+    fbWideD:      "assets/img/fb-wide-d.webp",
+    fbCornerA:    "assets/img/fb-corner-a.webp",
+    fbCornerB:    "assets/img/fb-corner-b.webp",
+    fbCornerC:    "assets/img/fb-corner-c.webp",
+    fbSingleA:    "assets/img/fb-single-a.webp",
+    fbSingleB:    "assets/img/fb-single-b.webp",
+    fbSprigA:     "assets/img/fb-sprig-a.webp",
+    fbSprigB:     "assets/img/fb-sprig-b.webp",
+    fbSprigC:     "assets/img/fb-sprig-c.webp",
+    tkFlower:     "assets/img/tk-flower.webp",
+    tkFern:       "assets/img/tk-fern.webp",
+    tkTulip:      "assets/img/tk-tulip.webp",
+    tkBranch:     "assets/img/tk-branch.webp",
+    tkStar:       "assets/img/tk-star.webp",
+    leafVine:     "assets/img/leaf-vine.webp",
+    leafTwig:     "assets/img/leaf-twig.webp",
+    cornerOrnament: "assets/svg/gen/corner-ornament.svg", // sudut bingkai tiap section
     sabbeDrape:  "assets/svg/gen/sabbe-drape.svg", // tirai lipa' sabbe Section 1 (tools/make-sabbe.mjs)
     sailboatMini:"assets/svg/gen/sailboat-mini.svg", // aksen perahu kecil (cadangan)
-    edgeWave:    "assets/svg/gen/edge-wave.svg",     // bingkai ombak tegak, Section Acara
     compass:     "assets/svg/gen/compass.svg",       // Section 6
     lighthouse:  "assets/svg/gen/lighthouse.svg",    // Section 6
     chestOpen:   "assets/svg/gen/chest-open.svg",    // Section 8
@@ -232,7 +255,6 @@ function loadDeferred() {
   root.setProperty("--wave-back-img",  `url("${A.waveBack}")`);
   root.setProperty("--wave-mid-img",   `url("${A.waveMid}")`);
   root.setProperty("--wave-front-img", `url("${A.waveFront}")`);
-  root.setProperty("--edge-wave-img",  `url("${A.edgeWave}")`);
   root.setProperty("--ship-img",       `url("${A.pinisiSide}")`);
   const probe = new Image();
   probe.src = A.coverBgSoft;
@@ -427,14 +449,15 @@ function initSections() {
   $("#ayatText").textContent = CONFIG.ayat.teks;
   $("#ayatSrc").textContent = CONFIG.ayat.sumber;
 
+  initFrames();
   initCouple();
   initEvent();
   initCountdown();
   initLocation();
   initTrip();
-  initGallery();
+  initWishes();
   initGifts();
-  initWhatsApp();
+  splitLetters();
   initReveal();
   initNav();
 }
@@ -552,7 +575,7 @@ function initLocation() {
   $("#locTime").textContent = [CONFIG.tanggalPanjang, hhmm && "mulai " + hhmm].filter(Boolean).join(" · ");
 }
 
-/* Lightbox bersama (Galeri & foto Perjalanan): geser, panah, Esc */
+/* Lightbox foto Perjalanan: geser, panah, Esc */
 const LB = { photos: [], idx: 0, opener: null };
 function openLightbox(photos, i) {
   LB.photos = photos;
@@ -715,15 +738,70 @@ function initTripMap(count) {
   update();
 }
 
-/* Galeri — grid polaroid + lightbox */
-function initGallery() {
-  const photos = CONFIG.galeri.filter(Boolean);
-  if (!photos.length) return;
-  const grid = $("#gallery");
-  photos.forEach((_, i) => grid.append(photoButton(photos, i, `Buka foto ${i + 1}`)));
-  grid.dataset.anim = "";
-  grid.hidden = false;
-  $("#galleryEmpty").hidden = true;
+/* Berikan Ucapan — kirim ke Google Apps Script (disimpan di Google Sheet & ditampilkan
+   di daftar), atau, bila endpoint kosong, dikirim lewat WhatsApp. Semua teks tamu masuk
+   lewat textContent. */
+function initWishes() {
+  const form = $("#wishForm"), list = $("#wishList"), note = $("#wfNote"), send = $("#wfSend");
+  const endpoint = (CONFIG.ucapan.endpoint || "").trim();
+  const wa = (CONFIG.whatsappUcapan || "").replace(/\D/g, "");
+  if (guestName !== "Tamu Undangan") $("#wfName").value = guestName;
+  const say = (msg) => { note.textContent = msg; note.hidden = !msg; };
+  if (!endpoint && !wa) {
+    send.disabled = true;
+    say("Pengiriman ucapan akan segera dibuka.");
+  }
+
+  const render = (w, atTop) => {
+    const li = el("li");
+    const name = el("p", "wish-name", w.nama || "Tamu");
+    if (w.hadir) name.append(el("span", "wish-tag", w.hadir));
+    li.append(name, el("p", "wish-msg", w.ucapan || ""));
+    if (atTop) list.prepend(li); else list.append(li);
+    list.hidden = false;
+  };
+
+  // Daftar ucapan dimuat saat section hampir terlihat, bukan di muatan awal
+  if (endpoint) {
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      fetch(endpoint)
+        .then((r) => r.json())
+        .then((rows) => { (Array.isArray(rows) ? rows : []).slice(0, 100).forEach((w) => render(w)); })
+        .catch(() => {});
+    }, { rootMargin: "400px 0px" });
+    io.observe($("#ucapan"));
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const data = {
+      nama: $("#wfName").value.trim().slice(0, 60),
+      hadir: (form.querySelector('input[name="hadir"]:checked') || {}).value || "",
+      ucapan: $("#wfMsg").value.trim().slice(0, 500),
+    };
+    if (!data.nama || !data.ucapan) { say("Mohon isi nama dan ucapan dulu ya."); return; }
+    say("");
+    if (endpoint) {
+      send.disabled = true;
+      try {
+        // text/plain: permintaan "sederhana", tanpa preflight CORS ke Apps Script
+        const r = await fetch(endpoint, { method: "POST", body: JSON.stringify(data) });
+        if (!r.ok) throw new Error(r.status);
+        render(data, true);
+        $("#wfMsg").value = "";
+        toast("Terima kasih atas ucapan & doanya");
+      } catch {
+        say("Ucapan gagal terkirim. Coba lagi sebentar lagi ya.");
+      } finally {
+        send.disabled = false;
+      }
+    } else if (wa) {
+      const text = `Assalamu'alaikum, saya ${data.nama} (${data.hadir}).\n\n${data.ucapan}`;
+      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    }
+  });
 }
 
 /* Hadiah — peti: rekening + alamat kado, tombol salin */
@@ -763,37 +841,82 @@ function initGifts() {
   $("#hadiah").hidden = false;
 }
 
-/* Penutup — kirim doa lewat WhatsApp, menyertakan nama tamu */
-function initWhatsApp() {
-  const num = (CONFIG.whatsappUcapan || "").replace(/\D/g, "");
-  if (!num) return;
-  const from = guestName === "Tamu Undangan" ? "" : `, saya ${guestName}`;
-  const msg = `Assalamu'alaikum${from}. Selamat menempuh hidup baru, ${CONFIG.bride.panggilan} & ${CONFIG.groom.panggilan}! Semoga pelayaran kalian selalu diberkahi Allah SWT.`;
-  const a = $("#btnWa");
-  a.href = `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
-  a.hidden = false;
+/* Bingkai tiap section: pita lipa' sabbe di empat sisi + ornamen di empat sudut */
+function initFrames() {
+  const src = CONFIG.assets.cornerOrnament;
+  document.querySelectorAll(".sec .frame").forEach((f) => {
+    const parts = ["t", "b", "l", "r"].map((side) => el("span", `band band-${side}`));
+    for (const c of ["tl", "tr", "bl", "br"]) {
+      const img = lazyImg(src, `corner c-${c}`);
+      img.width = img.height = 140;
+      parts.push(img);
+    }
+    f.prepend(...parts);
+  });
 }
 
-/* Kemunculan sekali: section masuk layar → bingkai masuk dari tepi, lalu teks berurutan.
-   Tiap titik Perjalanan diamati sendiri karena section itu lebih tinggi dari layar. */
-function initReveal() {
-  const groups = [...document.querySelectorAll(".sec:not(#s1)"), ...document.querySelectorAll(".trip-stop")];
-  groups.forEach((g) => {
-    const own = [...g.querySelectorAll("[data-anim]")].filter((n) => n.closest(".trip-stop, .sec") === g);
-    own.forEach((n, i) => n.style.setProperty("--i", i));
+/* Judul & nama dipecah per huruf (per kata dibungkus agar tidak terpotong di tengah kata) */
+function splitLetters() {
+  document.querySelectorAll('[data-anim="letters"]').forEach((n) => {
+    const text = n.textContent.trim();
+    if (!text) return;
+    n.setAttribute("aria-label", text);
+    n.textContent = "";
+    let c = 0;
+    text.split(/\s+/).forEach((word, wi) => {
+      if (wi) n.append(" ");
+      const w = el("span", "w");
+      w.setAttribute("aria-hidden", "true");
+      for (const ch of word) {
+        const s = el("span", "ch", ch);
+        s.style.setProperty("--c", c++);
+        w.append(s);
+      }
+      n.append(w);
+    });
   });
+}
+
+/* Kemunculan sekali saat discroll:
+   - section masuk layar → .is-in: pita & ornamen sudut masuk;
+   - tiap teks [data-anim] & bunga .fl muncul saat elemennya sendiri masuk layar; yang masuk
+     bersamaan diberi jeda berurutan (--d), jadi teks muncul satu per satu.
+   Selain itu .is-vis menandai section/kapal yang sedang terlihat, untuk menjeda goyangan. */
+function initReveal() {
+  const secs = [...document.querySelectorAll(".sec:not(#s1), .voyage")];
+  const items = [...document.querySelectorAll(".sec:not(#s1) [data-anim], .sec .fl")];
   if (!("IntersectionObserver" in window) || reduceMotion()) {
-    groups.forEach((g) => g.classList.add("is-in"));
+    secs.forEach((g) => g.classList.add("is-in", "is-vis"));
+    items.forEach((n) => n.classList.add("is-shown"));
     return;
   }
+  const secIO = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      e.target.classList.toggle("is-vis", e.isIntersecting);
+      if (e.isIntersecting) e.target.classList.add("is-in");
+    }
+  }, { threshold: 0.02 });
+  secs.forEach((g) => secIO.observe(g));
+
   const io = new IntersectionObserver((entries) => {
+    let k = 0;
     for (const e of entries) {
       if (!e.isIntersecting) continue;
-      e.target.classList.add("is-in");
-      io.unobserve(e.target);
+      const n = e.target;
+      if (!n.classList.contains("fl")) n.style.setProperty("--d", `${(k++ * 0.16).toFixed(2)}s`);
+      n.classList.add("is-shown");
+      io.unobserve(n);
     }
-  }, { rootMargin: "0px 0px -15% 0px", threshold: 0.01 });
-  groups.forEach((g) => io.observe(g));
+  }, { rootMargin: "0px 0px -12% 0px", threshold: 0 });
+  // bunga di tepi bawah bingkai mekar begitu tepinya terlihat
+  const flIO = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add("is-shown");
+      flIO.unobserve(e.target);
+    }
+  }, { threshold: 0 });
+  items.forEach((n) => (n.classList.contains("fl") ? flIO : io).observe(n));
 }
 
 /* Menu mengambang: lompat ke section, item aktif mengikuti posisi scroll */

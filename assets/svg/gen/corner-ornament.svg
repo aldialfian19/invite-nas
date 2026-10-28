@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" width="140" height="140">
+  <!-- Ornamen sudut bingkai section (kiri-atas; sudut lain = cermin di CSS). Pelat biru berbentuk L
+       berbingkai emas dengan sulur krem-emas di kedua lengan dan roset belah ketupat di pojok,
+       meniru sudut ukir pada acuan. Simetris terhadap diagonal: lengan kiri = cermin lengan atas. -->
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4A72B3"/><stop offset=".55" stop-color="#2F5296"/><stop offset="1" stop-color="#1F3A70"/>
+    </linearGradient>
+    <g id="arm">
+      <!-- pelat lengan atas, ujung melengkung seperti gulungan -->
+      <path d="M40 0H122C134 0 140 8 140 16C140 26 132 32 124 30C118 28 116 22 120 19C112 26 96 30 80 34H48Z" fill="url(#plate)"/>
+      <path d="M40 4H122C131 4 136 10 136 16C136 23 130 27 125 26" fill="none" stroke="#C9A96E" stroke-width="1.6"/>
+      <!-- sulur krem -->
+      <path d="M44 22C58 8 86 6 102 14C112 19 110 30 101 29C95 28 95 21 100 20" fill="none" stroke="#F5EEDC" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M52 20C64 12 82 11 94 15" fill="none" stroke="#C9A96E" stroke-width="1.2" stroke-linecap="round"/>
+      <!-- daun acanthus -->
+      <path d="M62 14C64 4 76 0 84 3C78 6 72 10 62 14Z" fill="#F5EEDC"/>
+      <path d="M76 22C80 30 90 32 96 27C88 26 82 25 76 22Z" fill="#E2C88F"/>
+      <path d="M108 9C112 2 122 1 126 6C120 7 114 8 108 9Z" fill="#F5EEDC"/>
+      <circle cx="100" cy="21" r="2.8" fill="#C9A96E"/>
+    </g>
+  </defs>
+  <use href="#arm"/>
+  <use href="#arm" transform="matrix(0 1 1 0 0 0)"/>
+  <!-- blok pojok + roset -->
+  <rect x="0" y="0" width="48" height="48" rx="6" fill="url(#plate)"/>
+  <rect x="3" y="3" width="42" height="42" rx="4" fill="none" stroke="#C9A96E" stroke-width="1.6"/>
+  <circle cx="24" cy="24" r="15" fill="#14213D" stroke="#C9A96E" stroke-width="2"/>
+  <path d="M24 11L33 24 24 37 15 24Z" fill="#C9A96E"/>
+  <path d="M24 16L29.5 24 24 32 18.5 24Z" fill="#2F5296"/>
+  <path d="M24 20.5L26.5 24 24 27.5 21.5 24Z" fill="#F5EEDC"/>
+</svg>

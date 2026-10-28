@@ -196,52 +196,50 @@ Wabarakatuh" + "Dengan penuh rasa hormat, kami mengundang …". Petunjuk "Gulir 
 
 ---
 
-### PRINSIP SECTION 2 – selesai
-- Halaman discroll biasa, tapi tiap section PENDEK dan berdiri sendiri (± setinggi layar,
-  isi di tengah), seperti halaman-halaman pada acuan.
-- Tanpa kalimat cerita/subjudul: cukup JUDUL BESAR (Pinyon Script) — "Kedua Mempelai",
-  "Acara", "Lokasi", "Perjalanan Mempelai", "Galeri", "Hadiah". Teks langsung di atas latar,
-  tanpa kartu/kotak (kecuali ubin kecil hitung mundur & tombol).
-- Latar polos/tekstur atau foto latar yang diubah abu-abu (duotone navy seperti latar0 di
-  Cover) + selaput navy, supaya teks terbaca tanpa kotak:
+### PRINSIP SECTION 2 – selesai (revisi 29 Okt 2026)
+- Tiap section seperti satu halaman berbingkai, meniru acuan: pita kotak-kotak lipa' sabbe
+  di keempat sisi (pita atas/bawah sekaligus PEMBATAS antar-section), ornamen di tiap sudut,
+  bunga & tangkai di kiri-kanan. Tiap section memakai potongan bunga yang BERBEDA dari lembar
+  aset pemilik (bunga-biru-emas, bunga-biru-kecil, tangkai-biru, daun-hijau, kelapa).
+- Judul besar saja (Pinyon Script), tanpa kalimat cerita; teks tanpa kotak.
+- Gerak: saat discroll, pita & ornamen sudut masuk, bunga "mekar" dari pangkalnya, judul
+  muncul huruf demi huruf, teks lain naik satu per satu. Sebagian bunga lalu bergoyang pelan
+  (dijeda bila section tak terlihat). Hanya transform/opacity; hormati reduced-motion.
+- Latar:
 
   | Zona | Latar | Section |
   |---|---|---|
-  | P1 | polos navy bertekstur (pola sabbe samar + butiran) | Ayat (QS Ar-Rum 21) |
-  | A | latar-pesisir.png → duotone abu-abu navy | Kedua Mempelai |
-  | B | latardermaga.png → duotone abu-abu navy | Acara · Lokasi |
-  | P2 | polos navy bertekstur | Perjalanan Mempelai · Galeri · Hadiah |
-  | C | latar-sunset.png (warna asli, hanya di akhir) | Penutup |
+  | P1 | navy polos bertekstur | Ayat (QS Ar-Rum 21) |
+  | A | latar-pesisir → duotone abu-abu navy | Kedua Mempelai |
+  | P2 | laut fajar (gradien CSS) | pinisi besar "siap berangkat" (pemisah) · Acara |
+  | B | latardermaga → duotone abu-abu navy | Lokasi |
+  | P3 | navy polos bertekstur | Perjalanan Mempelai · Berikan Ucapan · Hadiah |
+  | C | latar-sunset (warna asli) | Penutup |
 
-  Pergantian zona tetap bersambung seperti panel komik (panel latar sticky, tepi atas
-  memudar, zona tumpang tindih 24svh).
-- BINGKAI KIRI-KANAN per section, berganti bentuk tiap section (bunga biru-emas, tangkai,
-  daun, kelapa, pita sabbe, ombak tegak). Saat section masuk layar, bingkai masuk dari tepi
-  (geser + putar sedikit), lalu judul muncul membesar-mengecil halus (zoom-out + fade) dan
-  teks berikutnya naik berurutan. Sekali saja, hanya transform/opacity; bingkai lalu diam.
-- Tema section tetap dari aset depan: Mempelai = rumah adat + ilustrasi/foto; Lokasi =
-  mercusuar + kompas; Hadiah = peti terbuka; Penutup = pinisi di cakrawala senja.
+  Pergantian latar bersambung seperti panel komik (panel sticky, tepi atas memudar).
 
 ### MENU MENGAMBANG
-Pembuka · Mempelai · Acara · Lokasi · Perjalanan · Galeri · Hadiah (item untuk section yang
+Pembuka · Mempelai · Acara · Lokasi · Perjalanan · Ucapan · Hadiah (item untuk section yang
 disembunyikan tidak tampil). Item aktif emas; ketuk → scroll halus. Tombol musik di atasnya.
 
 ### AYAT — QS Ar-Rum 21 · Zona P1
 Section singkat: ornamen kecil, ayat (italic) + "QS. Ar-Rum: 21". Bingkai pita sabbe tegak.
 
 ### SECTION 2 — Kedua Mempelai · Zona A
-Judul "Kedua Mempelai". Mempelai wanita lalu pria: rumah adat + ilustrasi (atau foto di
-bingkai lengkung bila CONFIG.*.foto diisi), panggilan (script emas), nama lengkap,
-keterangan, orang tua, Instagram bila ada. "&" besar di antaranya. Bingkai: buket bunga.
+Judul "Kedua Mempelai". Potret lengkung besar berbingkai emas: rumah adat (house-1; untuk
+pria dicerminkan menghadap kanan) di belakang, ilustrasi mempelai dipotong sebatas lutut,
+bunga di kaki lengkung; foto asli (CONFIG.*.foto) mengisi lengkung bila ada. Lalu panggilan,
+nama lengkap, keterangan, orang tua, Instagram bila ada. "&" besar di antaranya.
 
 ### SECTION 3 — Acara · Zona B
-Judul "Acara". Tanggal besar (Sabtu · 19 · Desember 2026), daftar acara (nama + jam),
-hitung mundur, tombol "Simpan ke Kalender" (.ics). Bingkai: ombak tegak di kiri-kanan.
-(Section "Satu Kapal, Satu Tujuan" dihapus.)
+Didahului pinisi besar di atas ombak (pemisah, "kapal siap berangkat"). Judul "Acara".
+Tanggal bertumpuk: "Sabtu" di atas, di bawahnya "19 | DESEMBER 2026" sebaris; daftar acara,
+hitung mundur, tombol "Simpan ke Kalender" (.ics). (Section "Satu Kapal" dihapus.)
 
 ### SECTION 4 — Lokasi · Zona B
-Judul "Lokasi". Mercusuar + kompas, nama gedung, nama panjang, alamat, tanggal & jam mulai,
-tombol "Buka Peta" (mapsUrl; bila kosong, pencarian Google Maps). Bingkai: kelapa.
+Judul "Lokasi". Mercusuar di kiri & kanan (tanpa sorot cahaya & kompas), nama gedung,
+nama panjang, alamat, tanggal & jam mulai, tombol "Buka Peta" (mapsUrl; bila kosong,
+pencarian Google Maps).
 
 ### SECTION 5 — Perjalanan Mempelai · Zona P2 (menggantikan "Kisah")
 - 3 titik singgah: Pertemuan · Lamaran · Pernikahan (CONFIG.perjalanan). Tiap titik:
@@ -254,8 +252,11 @@ tombol "Buka Peta" (mapsUrl; bila kosong, pencarian Google Maps). Bingkai: kelap
   bendera yang menyala emas saat terlewati. Hanya tampil saat section ini terlihat;
   posisinya dihitung dari scroll (bukan loop animasi).
 
-### SECTION 6 — Galeri · Zona P2
-Judul "Galeri". Grid polaroid 2 kolom + lightbox; kosong → polaroid monogram "Galeri menyusul".
+### SECTION 6 — Berikan Ucapan · Zona P3 (menggantikan Galeri)
+Judul "Berikan Ucapan". Form: nama (terisi dari ?to=), kehadiran (Hadir / Tidak Hadir /
+Masih Ragu), ucapan & doa. Disimpan ke Google Sheet lewat Google Apps Script
+(tools/ucapan-apps-script.gs → CONFIG.ucapan.endpoint) dan ditampilkan di daftar ucapan;
+tanpa endpoint dikirim lewat WhatsApp (CONFIG.whatsappUcapan).
 
 ### SECTION 7 — Hadiah · Zona P2
 Judul "Hadiah". Peti terbuka + "Buka Peti" → rekening & alamat kado (Salin + toast).
@@ -264,7 +265,7 @@ Kosong → section & item menu disembunyikan.
 ### SECTION 8 — Penutup · Zona C (senja)
 Pinisi di cakrawala, logo NA, peribahasa Bugis + terjemahan + "SEKALI LAYAR TERKEMBANG,
 SURUT KITA BERPANTANG", ucapan terima kasih, "Wassalamu'alaikum …", "Nunu & Aldi",
-tombol WhatsApp bila diisi, footer. Bingkai: siluet kelapa.
+footer. Bingkai: siluet kelapa.
 
 ### PENGECEKAN AKHIR
 - Gerak terus-menerus hanya di Cover & Section 1; section lain hanya kemunculan sekali

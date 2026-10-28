@@ -639,16 +639,16 @@ body.is-locked { overflow:hidden; height:100svh; }
 /* Jeda semua gerak CSS saat Section 1 tak terlihat (diatur script.js) */
 #s1.is-paused *, #s1.is-paused *::before { animation-play-state:paused; }
 
-/* ========================== SECTION 2 – SELESAI: SECTION PENDEK ==========================
-   Gaya acuan (satu.love Dandelion Quartz): section pendek setinggi layar, teks langsung di
-   atas latar tenang tanpa kotak, bingkai tumbuhan/sabbe/ombak di kiri-kanan yang masuk dari
-   tepi, lalu judul & teks muncul berurutan. Latar: 5 zona. Tiap .zone punya panel latar
-   sticky (.zone-bg) 124svh dengan 24svh teratas memudar, menempel di top:-24svh; zona
-   berikutnya tumpang tindih 24svh sehingga latar baru naik dengan tepi lembut seperti panel
-   komik, dan begitu menempel bagian pudarnya sudah di luar layar. Tanpa loop animasi. */
+/* ========================== SECTION 2 – SELESAI: SECTION BERBINGKAI ==========================
+   Gaya acuan pemilik (satu.love Dandelion Quartz): tiap section seperti satu halaman berbingkai —
+   pita kotak-kotak lipa' sabbe di keempat sisi, ornamen di tiap sudut, bunga & tangkai dari
+   lembar aset pemilik di kiri-kanan (berbeda tiap section). Teks langsung di atas latar tanpa
+   kotak; judul muncul huruf demi huruf, teks lain naik satu per satu saat discroll.
+   Latar: 6 zona. Tiap .zone punya panel latar sticky (.zone-bg) 124svh dengan 24svh teratas
+   memudar, menempel di top:-24svh. Panel zona lama tetap menempel sampai 24svh setelah
+   zonanya lewat, jadi latar baru naik dengan tepi lembut di atasnya (seperti panel komik),
+   dan begitu menempel bagian pudarnya sudah di luar layar. */
 .zone { position:relative; isolation:isolate; }
-.zone + .zone { margin-top:-24svh; }
-.zone:not(:last-child)::after { content:""; display:block; height:24svh; } /* ruang tumpang tindih */
 .zone-bg {
   position:sticky; top:-24svh; z-index:0;
   height:124svh; margin-bottom:-124svh;   /* tidak memakan tinggi: section mulai di atasnya */
@@ -660,17 +660,23 @@ body.is-locked { overflow:hidden; height:100svh; }
 .zone-bg::after {                        /* selaput navy: teks terbaca tanpa kotak */
   content:""; position:absolute; inset:0;
   background:
-    radial-gradient(ellipse 80% 45% at 50% 55%, rgba(20,33,61,.45), rgba(20,33,61,0)),
+    radial-gradient(ellipse 80% 45% at 50% 55%, rgba(20,33,61,.5), rgba(20,33,61,0)),
     linear-gradient(to bottom, rgba(20,33,61,.5), rgba(20,33,61,.3) 45%, rgba(20,33,61,.6));
 }
-/* Zona polos bertekstur: navy + kotak-kotak lipa' sabbe samar + butiran halus + cahaya lembut */
+/* Zona polos bertekstur: navy + kotak-kotak samar + butiran halus + cahaya lembut */
 .zone-plain {
   background:
-    radial-gradient(ellipse 90% 50% at 50% 30%, rgba(169,184,207,.16), rgba(169,184,207,0)),
+    radial-gradient(ellipse 90% 50% at 50% 40%, rgba(169,184,207,.16), rgba(169,184,207,0)),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
-    repeating-linear-gradient(0deg, rgba(201,169,110,.06) 0 1px, transparent 1px 28px, rgba(245,247,250,.035) 28px 30px, transparent 30px 56px),
-    repeating-linear-gradient(90deg, rgba(201,169,110,.06) 0 1px, transparent 1px 28px, rgba(245,247,250,.035) 28px 30px, transparent 30px 56px),
+    repeating-linear-gradient(0deg, rgba(201,169,110,.05) 0 1px, transparent 1px 28px, rgba(245,247,250,.03) 28px 30px, transparent 30px 56px),
+    repeating-linear-gradient(90deg, rgba(201,169,110,.05) 0 1px, transparent 1px 28px, rgba(245,247,250,.03) 28px 30px, transparent 30px 56px),
     linear-gradient(to bottom, #1A2B4D, var(--navy-900) 60%, #111B33);
+}
+.zone-sea {                              /* zona kapal & Acara: laut fajar yang lebih terang */
+  background:
+    radial-gradient(ellipse 70% 30% at 50% 22%, rgba(255,226,160,.22), rgba(255,226,160,0)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(to bottom, #3B5687, #24396A 35%, var(--navy) 70%, var(--navy-900));
 }
 .zone-plain::after { display:none; }
 .zone-c .zone-bg::after {                /* senja terang: selaput lebih pekat di tengah */
@@ -678,28 +684,34 @@ body.is-locked { overflow:hidden; height:100svh; }
     radial-gradient(ellipse 95% 60% at 50% 50%, rgba(16,26,50,.8), rgba(16,26,50,.3)),
     linear-gradient(to bottom, rgba(20,33,61,.35), rgba(20,33,61,0) 40%, rgba(20,33,61,.5));
 }
-/* Zona A menyambung dari ombak depan Section 1 (dasar gradiennya #111B33) */
+/* Zona pertama menyambung dari ombak depan Section 1 (dasar gradiennya #111B33) */
 .zone-p1::before {
   content:""; position:absolute; z-index:1; top:0; left:0; right:0; height:24svh; pointer-events:none;
   background:linear-gradient(#111B33, rgba(17,27,51,0));
 }
 
 /* ---- Section ---- */
-.sec { position:relative; z-index:1; padding:72px 34px 80px; text-align:center; }
+.sec { position:relative; z-index:1; padding:112px 46px 112px; text-align:center; }
 .sec[hidden] { display:none; }
 .sec-short { min-height:100svh; display:flex; flex-direction:column; justify-content:center; }
-/* section pertama yang tampil di zona 2 dst. mulai di bawah tepi yang memudar */
-.zone + .zone > .sec:not([hidden]) { padding-top:calc(24svh + 40px); }
-.zone + .zone > .sec:not([hidden]) ~ .sec { padding-top:72px; }
-.sec-body { position:relative; z-index:1; max-width:380px; margin:0 auto; width:100%; }
+.sec-body { position:relative; z-index:2; max-width:360px; margin:0 auto; width:100%; }
 .sec-title {
-  margin:0 0 22px; font-family:var(--f-script); font-weight:400;
-  font-size:clamp(44px,13vw,56px); line-height:1.1; color:var(--gold);
+  position:relative; margin:0 0 30px; font-family:var(--f-script); font-weight:400;
+  font-size:clamp(44px,13vw,56px); line-height:1.12; color:var(--gold);
   text-shadow:0 2px 14px rgba(10,18,38,.7);
 }
+.sec-title::after {                      /* garis emas + belah ketupat yang membentang di bawah judul */
+  content:""; display:block; width:150px; height:12px; margin:8px auto 0;
+  background:
+    linear-gradient(45deg, transparent 38%, var(--gold) 39% 61%, transparent 62%) center / 12px 12px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) left center / calc(50% - 10px) 1px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) right center / calc(50% - 10px) 1px no-repeat;
+  scale:0 1; transition:scale 1.1s cubic-bezier(.2,.7,.2,1) .5s;
+}
+.sec-title.is-shown::after { scale:1 1; }
 .btn-gold {
   position:relative; display:inline-flex; align-items:center; justify-content:center; gap:8px;
-  min-height:46px; margin-top:22px; padding:0 22px;
+  min-height:46px; margin-top:24px; padding:0 22px;
   border:none; border-radius:999px; cursor:pointer; text-decoration:none;
   background:linear-gradient(180deg,var(--gold-soft),var(--gold));
   color:var(--navy-900); font-family:var(--f-title); font-weight:600; font-size:13px; letter-spacing:.08em;
@@ -707,88 +719,92 @@ body.is-locked { overflow:hidden; height:100svh; }
 }
 .btn-gold:active { translate:0 1px; }
 .btn-gold[hidden] { display:none; }
+.btn-gold:disabled { opacity:.55; cursor:default; }
 .visually-hidden {
   position:absolute !important; width:1px; height:1px; overflow:hidden;
   clip:rect(0 0 0 0); white-space:nowrap;
 }
 .sec p { text-shadow:0 1px 10px rgba(10,18,38,.75); }
 
-/* ---- Kemunculan (sekali, saat section masuk layar; diatur script.js lewat .is-in) ----
-   Bingkai masuk dari tepi; judul membesar lalu mengecil (zoom-out) sambil memudar masuk;
-   teks berikutnya naik berurutan (--i diisi script.js). */
-.frame { position:absolute; inset:0; z-index:0; pointer-events:none; }
-.fr {
-  position:absolute; height:auto; opacity:0;
-  transition:opacity .9s ease, translate 1.2s cubic-bezier(.2,.7,.2,1), rotate 1.2s cubic-bezier(.2,.7,.2,1);
+/* ---- Bingkai: pita lipa' sabbe + ornamen sudut (disisipkan script.js) + bunga ---- */
+.frame { position:absolute; inset:0; z-index:1; pointer-events:none; }
+.band {
+  position:absolute; z-index:1;
+  background:                            /* kotak-kotak sabbe: garis putih & emas di atas biru */
+    repeating-linear-gradient(90deg, transparent 0 11px, rgba(245,247,250,.85) 11px 13px, transparent 13px 22px, rgba(226,200,143,.95) 22px 23px, transparent 23px 34px),
+    repeating-linear-gradient(0deg, transparent 0 11px, rgba(245,247,250,.85) 11px 13px, transparent 13px 22px, rgba(226,200,143,.95) 22px 23px, transparent 23px 34px),
+    repeating-linear-gradient(90deg, rgba(14,23,44,.5) 0 6px, transparent 6px 17px),
+    repeating-linear-gradient(0deg, rgba(14,23,44,.5) 0 6px, transparent 6px 17px),
+    #3A64AA;
+  box-shadow:inset 0 0 0 1px rgba(201,169,110,.9), 0 2px 6px rgba(10,18,38,.45);
+  transition:scale 1s cubic-bezier(.2,.7,.2,1);
+}
+.band-t { top:0; left:0; right:0; height:22px; scale:0 1; }
+.band-b { bottom:0; left:0; right:0; height:22px; scale:0 1; }
+.band-l { top:0; bottom:0; left:8px; width:14px; scale:1 0; transition-delay:.15s; }
+.band-r { top:0; bottom:0; right:8px; width:14px; scale:1 0; transition-delay:.15s; }
+.corner {
+  position:absolute; z-index:3; width:clamp(78px,24vw,96px); height:auto;
+  opacity:0; scale:.5; transition:opacity .7s ease .35s, scale .9s cubic-bezier(.2,.9,.3,1.25) .35s;
+  filter:drop-shadow(0 3px 5px rgba(10,18,38,.45));
+}
+.corner.c-tl { top:0; left:0; }
+.corner.c-tr { top:0; right:0; transform:scaleX(-1); }       /* cermin di tempat (origin tengah) */
+.corner.c-bl { bottom:0; left:0; transform:scaleY(-1); }
+.corner.c-br { bottom:0; right:0; transform:scale(-1,-1); }
+.sec.is-in .band { scale:1 1; }
+.sec.is-in .corner { opacity:1; scale:1; }
+
+/* Bunga & tangkai: posisi lewat --x/--y/--w di HTML. Masuk dengan "mekar" (membesar dari
+   pangkalnya) saat terlihat, lalu sebagian bergoyang pelan (.sway, jeda bila section tak terlihat). */
+.fl {
+  position:absolute; z-index:2; width:var(--w); height:auto;
+  opacity:0; scale:.35;
+  transition:opacity .8s ease, scale 1.3s cubic-bezier(.2,.9,.3,1.15);
   filter:drop-shadow(0 6px 10px rgba(10,18,38,.35));
 }
-.fr.is-l, .fr-tl, .fr-bl, .fr-ml, .fr-sprig-l { translate:-70% 0; rotate:-10deg; }
-.fr.is-r, .fr-tr, .fr-br, .fr-sprig-r { translate:70% 0; rotate:10deg; }
-.sec.is-in .fr { opacity:1; translate:0 0; rotate:0deg; }
-.sec.is-in .fr:nth-child(2) { transition-delay:.12s; }
-.sec.is-in .fr:nth-child(3) { transition-delay:.24s; }
-.sec.is-in .fr:nth-child(4) { transition-delay:.36s; }
-[data-anim] {
-  opacity:0; translate:0 18px;
-  transition:opacity .8s ease, translate .8s cubic-bezier(.2,.7,.2,1), scale 1s cubic-bezier(.2,.7,.2,1);
-  transition-delay:calc(.35s + var(--i, 0) * .12s);
-}
-.sec-title[data-anim], [data-anim="zoom"] { translate:none; scale:1.18; }
-/* titik Perjalanan punya kemunculan sendiri (section itu lebih tinggi dari layar) */
-.sec.is-in [data-anim]:not(.trip-stop [data-anim]), .trip-stop.is-in [data-anim] { opacity:1; translate:0 0; scale:1; }
+.fl.flip { transform:scaleX(-1); }
+.fl.tl { left:var(--x); top:var(--y); transform-origin:0 0; }
+.fl.tr { right:var(--x); top:var(--y); transform-origin:100% 0; }
+.fl.bl { left:var(--x); bottom:var(--y); transform-origin:0 100%; }
+.fl.br { right:var(--x); bottom:var(--y); transform-origin:100% 100%; }
+.fl.ml { left:var(--x); top:50%; margin-top:calc(var(--w) * -1.2); transform-origin:0 50%; }
+.fl.mr { right:var(--x); top:50%; margin-top:calc(var(--w) * -1.2); transform-origin:100% 50%; }
+.fl.tc { left:50%; top:var(--y); margin-left:calc(var(--w) / -2); transform-origin:50% 0; }
+.fl.bc { left:50%; bottom:var(--y); margin-left:calc(var(--w) / -2); transform-origin:50% 100%; }
+/* yang dicerminkan berporos di tengah mendatar, agar tetap di tempat */
+.fl.flip.tl, .fl.flip.tr, .fl.flip.tc { transform-origin:50% 0; }
+.fl.flip.bl, .fl.flip.br, .fl.flip.bc, .fl.arch-fl.flip { transform-origin:50% 100%; }
+.fl.flip.ml, .fl.flip.mr { transform-origin:50% 50%; }
+.fl.is-shown { opacity:1; scale:1; }
+.fl.sway.is-shown { animation:sway 6s ease-in-out 1.3s infinite alternate; }
+.fl.sway.s2.is-shown { animation-duration:7.5s; animation-delay:1.6s; }
+.fl.sway.s3.is-shown { animation-duration:5.2s; animation-delay:1.9s; }
+@keyframes sway { from { rotate:-2.5deg; } to { rotate:2.5deg; } }
+.sec:not(.is-vis) .fl, .voyage:not(.is-vis) * { animation-play-state:paused !important; }
+.fl.dusk { filter:brightness(.35) saturate(.6) drop-shadow(0 6px 10px rgba(10,18,38,.35)); }
 
-/* Bingkai per section — berganti bentuk tiap section */
-/* Ayat: pita lipa' sabbe tegak + tangkai biru di sudut bawah */
-.fr-ribbon {
-  top:14%; bottom:14%; width:22px; overflow:hidden; filter:none;
-  box-shadow:0 0 0 1px rgba(201,169,110,.45);
-  -webkit-mask:linear-gradient(transparent, #000 14%, #000 86%, transparent);
-          mask:linear-gradient(transparent, #000 14%, #000 86%, transparent);
+/* ---- Kemunculan teks (sekali, saat elemennya masuk layar; diatur script.js) ----
+   Teks naik 40px sambil memudar masuk; elemen yang muncul bersamaan diberi jeda berurutan.
+   Judul & nama dipecah per huruf: tiap huruf jatuh-berputar masuk satu per satu. */
+[data-anim] {
+  opacity:0; translate:0 40px;
+  transition:opacity 1s ease, translate 1.1s cubic-bezier(.2,.7,.2,1), scale 1.2s cubic-bezier(.2,.8,.3,1.1);
+  transition-delay:var(--d, 0s);
 }
-.fr-ribbon.is-l { left:14px; translate:0 -30px; rotate:0deg; }
-.fr-ribbon.is-r { right:14px; translate:0 30px; rotate:0deg; }
-.fr-ribbon::before {
-  content:""; position:absolute; top:0; left:0; width:2400px; height:22px;
-  background:var(--motif-img) repeat-x left center / auto 22px;
-  transform-origin:0 0; transform:rotate(90deg) translateY(-100%);
+[data-anim="zoom"] { translate:none; scale:.6; }
+[data-anim="letters"] { opacity:1; translate:none; }
+[data-anim].is-shown { opacity:1; translate:0 0; scale:1; }
+.w { display:inline-block; white-space:nowrap; }
+.ch {
+  display:inline-block; opacity:0; translate:0 -.7em; rotate:-14deg; scale:1.6;
+  transition:opacity .6s ease, translate .9s cubic-bezier(.2,.9,.3,1.2), rotate .9s cubic-bezier(.2,.9,.3,1.2), scale .9s cubic-bezier(.2,.9,.3,1.2);
+  transition-delay:calc(var(--d, 0s) + var(--c) * 55ms);
 }
-.fr-sprig-l { width:120px; left:-26px; bottom:4%; }
-.fr-sprig-r { width:120px; right:-26px; bottom:4%; scale:-1 1; }
-/* Mempelai: buket biru-emas & tangkai */
-.frame-bloom .fr-tl { width:150px; left:-44px; top:18px; }
-.frame-bloom .fr-tr { width:84px; right:-18px; top:30px; scale:-1 1; }
-.frame-bloom .fr-ml { width:60px; left:-14px; top:48%; }
-#mempelai { padding-bottom:170px; }
-.frame-bloom .fr-br { width:120px; right:-36px; bottom:6px; }
-/* Acara: ombak tegak di kiri & kanan */
-.fr-wave {
-  top:0; bottom:0; width:46px; filter:none;
-  background:var(--edge-wave-img) repeat-y 0 0 / 46px 180px;
-}
-.fr-wave.is-l { left:0; }
-.fr-wave.is-r { right:0; scale:-1 1; }
-/* Lokasi: kelapa di sudut bawah + semak */
-.frame-palm .fr-bl { width:132px; left:-46px; bottom:0; }
-.frame-palm .fr-br { width:132px; right:-46px; bottom:0; scale:-1 1; }
-.frame-palm .fr-bush { width:110px; left:30%; bottom:-30px; translate:0 40px; rotate:0deg; }
-/* Perjalanan: tangkai & daun di kanan (kiri dipakai peta mini) */
-.frame-leaf .fr-tr { width:76px; right:-16px; top:20px; scale:-1 1; }
-.frame-leaf .fr-br { width:120px; right:-30px; bottom:10px; }
-/* Galeri: buket lebar di dua sudut berseberangan */
-.frame-corner .fr-tl { width:160px; left:-50px; top:40px; rotate:180deg; }
-.frame-corner .fr-br { width:160px; right:-50px; bottom:30px; }
-.sec.is-in .frame-corner .fr-tl { rotate:180deg; }
-/* Hadiah */
-.frame-bloom2 .fr-tr { width:140px; right:-40px; top:20px; scale:-1 1; }
-.frame-bloom2 .fr-bl { width:62px; left:-12px; bottom:12%; }
-/* Penutup (senja): siluet kelapa */
-.frame-dusk .fr { filter:brightness(.35) saturate(.6) drop-shadow(0 6px 10px rgba(10,18,38,.35)); }
-.frame-dusk .fr-bl { width:150px; left:-50px; bottom:0; }
-.frame-dusk .fr-br { width:150px; right:-50px; bottom:0; scale:-1 1; }
+.is-shown .ch { opacity:1; translate:0 0; rotate:0deg; scale:1; }
 
 /* ---- Ayat (QS Ar-Rum 21) ---- */
-#ayat { padding-left:54px; padding-right:54px; }
-.ayat-logo { display:block; height:56px; width:auto; margin:0 auto 22px; }
+.ayat-logo { display:block; height:58px; width:auto; margin:0 auto 24px; }
 .ayat { margin:0; }
 .ayat p {
   margin:0; font-family:var(--f-body); font-style:italic;
@@ -799,24 +815,33 @@ body.is-locked { overflow:hidden; height:100svh; }
   font-size:12px; letter-spacing:.2em; color:var(--gold);
 }
 
-/* ---- Kedua Mempelai ---- */
-.couple-art { position:relative; height:clamp(220px,64vw,280px); margin-bottom:12px; }
-.couple-house {
-  position:absolute; bottom:0; left:0; width:80%; height:auto; opacity:.9;
-  filter:drop-shadow(0 8px 12px rgba(10,18,38,.35));
+/* ---- Kedua Mempelai: potret lengkung besar (rumah di belakang, mempelai sebatas lutut) ---- */
+.couple { position:relative; }
+.portrait { position:relative; width:min(100%, 270px); margin:0 auto 20px; }
+.arch {
+  position:relative; aspect-ratio:4 / 5; overflow:hidden;
+  border-radius:999px 999px 14px 14px;
+  background:linear-gradient(to bottom, #A9B8CF, #5B759F 55%, #2E4170);
+  box-shadow:0 0 0 3px var(--gold), 0 0 0 7px rgba(20,33,61,.85), 0 0 0 8px rgba(201,169,110,.7), 0 18px 34px rgba(10,18,38,.5);
 }
+.arch::after {                           /* kilau lembut di tepi dalam bingkai */
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35), inset 0 -40px 50px rgba(20,33,61,.45);
+}
+.arch-house {
+  position:absolute; left:-18%; bottom:2%; width:120%; height:auto; opacity:.55;
+  filter:saturate(.6) brightness(.95);
+}
+.arch-house.flip { transform:scaleX(-1); }
 .couple-person {
-  position:absolute; bottom:-4px; right:8%; height:96%; width:auto;
-  filter:drop-shadow(0 8px 10px rgba(10,18,38,.4));
+  position:absolute; left:50%; top:7%; width:70%; height:auto; translate:-50% 0;
+  filter:drop-shadow(0 8px 12px rgba(10,18,38,.45));
 }
-.couple.is-flip .couple-house { left:auto; right:0; }
-.couple.is-flip .couple-person { right:auto; left:8%; }
-/* Bila ada foto (CONFIG.*.foto): bingkai lengkung berbingkai emas menggantikan ilustrasi */
-.couple.has-photo .couple-person {
-  height:88%; width:46%; object-fit:cover; bottom:6px;
-  border-radius:999px 999px 18px 18px; border:3px solid var(--gold);
-}
-.couple-call { margin:0; font-family:var(--f-script); font-size:52px; line-height:1.05; color:var(--gold); }
+.couple.has-photo .couple-person { top:0; width:100%; height:100%; object-fit:cover; filter:none; }
+.arch-fl { z-index:3; }
+.arch-fl.is-l { left:var(--x); bottom:var(--y); transform-origin:0 100%; }
+.arch-fl.is-r { right:var(--x); bottom:var(--y); transform-origin:100% 100%; }
+.couple-call { margin:0; font-family:var(--f-script); font-size:56px; line-height:1.05; color:var(--gold); }
 .couple-name { margin:6px 0 10px; font-family:var(--f-body); font-weight:600; font-size:21px; line-height:1.3; color:var(--cream); text-shadow:0 1px 10px rgba(10,18,38,.75); }
 .couple-rel {
   margin:0 0 4px; font-family:var(--f-title); font-weight:600;
@@ -824,29 +849,46 @@ body.is-locked { overflow:hidden; height:100svh; }
 }
 .couple-parents { margin:0; font-size:17px; line-height:1.45; color:var(--cream); }
 .couple-ig {
-  display:inline-flex; align-items:center; gap:6px; min-height:44px; margin-top:6px; padding:0 16px;
+  display:inline-flex; align-items:center; gap:6px; min-height:44px; margin-top:8px; padding:0 16px;
   border:1px solid rgba(201,169,110,.6); border-radius:999px;
   color:var(--gold-soft); font-size:15px; text-decoration:none;
 }
 .couple-ig[hidden] { display:none; }
 .couple-amp {
-  margin:30px 0; font-family:var(--f-script); font-size:72px; line-height:1;
+  margin:34px 0; font-family:var(--f-script); font-size:76px; line-height:1;
   color:var(--gold); text-shadow:0 2px 14px rgba(10,18,38,.7);
 }
 
-/* ---- Acara ---- */
-#acara .sec-body { padding:0 10px; }
-.date-big { display:flex; align-items:center; justify-content:center; gap:12px; margin:0 0 18px; }
-.d-day, .d-month { flex:1; font-family:var(--f-script); font-size:30px; line-height:1; color:var(--cream); }
-.d-day { text-align:right; }
-.d-month { display:flex; flex-direction:column; align-items:flex-start; gap:4px; }
-.d-month small { font-family:var(--f-title); font-size:14px; letter-spacing:.2em; color:var(--gold-soft); }
-.d-num {
-  padding:0 14px; font-family:var(--f-title); font-size:64px; line-height:1; color:var(--gold);
-  border-left:1px solid rgba(201,169,110,.6); border-right:1px solid rgba(201,169,110,.6);
+/* ---- Pemisah: pinisi besar siap berangkat ---- */
+.voyage { position:relative; z-index:1; height:min(78vw, 330px); overflow:hidden; }
+.voyage-sun {
+  position:absolute; left:50%; top:18%; width:150px; height:150px; margin-left:-75px; border-radius:50%;
+  background:radial-gradient(circle, #FFF3D1 0 32%, rgba(255,226,160,.5) 33%, rgba(255,226,160,0) 70%);
 }
+.voyage-ship {
+  position:absolute; left:50%; bottom:13%; width:min(78%, 330px); height:auto; margin-left:calc(min(78%, 330px) / -2);
+  filter:drop-shadow(0 10px 14px rgba(10,18,38,.45));
+  animation:voyage-bob 5s ease-in-out infinite;
+}
+@keyframes voyage-bob { 50% { translate:0 6px; rotate:-1.2deg; } }
+.voyage-wave {
+  position:absolute; left:0; right:0; bottom:-2px; height:30%;
+  background:var(--wave-front-img) repeat-x left bottom / 640px 100%;
+}
+
+/* ---- Acara ---- */
+.date-big { display:flex; flex-direction:column; align-items:center; gap:6px; margin:0 0 22px; }
+.d-day { font-family:var(--f-script); font-size:40px; line-height:1; color:var(--cream); }
+.d-row { display:flex; align-items:center; gap:14px; }
+.d-num {
+  padding-right:14px; font-family:var(--f-title); font-size:66px; line-height:1; color:var(--gold);
+  border-right:1px solid rgba(201,169,110,.6);
+}
+.d-month { display:flex; flex-direction:column; align-items:flex-start; gap:4px; text-align:left; }
+.d-month span { font-family:var(--f-title); font-weight:600; font-size:20px; letter-spacing:.16em; text-transform:uppercase; color:var(--cream); }
+.d-month small { font-family:var(--f-title); font-size:18px; letter-spacing:.3em; color:var(--gold-soft); }
 .events { display:flex; justify-content:center; gap:18px; flex-wrap:wrap; }
-.event { flex:1 1 130px; margin:0; }
+.event { flex:1 1 120px; margin:0; }
 .event-name {
   margin:0; font-family:var(--f-title); font-weight:600; font-size:13px; letter-spacing:.16em;
   text-transform:uppercase; color:var(--gold);
@@ -855,36 +897,30 @@ body.is-locked { overflow:hidden; height:100svh; }
 .cd { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:26px; }
 .cd span {
   display:flex; flex-direction:column; align-items:center; gap:2px; padding:10px 0 8px;
-  border:1px solid rgba(201,169,110,.5); border-radius:10px; background:rgba(20,33,61,.45);
+  border:1px solid rgba(201,169,110,.6); border-radius:10px; background:rgba(20,33,61,.55);
   font-family:var(--f-title); font-size:9.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold-soft);
 }
 .cd b { font-family:var(--f-title); font-weight:400; font-size:26px; letter-spacing:0; color:var(--cream); }
 .cd[hidden], .cd-done[hidden] { display:none; }
 .cd-done { margin:24px 0 0; font-family:var(--f-script); font-size:34px; color:var(--gold); }
 
-/* ---- Lokasi: mercusuar menyorot nama gedung ---- */
-.loc-scene { position:relative; height:200px; margin:-6px auto 6px; max-width:300px; }
-.loc-lighthouse { position:absolute; left:8%; bottom:0; height:100%; width:auto; z-index:1; }
-.loc-beam {
-  position:absolute; z-index:0; left:calc(8% + 46px); top:32px; width:80%; height:130px;
-  background:linear-gradient(100deg, rgba(255,226,160,.55), rgba(255,226,160,0) 85%);
-  clip-path:polygon(0 4%, 100% 0, 100% 100%, 0 14%);
-}
-.loc-compass { position:absolute; right:4%; top:0; width:84px; height:auto; opacity:.9; }
+/* ---- Lokasi ---- */
+#lokasi .sec-body { max-width:250px; }
+.fl.lh { filter:drop-shadow(0 8px 12px rgba(10,18,38,.45)); }
 .loc-name { margin:0; font-family:var(--f-title); font-weight:600; font-size:24px; letter-spacing:.06em; color:var(--gold); }
-.loc-long { margin:4px 0 0; font-size:19px; color:var(--cream); }
+.loc-long { margin:6px 0 0; font-size:19px; color:var(--cream); }
 .loc-addr { margin:4px 0 0; font-size:16px; color:rgba(245,238,220,.85); }
-.loc-time { margin:12px 0 0; font-family:var(--f-title); font-size:11px; letter-spacing:.14em; color:var(--gold-soft); }
+.loc-time { margin:14px 0 0; font-family:var(--f-title); font-size:11px; letter-spacing:.14em; line-height:1.6; color:var(--gold-soft); }
 
 /* ---- Perjalanan Mempelai ---- */
-#perjalanan { padding-left:64px; padding-right:24px; }
+#perjalanan { padding-left:70px; padding-right:40px; }
 .trip { list-style:none; margin:0; padding:0; text-align:left; }
 .trip-stop { min-height:70svh; padding:28px 0 40px; display:flex; flex-direction:column; justify-content:center; }
 .trip-no {
   margin:0; font-family:var(--f-title); font-weight:600; font-size:11px; letter-spacing:.24em;
   text-transform:uppercase; color:var(--gold-soft);
 }
-.trip-stop h3 { margin:2px 0 0; font-family:var(--f-script); font-weight:400; font-size:44px; line-height:1.1; color:var(--gold); text-shadow:0 2px 12px rgba(10,18,38,.7); }
+.trip-stop h3 { margin:2px 0 0; font-family:var(--f-script); font-weight:400; font-size:46px; line-height:1.1; color:var(--gold); text-shadow:0 2px 12px rgba(10,18,38,.7); }
 .trip-stop time { display:block; margin-top:2px; font-family:var(--f-title); font-size:11px; letter-spacing:.16em; color:var(--gold-soft); }
 .trip-desc { margin:10px 0 0; font-size:17.5px; line-height:1.5; color:var(--cream); }
 .trip-photos { display:flex; gap:10px; margin-top:16px; }
@@ -903,7 +939,7 @@ body.is-locked { overflow:hidden; height:100svh; }
 .trip-video {
   position:relative; display:block; width:100%; margin-top:14px; padding:0; aspect-ratio:16/9;
   border:1px solid rgba(201,169,110,.6); border-radius:12px; overflow:hidden; cursor:pointer;
-  background:#0B1428 center / cover no-repeat;
+  background:#0B1428;
 }
 .trip-video img { width:100%; height:100%; object-fit:cover; display:block; }
 .trip-video .play {
@@ -914,15 +950,13 @@ body.is-locked { overflow:hidden; height:100svh; }
 .trip-video .play .ico { width:26px; height:26px; translate:2px 0; }
 .trip-video iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
 /* Peta mini: menempel di sisi kiri selama Perjalanan discroll */
-.trip-map {
-  position:absolute; z-index:2; top:calc(24svh + 120px); bottom:60px; left:12px; width:40px; pointer-events:none;
-}
+.trip-map { position:absolute; z-index:3; top:200px; bottom:80px; left:28px; width:36px; pointer-events:none; }
 .trip-map-inner { position:sticky; top:22svh; height:56svh; }
 .trip-map-inner > * { position:absolute; }
-.tm-path, .tm-done { fill:none; stroke-width:2.2; stroke-linecap:round; vector-effect:non-scaling-stroke; }
-.tm-path { stroke:rgba(201,169,110,.45); stroke-dasharray:2 6; }
-.tm-done { stroke:var(--gold); }
 .trip-map svg { inset:0; width:100%; height:100%; overflow:visible; }
+.tm-path, .tm-done { fill:none; stroke-width:2.2; stroke-linecap:round; vector-effect:non-scaling-stroke; }
+.tm-path { stroke:rgba(201,169,110,.5); stroke-dasharray:2 6; }
+.tm-done { stroke:var(--gold); }
 .tm-flag {
   width:14px; height:14px; margin:-7px 0 0 -7px; border-radius:50%;
   background:var(--navy-900); box-shadow:0 0 0 2px rgba(201,169,110,.6);
@@ -932,34 +966,56 @@ body.is-locked { overflow:hidden; height:100svh; }
   content:""; position:absolute; left:6px; bottom:9px; width:10px; height:12px;
   border-left:1.5px solid var(--gold-soft);
   background:linear-gradient(var(--gold-soft),var(--gold-soft)) 1.5px 0 / 8px 6px no-repeat;
-  clip-path:polygon(0 0, 100% 25%, 0 50%, 0 100%, 15% 100%, 15% 0);
   opacity:.6;
 }
 .tm-flag.is-on { background:var(--gold); box-shadow:0 0 0 2px var(--gold), 0 0 12px rgba(226,200,143,.8); scale:1.15; }
 .tm-flag.is-on::after { opacity:1; }
 .tm-ship {
-  width:24px; height:24px; margin:-12px 0 0 -12px;
+  width:26px; height:26px; margin:-13px 0 0 -13px;
   background:var(--ship-img) center / contain no-repeat;
   filter:drop-shadow(0 2px 3px rgba(10,18,38,.6));
 }
 
-/* ---- Galeri ---- */
-.gallery { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-.gallery[hidden] { display:none; }
-.gallery button {
-  padding:8px 8px 22px; border:none; border-radius:2px; cursor:pointer;
-  background:var(--ivory); box-shadow:0 6px 14px rgba(10,18,38,.35);
+/* ---- Berikan Ucapan ---- */
+.wish-form { text-align:left; }
+.wf-label {
+  display:block; margin:14px 0 6px; padding:0; font-family:var(--f-title); font-weight:600;
+  font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold-soft);
 }
-.gallery button:nth-child(odd)  { rotate:-2deg; }
-.gallery button:nth-child(even) { rotate:1.5deg; }
-.gallery img { display:block; width:100%; aspect-ratio:1; object-fit:cover; }
-.polaroid {
-  width:min(70%, 240px); margin:0 auto; padding:14px 14px 18px; rotate:-2deg;
-  background:var(--ivory); box-shadow:0 10px 24px rgba(10,18,38,.4); text-align:center;
+.wf-input {
+  display:block; width:100%; min-height:46px; padding:10px 14px; box-sizing:border-box;
+  border:1px solid rgba(201,169,110,.55); border-radius:10px; background:rgba(14,23,44,.6);
+  color:var(--cream); font-family:var(--f-body); font-size:17px; line-height:1.4;
 }
-.polaroid.is-empty img { display:block; width:44%; height:auto; margin:26px auto 22px; }
-.polaroid figcaption { font-family:var(--f-script); font-size:30px; color:var(--navy); }
-.polaroid[hidden] { display:none; }
+textarea.wf-input { resize:vertical; min-height:110px; }
+.wf-input:focus { outline:2px solid var(--gold); outline-offset:1px; }
+.wf-attend { margin:0; padding:0; border:0; display:flex; flex-wrap:wrap; gap:8px; }
+.wf-attend legend { margin-bottom:6px; }
+.wf-attend label { position:relative; }
+.wf-attend input { position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; }
+.wf-attend span {
+  display:inline-flex; align-items:center; min-height:44px; padding:0 14px; border-radius:999px;
+  border:1px solid rgba(201,169,110,.55); color:var(--cream); font-size:16px;
+  transition:background .25s, color .25s;
+}
+.wf-attend input:checked + span { background:linear-gradient(180deg,var(--gold-soft),var(--gold)); color:var(--navy-900); border-color:var(--gold); }
+.wf-attend input:focus-visible + span { outline:2px solid var(--gold); outline-offset:2px; }
+.wish-form .btn-gold { width:100%; }
+.wf-note { margin:10px 0 0; font-size:15px; text-align:center; color:var(--gold-soft); }
+.wf-note[hidden] { display:none; }
+.wish-list {
+  list-style:none; margin:24px 0 0; padding:4px 12px; max-height:340px; overflow-y:auto; text-align:left;
+  border:1px solid rgba(201,169,110,.4); border-radius:12px; background:rgba(14,23,44,.45);
+}
+.wish-list[hidden] { display:none; }
+.wish-list li { padding:12px 0; border-bottom:1px solid rgba(201,169,110,.25); }
+.wish-list li:last-child { border-bottom:0; }
+.wish-name { margin:0; font-family:var(--f-title); font-weight:600; font-size:13px; letter-spacing:.06em; color:var(--gold); }
+.wish-tag {
+  display:inline-block; margin-left:6px; padding:1px 8px; border-radius:999px; vertical-align:1px;
+  border:1px solid rgba(201,169,110,.5); font-family:var(--f-body); font-size:12px; letter-spacing:0; color:var(--gold-soft);
+}
+.wish-msg { margin:4px 0 0; font-size:16px; line-height:1.45; color:var(--cream); }
 
 /* ---- Hadiah ---- */
 .chest { display:block; width:130px; height:auto; margin:0 auto; }
@@ -976,7 +1032,7 @@ body.is-locked { overflow:hidden; height:100svh; }
 }
 
 /* ---- Penutup (senja) ---- */
-#penutup { padding-bottom:calc(env(safe-area-inset-bottom) + 130px); overflow:hidden; }
+#penutup { padding-bottom:calc(env(safe-area-inset-bottom) + 150px); overflow:hidden; }
 .end-logo { display:block; height:60px; width:auto; margin:0 auto 20px; }
 .proverb { margin:0; }
 .pv-bugis { margin:0; font-family:var(--f-body); font-style:italic; font-size:19px; line-height:1.45; color:var(--gold-soft); }
@@ -994,7 +1050,7 @@ body.is-locked { overflow:hidden; height:100svh; }
   text-transform:uppercase; color:var(--gold-soft);
 }
 .end-ship {                              /* pinisi kecil di cakrawala senja */
-  position:absolute; z-index:0; left:50%; bottom:calc(env(safe-area-inset-bottom) + 82px);
+  position:absolute; z-index:1; left:50%; bottom:calc(env(safe-area-inset-bottom) + 96px);
   translate:-50% 0; width:84px; height:auto; opacity:.85; filter:brightness(.45) saturate(.7);
 }
 
@@ -1052,10 +1108,9 @@ body.is-locked { overflow:hidden; height:100svh; }
   .cin-fade { transition-duration:.3s; }
   /* Section 1 diam: tanpa intro, ombak/awan/perahu/camar/sinar/bingkai tak bergerak */
   #s1 *, #s1 *::before { animation:none !important; }
-  /* Section 2 – selesai: tampil tanpa efek muncul */
-  .fr, [data-anim] { opacity:1 !important; translate:none !important; scale:1 !important; transition:none !important; }
-  .sec.is-in .fr, .fr { rotate:none; }
-  .frame-corner .fr-tl { rotate:180deg; }
+  /* Section 2 – selesai: tampil tanpa efek muncul, bunga & kapal diam */
+  .fl, .band, .corner, [data-anim], .ch, .sec-title::after { opacity:1 !important; translate:none !important; scale:1 !important; rotate:none !important; transition:none !important; }
+  .fl, .voyage-ship { animation:none !important; }
   .fnav, .toast { transition:none; }
   * { scroll-behavior:auto !important; }
 }
