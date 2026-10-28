@@ -133,8 +133,8 @@ is the image optimizer you must create as the first task:
   countdown targets 11.00 WITA, and a single event shows as "Pukul …". `FALLING` in
   `script.js` drives the small leaves that keep falling behind Acara (CSS loop, paused while
   off screen, hidden for reduced motion).
-- **Floating menu** `#fnav` (bottom centre) appears when the opening finishes (`showNav()` in
-  `finish()`); items map to sections by `data-to` ↔ `data-nav` (Ayat counts as Pembuka, the
+- **Floating menu** `#fnav` (bottom centre) appears only once the guest starts scrolling
+  Section 1 after the opening (`showNavOnScroll()` in `finish()`, 24px threshold); items map to sections by `data-to` ↔ `data-nav` (Ayat counts as Pembuka, the
   closing section has no item; Galeri became Ucapan). The music button sits above it. The countdown only ticks while
   Acara is visible.
 - `latar1.png` was replaced by `latardermaga.png`. `tools/optimize.mjs` still has a `recolor`

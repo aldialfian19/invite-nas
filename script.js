@@ -302,7 +302,7 @@ function openInvitation() {
   const finish = () => {
     app.classList.remove("is-opening", "is-arriving");
     document.body.classList.remove("is-locked");
-    showNav();
+    showNavOnScroll();
     s1.focus({ preventScroll: true });            // pembaca layar ikut pindah
   };
 
@@ -1126,6 +1126,17 @@ function initNav() {
     for (const e of entries) if (e.isIntersecting) setActive(e.target.dataset.nav);
   }, { rootMargin: "-50% 0px -50% 0px" });
   document.querySelectorAll("[data-nav]").forEach((s) => io.observe(s));
+}
+
+// Menu baru muncul begitu tamu mulai menggulir Section 1 (bukan langsung setelah pembukaan)
+function showNavOnScroll() {
+  const y0 = scrollY;
+  const onScroll = () => {
+    if (Math.abs(scrollY - y0) < 24) return;
+    removeEventListener("scroll", onScroll);
+    showNav();
+  };
+  addEventListener("scroll", onScroll, { passive: true });
 }
 
 function showNav() {

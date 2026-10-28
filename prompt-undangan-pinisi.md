@@ -222,7 +222,7 @@ Wabarakatuh" + "Dengan penuh rasa hormat, kami mengundang …". Petunjuk "Gulir 
 
 ### MENU MENGAMBANG
 Pembuka · Mempelai · Acara · Lokasi · Perjalanan · Ucapan · Hadiah (item untuk section yang
-disembunyikan tidak tampil). Item aktif emas; ketuk → scroll halus. Tombol musik di atasnya.
+disembunyikan tidak tampil). Menu baru muncul saat tamu mulai menggulir Section 1. Item aktif emas; ketuk → scroll halus. Tombol musik di atasnya.
 
 ### AYAT — QS Ar-Rum 21 · Zona P1
 Section singkat: ornamen kecil, ayat (italic) + "QS. Ar-Rum: 21". Bingkai pita sabbe tegak.
