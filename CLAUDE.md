@@ -120,8 +120,8 @@ is the image optimizer you must create as the first task:
   fans (`kipas-merak.svg`) that unfold (`scale` from .12 on X) and flutter; the groom's has
   `songkok-recca.webp` and a bobbing pinisi. `CONFIG.*.foto` fills the diamond instead.
 - **Fans** are Claude-made (`node tools/make-kipas.mjs` → `kipas-merak.svg`, `kipas-emas.svg`;
-  edit the generator). The owner's `kipas1.png`/`kipas2.png` carry stock-site watermarks
-  (depositphotos) and are deliberately not used or committed — swap the paths in
+  edit the generator). The owner's `kipas1.png`/`kipas2.png` carried stock-site watermarks
+  (depositphotos), so they were never used and were removed — swap the paths in
   `CONFIG.assets` if clean versions arrive. Besides the bride's portrait, a pair of fans
   (`fan pair-l/pair-r` in `FLORA`) sits at the bottom of Ayat and Ucapan.
 - **Berikan Ucapan** (replaced Galeri): name (pre-filled from `?to=`), attendance, message.
@@ -149,8 +149,11 @@ is the image optimizer you must create as the first task:
 - `latar1.png` was replaced by `latardermaga.png`. `tools/optimize.mjs` still has a `recolor`
   option (pulls pixels darker than `maxLum` inside a fractional box toward a colour); it is no
   longer used now that pesisir is duotoned.
-- **The Cover deliberately diverges from the spec**: no gate (arch assets are kept in
-  `CONFIG.assets` for Section 9), a navy duotone backdrop (`cover-bg-navy.webp`, made by the
+- **`assets/source/` holds only files that are used**: every file there feeds a job in
+  `tools/optimize.mjs` or the `slice` script. Unused sources (gate `frame0`/`latar-frame0`,
+  `icon-mempelai-NA`, `kapal-depan`, `rumah-adat2`, `referensi-*`) were removed on 10 Nov 2026
+  along with their jobs and `CONFIG.assets` keys; they remain in git history.
+- **The Cover deliberately diverges from the spec**: no gate, a navy duotone backdrop (`cover-bg-navy.webp`, made by the
   `duotone` option in `tools/optimize.mjs`), a gold NA logo with a pulsing halo, `motif-border`
   rotated into vertical sabbe ribbons, and a frame of the owner's own art around the names.
 - **Owner-supplied art replaces the Claude-made flora.** Palms, blue-gold bouquets, blue sprigs

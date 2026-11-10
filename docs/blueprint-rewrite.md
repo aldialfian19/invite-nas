@@ -40,7 +40,7 @@ Zona latar (berganti seperti panel komik, lihat §5.2):
 ## 2. Aset yang perlu diberikan
 
 > **`assets/source/` vs `assets/img/`**
-> - `assets/source/` = file **asli** yang pemilik unduh & bagikan (PNG besar, 24 file, masuk git).
+> - `assets/source/` = file **asli** yang pemilik unduh & bagikan (PNG besar, 17 file + `cut/`, masuk git; semuanya dipakai).
 >   Ini sumber utamanya.
 > - `assets/img/` = **hasil otomatis** `npm run optimize` dari `assets/source/` (WebP kecil, ±57 file,
 >   1,7 MB). Folder ini **tidak masuk git** (`.gitignore`), jadi hanya ada di komputer ini.
@@ -106,9 +106,9 @@ yang berguguran di Acara).
 | Kipas tanpa watermark | `assets/source/` | kalau ada; sekarang memakai kipas SVG buatan Claude |
 | `og-image.jpg` | `assets/` | 1200×630 untuk pratinjau WhatsApp (bisa dibuatkan) |
 
-**Tidak perlu lagi:** `frame0.png`, `latar-frame0.png` (gerbang, tidak dipakai), `rumah-adat2.png`,
-`kapal-depan.png`, `icon-mempelai-NA.png`, `kipas1.png`, `kipas2.png`, serta
-`referensi-*.png` (hanya acuan, tidak di-deploy).
+**Tidak perlu lagi** (sudah dihapus dari `assets/source/`, masih ada di riwayat git):
+`frame0.png`, `latar-frame0.png` (gerbang), `rumah-adat2.png`, `kapal-depan.png`,
+`icon-mempelai-NA.png`, `referensi-*.png`, serta `kipas1.png`/`kipas2.png` (watermark).
 
 ### 2.3 Dibuat Claude (tidak perlu disiapkan) → `assets/svg/gen/`
 

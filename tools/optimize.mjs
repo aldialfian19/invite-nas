@@ -62,22 +62,13 @@ const JOBS = [
   { src: 'latar0.png', out: 'cover-bg-navy.webp', width: 900, height: 1600, capKB: 85, trim: false,
     duotone: { lo: '#14213D', hi: '#A9B8CF', contrast: 1.15 } },
 
-  // Gate (transparent PNGs → trim).
-  { src: 'frame0.png', out: 'arch-frame.webp', width: 860, capKB: 70, trim: true },
-  { src: 'latar-frame0.png', out: 'arch-fill.webp', width: 860, capKB: 20, trim: true },
-
-  // Monogram (favicon + accents).
-  { src: 'icon-mempelai-NA.png', out: 'monogram-na.webp', height: 282, capKB: 10, trim: true },
-
   // Pinisi illustrations.
   // 680 (spec: 900): shown at most ~336 css px wide, and it is part of the Cover's initial load.
   { src: 'kapal-kiri.png', out: 'pinisi-side.webp', width: 680, capKB: 75, trim: true },
   { src: 'kapal-serong.png', out: 'pinisi-angle.webp', width: 900, capKB: 100, trim: true },
-  { src: 'kapal-depan.png', out: 'pinisi-front.webp', width: 800, capKB: 90, trim: true },
 
-  // Bugis houses.
+  // Bugis house (behind both portraits; mirrored for the groom).
   { src: 'rumah-adat1.png', out: 'house-1.webp', width: 800, capKB: 80, trim: true },
-  { src: 'rumah-adat2.png', out: 'house-2.webp', width: 800, capKB: 80, trim: true },
 
   // Bride & groom illustrations.
   { src: 'mempelai_wanita.png', out: 'bride-illust.webp', height: 1100, capKB: 80, trim: true },
@@ -141,8 +132,7 @@ const JOBS = [
   { src: 'motif-border.png', out: 'motif-border.webp', height: 48, capKB: 20, trim: false },
 ];
 
-// referensi-section0.png and referensi-undangan-fisik.png are layout references
-// only and are intentionally NOT optimized or deployed.
+// Every file in assets/source/ is used by a job here or by the slice script in package.json.
 
 const GALLERY_RE = /^gallery-.+\.(png|jpe?g|webp)$/i;
 
