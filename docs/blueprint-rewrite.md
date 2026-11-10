@@ -1,0 +1,360 @@
+# Blueprint Rewrite — Undangan "Satu Pelayaran" (Nunu & Aldi)
+
+Dokumen ini merangkum undangan versi sekarang (repo `invite-nas`, commit `37c86da`) supaya bisa
+dibangun ulang di proyek baru: **aset apa yang perlu disiapkan, di folder mana, dan bagaimana
+teknis tiap scene**. Semua keputusan desain di sini sudah disetujui pemilik selama pengerjaan.
+
+---
+
+## 1. Alur halaman
+
+```
+Cover (tiket + tombol "Buka Undangan")
+  └─ transisi sinematik ± 4,8 dtk → layar gelap → Section 1
+Section 1  — Laut yang Hidup (pinisi, ombak parallax, Bismillah, salam + kalimat undangan)
+  ↓ scroll biasa (menu mengambang muncul begitu tamu mulai menggulir)
+Ayat       — QS Ar-Rum 21                    [bingkai sabbe + kipas]
+Mempelai   — Kedua Mempelai                  [potret belah ketupat]
+(pemisah)  — pinisi besar "siap berangkat"
+Acara      — Acara Resepsi + hitung mundur   [daun berguguran]
+Lokasi     — mercusuar kiri-kanan + Buka Peta
+Perjalanan — 3 titik singgah + peta mini
+Ucapan     — form ucapan & kehadiran         [bingkai sabbe + kipas]
+Hadiah     — peti + rekening (tersembunyi bila data kosong)
+Penutup    — senja, peribahasa Bugis, nama mempelai
+```
+
+Zona latar (berganti seperti panel komik, lihat §5.2):
+
+| Zona | Latar | Section |
+|---|---|---|
+| P1 | navy polos bertekstur (CSS) | Ayat |
+| A | `latar-pesisir` → duotone navy abu-abu | Mempelai |
+| P2 | gradien laut fajar (CSS) | pemisah kapal · Acara |
+| B | `latardermaga` → duotone navy abu-abu | Lokasi |
+| P3 | navy polos bertekstur (CSS) | Perjalanan · Ucapan · Hadiah |
+| C | `latar-sunset` (warna asli) | Penutup |
+
+---
+
+## 2. Aset yang perlu diberikan
+
+### 2.1 Aturan umum aset
+
+- **Format:** PNG transparan untuk objek, PNG/JPG untuk latar penuh. Resolusi besar tidak masalah
+  karena semuanya dioptimasi ke WebP oleh script.
+- **Satu objek per file.** Di versi lama, bunga datang sebagai lembar berisi banyak elemen dan
+  harus dipotong dengan `tools/slice.mjs`. Alpha lembar itu juga "berisik" sehingga perlu
+  dibersihkan. Kalau tiap bunga/tangkai sudah jadi file sendiri, langkah ini hilang.
+- **Tanpa watermark.** `kipas1.png` (depositphotos) dan `kipas2.png` (ikon stok) tidak bisa
+  dipakai karena watermark-nya ikut tampil dan biasanya tidak berlisensi.
+- **Gaya:** flat/ilustrasi atau cat air biru-emas, cocok dengan palet navy `#14213D`,
+  emas `#C9A96E`, krem `#F5EEDC`.
+- **Nama file:** huruf kecil, tanpa spasi, pakai tanda hubung (`bunga-mawar-biru.png`).
+
+### 2.2 Daftar aset dari pemilik → `assets/source/`
+
+**Wajib** (semua sudah ada di repo lama, tinggal disalin):
+
+| File | Ukuran minimal | Dipakai di | Catatan |
+|---|---|---|---|
+| `latar0.png` | 1080×1920 tegak | Cover (duotone navy), Section 1 (blur) | |
+| `latar-pesisir.png` | 900×1600 tegak | zona Mempelai | dijadikan abu-abu navy; ada balok hitam di bawah rumah yang dulu ditambal |
+| `latardermaga.png` | 900×1600 tegak | zona Lokasi | dijadikan abu-abu navy; **spanduk Lontara perlu dicek orang yang bisa membaca Lontara** |
+| `latar-sunset.png` | sumber 3:2 | Penutup | dipotong tegak di tengah (matahari + pantulannya) |
+| `kapal-kiri.png` | ≥ 1400 lebar | Cover, Section 1, peta mini, Penutup, potret pria | pinisi tampak samping |
+| `kapal-serong.png` | ≥ 1400 lebar | pemisah sebelum Acara | pinisi serong "siap berangkat" |
+| `rumah-adat1.png` | ≥ 1600 lebar | latar potret kedua mempelai | versi pria dicerminkan menghadap kanan |
+| `mempelai_wanita.png`, `mempelai_pria.png` | tinggi ≥ 2000 | potret Mempelai | ilustrasi seluruh badan; ditampilkan sebatas pinggang |
+| `NA-emas.png` | ≥ 600 tinggi | logo Cover, Section 1, Ayat, Penutup, favicon | |
+| `motif-border.png` | tile mendatar, tinggi ≥ 48 | pita sabbe Cover & tiket | harus bisa diulang tanpa sambungan |
+| `songkok-recca.png` | ≥ 600 lebar | aksen potret pria | |
+
+**Flora** — sebaiknya **file per objek** di `assets/source/flora/`. Saat ini dipakai ±40 potongan:
+
+| Kelompok | Asal lembar lama | Jumlah dipakai | Peran |
+|---|---|---|---|
+| Kelapa | `kumpulan-pohon-kelapa.png` | 2 | bingkai Cover, siluet Penutup |
+| Buket cat air biru-emas | `bunga-biru-emas.png` | 3 | sudut besar (Cover, Mempelai, Hadiah, pembatas) |
+| Bunga flat biru kecil | `bunga-biru-kecil.png` | 18 | buket lebar, buket sudut, bunga tunggal, tangkai beri, daun |
+| Tangkai biru flat | `tangkai-biru.png` | 11 | pakis, tulip, ranting, bunga bintang, daun |
+| Daun hijau | `daun-hijau.png` | 5 | daun merambat, ranting, daun panjang (dibuat redup) |
+
+Kalau ingin aset baru, berikan minimal per kelompok: **2 buket lebar mendatar**, **3 buket sudut**,
+**4 bunga tunggal kecil**, **4 tangkai tegak ramping**, **3 daun kecil** (dipakai juga untuk daun
+yang berguguran di Acara).
+
+**Opsional** (undangan tetap tampil lengkap tanpa ini):
+
+| File | Folder | Catatan |
+|---|---|---|
+| `backsound.mp3` | `assets/audio/` | MP3 96–128 kbps, 1–3 menit, ≤ 2 MB; tombol musik baru muncul kalau file ada |
+| Foto mempelai (wanita, pria) | `assets/photos/` | JPG tegak ≥ 1200 px; mengisi bingkai belah ketupat menggantikan ilustrasi |
+| Foto Perjalanan | `assets/photos/perjalanan/` | maks. 3 per titik (Pertemuan, Lamaran, Pernikahan), JPG ≥ 1200 px sisi panjang |
+| Video Perjalanan | — | cukup **link YouTube** per titik |
+| Kipas tanpa watermark | `assets/source/` | kalau ada; sekarang memakai kipas SVG buatan Claude |
+| `og-image.jpg` | `assets/` | 1200×630 untuk pratinjau WhatsApp (bisa dibuatkan) |
+
+**Tidak perlu lagi:** `frame0.png`, `latar-frame0.png` (gerbang, tidak dipakai), `rumah-adat2.png`,
+`kapal-depan.png`, `icon-mempelai-NA.png`, `kipas1.png`, `kipas2.png`, serta
+`referensi-*.png` (hanya acuan, tidak di-deploy).
+
+### 2.3 Dibuat Claude (tidak perlu disiapkan) → `assets/svg/gen/`
+
+| File | Pembuat | Dipakai di |
+|---|---|---|
+| `wave-back/mid/front.svg` | `tools/make-waves.mjs` | ombak Section 1, pemisah kapal |
+| `sabbe-drape.svg` | `tools/make-sabbe.mjs` | tirai lipa' sabbe Section 1 |
+| `kipas-merak.svg`, `kipas-emas.svg` | `tools/make-kipas.mjs` | potret wanita, Ayat, Ucapan |
+| `corner-ornament.svg` | tulis tangan | sudut bingkai Ayat & Ucapan |
+| `lighthouse.svg`, `chest-open.svg` | tulis tangan | Lokasi, Hadiah |
+| `icons.svg` + sprite di `index.html` | tulis tangan | ikon menu, tombol |
+
+Edit **generatornya**, jangan file SVG hasilnya.
+
+### 2.4 Data dari pemilik (masuk ke `CONFIG` di `script.js`)
+
+| Data | Status |
+|---|---|
+| Nama panggilan & lengkap, keterangan anak ke-, orang tua (kedua mempelai) | ✅ ada |
+| Instagram mempelai | opsional |
+| Hari/tanggal, jam resepsi (11.00 WITA – Selesai) | ✅ ada |
+| Gedung SCC / Saodanrae Convention Center, Jl. Jenderal Ahmad Yani, Palopo | ✅ ada |
+| Link Google Maps | ⏳ belum (sekarang pakai pencarian nama + alamat) |
+| Deskripsi 1 kalimat × 3 titik Perjalanan | ⏳ masih contoh |
+| Rekening / alamat kado | ⏳ belum (section Hadiah disembunyikan) |
+| URL Google Apps Script untuk ucapan, atau nomor WhatsApp | ⏳ belum (tombol kirim nonaktif) |
+| Ejaan peribahasa Bugis & terjemahan QS Ar-Rum 21 | ⏳ perlu dicek |
+
+---
+
+## 3. Struktur folder proyek baru
+
+```
+/
+├── index.html · style.css · script.js     ← statis, vanilla, tanpa library
+├── package.json                            ← hanya devDependency: sharp
+├── tools/
+│   ├── optimize.mjs        ← sumber → WebP (lihat §4)
+│   ├── slice.mjs           ← hanya bila aset datang sebagai lembar
+│   ├── make-waves.mjs · make-sabbe.mjs · make-kipas.mjs
+│   └── ucapan-apps-script.gs   ← backend ucapan (Google Sheet)
+└── assets/
+    ├── source/            ← file asli besar (TIDAK di-deploy)
+    │   └── flora/         ← satu bunga/tangkai per file
+    ├── img/               ← hasil WebP (dibuat ulang; boleh di .gitignore)
+    ├── svg/gen/           ← SVG buatan Claude
+    ├── photos/            ← foto asli (opsional)
+    ├── audio/backsound.mp3
+    └── og-image.jpg
+```
+
+Deploy hanya: `index.html`, `style.css`, `script.js`, `assets/img`, `assets/svg/gen`,
+`assets/photos`, `assets/audio`, `og-image.jpg`.
+
+---
+
+## 4. Pipeline aset
+
+`npm run optimize` membaca daftar job di `tools/optimize.mjs`. Per job: (opsional) trim tepi
+transparan → resize → WebP kualitas 78–82, alpha dipertahankan → cetak ukuran & peringatan bila
+melebihi batas KB.
+
+Opsi job yang dipakai:
+
+| Opsi | Untuk |
+|---|---|
+| `width/height` (+ cover-crop) | latar tegak 900×1600 |
+| `duotone {lo, hi, contrast}` | latar0 → navy (Cover); pesisir & dermaga → abu-abu navy |
+| `blur` | latar0 lembut untuk Section 1 |
+| `tone`, `modulate` | meredam hijau daun, menghangatkan |
+| `cleanAlpha` | membersihkan alpha berisik hasil potongan lembar |
+| `trim: false` | **wajib untuk potongan flora** (`trim()` sharp salah menebak latar dari piksel kiri-atas) |
+
+Ukuran target saat ini: latar ≤ 110 KB (sunset 35 KB), bunga 2–20 KB, mempelai ≤ 80 KB,
+pinisi ≤ 100 KB. **Anggaran:** muatan awal < 500 KB, total tanpa foto < 1,5 MB.
+
+---
+
+## 5. Teknis per scene
+
+### 5.0 Sistem global
+
+- **Satu objek `CONFIG`** di atas `script.js` berisi semua data + semua path aset
+  (`CONFIG.assets`). Kode lain hanya membaca path dari sana.
+- **Pemuatan:** `<img data-asset>` = aset Cover (langsung; hanya ini yang di-preload).
+  `<img data-defer>` = dimuat setelah event `load` oleh `loadDeferred()`. Semua `<img>` di bawah
+  Cover punya `loading="lazy" decoding="async"` + width/height eksplisit.
+- **Teks dari data:** `data-text="bride.nama"` diisi via `textContent`. Nama tamu dari
+  `?to=Nama+Tamu`, **selalu `textContent`, tidak pernah `innerHTML`** (anti-XSS).
+- **Animasi:** hanya `transform`/`opacity` (pakai properti terpisah `translate`, `rotate`,
+  `scale` supaya tidak saling menimpa). Semua gerak berulang dijeda saat tak terlihat
+  (IntersectionObserver) dan dimatikan untuk `prefers-reduced-motion`.
+- **Lebar:** mobile-first 360–430 px; desktop: kolom maks 480 px di tengah, sisi navy.
+  `#app { overflow: clip }` — **jangan `overflow: hidden`** karena itu mematikan `position: sticky`.
+
+### 5.1 Cover
+
+- **Lapisan:** `cover-bg-navy` (latar0 duotone) → pita sabbe tegak (`motif-border` diputar
+  90°, bergeser pelan) → bingkai flora pemilik (2 kelapa, 3 buket, 3 tangkai, semak) yang
+  bergoyang CSS → pinisi terayun → logo NA emas dengan halo berdenyut → nama mempelai →
+  tiket ("Kepada Yth.", nama tamu, "Mohon maaf apabila ada kesalahan penulisan nama / gelar")
+  → tombol **Buka Undangan**.
+- **Nama tamu panjang:** `fitGuestName()` mengecilkan font 24→15 px sampai muat 2 baris.
+- **Hemat baterai:** `#cover.is-paused` (IntersectionObserver) menghentikan semua animasi.
+
+### 5.2 Transisi "Buka Undangan" (sinematik)
+
+1. **Di dalam klik, sebelum `await` apa pun:** minta izin gyro (`DeviceOrientationEvent.requestPermission`)
+   dan putar musik. iOS menolak keduanya bila dipanggil setelah jeda.
+2. `#cover.is-opening`: teks, tiket & flora keluar, kamera mendorong + miring, pinisi berlayar
+   ke kiri. `#app.is-opening`: bar letterbox + vinyet.
+3. `DIM_MS = 2200`: tirai `#cinFade` meredup ke gelap.
+4. `SWAP_MS = 2800`: di balik gelap, Cover disembunyikan, Section 1 dipasang, loop rAF mulai.
+5. Tirai terangkat sementara `#s1.is-intro` memainkan intro; `#app.is-arriving` menarik bar.
+6. `END_MS = 7600`: scroll dibuka. Menu mengambang **baru muncul saat tamu menggulir ≥ 24 px**.
+
+Angka `DIM_MS/SWAP_MS/END_MS` harus sama dengan durasi CSS.
+
+### 5.3 Section 1 — Laut yang Hidup
+
+- **Lapisan** (belakang → depan, masing-masing `.s1-layer[data-depth]`): langit fajar CSS →
+  latar0 blur + gradien fajar (`mix-blend-mode: color`) → matahari CSS dengan sinar berputar →
+  awan → camar → ombak belakang → pinisi → ombak tengah → ombak depan (33% tinggi layar) →
+  tirai sabbe dari sudut atas → logo + Bismillah → salam + kalimat undangan → "Gulir ke bawah".
+- **Parallax:** SATU loop `requestAnimationFrame` (`startS1`) menggeser tiap lapisan sejauh
+  `data-depth` px mengikuti gyro (pointer di desktop) + ayunan otomatis, dan mengayun pinisi.
+  Berhenti saat Section 1 keluar layar.
+- **Aturan penting:** animasi intro dipasang di **elemen anak**, bukan di `.s1-layer`, karena
+  loop rAF menulis `translate` di pembungkus dan animasi CSS akan menimpanya.
+- **Ombak** adalah tile SVG yang diulang mendatar dan menjulur 24 px di bawah tepi supaya
+  parallax tak pernah membuka celah.
+- **Bismillah** memakai subset font Amiri (`&text=` di URL Google Fonts). Kalau teksnya
+  berubah, parameter itu harus dibuat ulang.
+
+### 5.4 Sistem bingkai bunga & pembatas (semua section setelah Section 1)
+
+- **Tabel resep di JS, bukan HTML:**
+  - `FLORA[sectionId]` = daftar `[aset, posisi, lebar, x, y, kelas]`. Posisi: `tl tr bl br`
+    (sudut), `lp rp` (sisi, y dalam %), `tc bc` (tengah). `x` negatif = terpotong di tepi.
+  - `GARLANDS` = 3 variasi rangkaian bunga melintang di garis batas; `GARLAND_AT` = section
+    yang mendapat pembatas. Inilah **pembatas antar-section**.
+  - `FL_SIZE` = ukuran piksel tiap potongan (untuk width/height).
+- **Animasi bunga:** saat masuk layar, bunga "mekar" (`scale` 0,35→1 dari pangkalnya), lalu
+  kelas `.sway` bergoyang ±2,5°. Rangkaian pembatas mekar dari tengah ke tepi.
+- **Mencerminkan bunga:** pakai `transform: scaleX(-1)` (kelas `.flip`), **bukan** properti
+  `scale`, karena `scale` dipakai untuk animasi mekar.
+- **Bingkai sabbe** (hanya Ayat & Ucapan, `.frame[data-boxed]`): pita kotak-kotak di 4 sisi
+  (gradien CSS biru-putih-emas) + `corner-ornament.svg` di 4 sudut.
+- **Teks:** judul dipecah per huruf (`splitLetters()`, dibungkus per kata, `aria-label`
+  menjaga keterbacaan) lalu jatuh-berputar satu per satu. Teks lain naik 40 px saat masuk
+  layar, berurutan `--d`.
+
+### 5.5 Latar zona (bersambung seperti panel komik)
+
+Tiap `.zone` punya `.zone-bg` **sticky**, tinggi 124svh, 24svh teratas memudar (mask), menempel di
+`top: -24svh`. Zona lama tetap menempel 24svh setelah zonanya lewat, jadi tepi pudar zona baru
+naik di atasnya. Begitu menempel, bagian pudar sudah di luar layar. Zona **tidak** tumpang
+tindih (kalau tumpang tindih, bingkai section ikut bertabrakan).
+
+### 5.6 Ayat — QS Ar-Rum 21
+
+Bingkai sabbe, logo kecil, ayat italic, "QS. Ar-Rum: 21", sepasang kipas berkibas di bawah.
+
+### 5.7 Kedua Mempelai
+
+- **Potret belah ketupat berlapis:** emas → pita sabbe → garis emas → gambar, semuanya
+  `clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%)` dengan inset bertingkat, kancing emas
+  di 4 ujung.
+- **Isi:** `rumah-adat1` di belakang (dicerminkan untuk pria), ilustrasi sebatas pinggang. Foto asli
+  (`CONFIG.*.foto`) menggantikan ilustrasi.
+- **Aksen:** wanita = 2 kipas yang terbuka (`scale` 0,12→1 pada sumbu X) lalu berkibas; pria =
+  songkok recca + pinisi terayun. **Tanpa bunga di potret**, karena pemilik merasa terkesan duka.
+- Setelah potret: panggilan (huruf demi huruf), nama lengkap, keterangan, orang tua, Instagram.
+
+### 5.8 Pemisah kapal + Acara Resepsi
+
+- **Pemisah `.voyage`:** gradien laut fajar, matahari, `kapal-serong` besar terayun di atas
+  ombak depan.
+- **Acara:** judul "Acara Resepsi" (akad tidak dicantumkan). Tanggal tegak: Sabtu / **19** /
+  DESEMBER / 2026. "Pukul 11.00 WITA – Selesai" dalam Cinzel.
+- **Hitung mundur** ke `2026-12-19T11:00+08:00`; `setInterval` hanya jalan saat section
+  terlihat; lewat waktu → "Kapal telah berlayar".
+- **Simpan ke Kalender:** file `.ics` dibuat dari Blob, zona waktu dari string countdown.
+- **Daun berguguran:** tabel `FALLING` (10 daun), CSS `translate` berayun + `rotate`, jeda
+  negatif supaya sejak awal sudah ada daun di tengah layar.
+
+### 5.9 Lokasi
+
+Latar dermaga abu-abu, dua mercusuar besar di kiri-kanan (terpotong di tepi), nama gedung,
+alamat, "Sabtu, 19 Desember 2026 · mulai 11.00 WITA", tombol **Buka Peta**
+(`mapsUrl`, atau pencarian Google Maps `?api=1&query=` bila kosong). Tanpa iframe peta.
+
+### 5.10 Perjalanan Mempelai
+
+- **Tiap titik** (Pertemuan, Lamaran, Pernikahan): judul, tanggal, 1 kalimat, ≤ 3 foto
+  (ketuk → lightbox: geser, panah, Esc), video.
+- **Video ringan:** hanya gambar sampul `i.ytimg.com/vi/ID/hqdefault.jpg`; iframe
+  `youtube-nocookie.com/embed/ID?autoplay=1` baru dipasang saat diketuk, dan musik latar dijeda.
+  ID diambil dari berbagai bentuk link (`youtu.be`, `watch?v=`, `shorts/`).
+- **Peta mini** (sisi kiri, sticky): jalur SVG putus-putus berkelok, 3 bendera, pinisi kecil.
+  `initTripMap()` menginterpolasi per ruas supaya kapal tepat di bendera ke-*i* saat titik ke-*i*
+  berada di tengah layar. Hanya dihitung saat scroll ketika section terlihat (bukan loop).
+  Bendera yang sudah terlewati menyala emas.
+
+### 5.11 Berikan Ucapan
+
+- **Form:** nama (terisi dari `?to=`), kehadiran (Hadir / Tidak Hadir / Masih Ragu), ucapan.
+- **Backend tanpa server:** Google Apps Script (`tools/ucapan-apps-script.gs`, langkah
+  pasang ada di dalamnya) menyimpan ke Google Sheet.
+  - POST memakai body JSON dengan content-type text/plain, supaya tidak ada preflight CORS.
+  - GET mengambil daftar ucapan, hanya ketika section hampir terlihat.
+  - Script menetralkan karakter formula `= + - @` di awal teks.
+- **Tanpa endpoint:** ucapan dikirim lewat WhatsApp. **Tanpa keduanya:** tombol nonaktif +
+  catatan.
+
+### 5.12 Hadiah
+
+Peti terbuka + "Buka Peti" → daftar rekening & alamat kado, tombol **Salin** (Clipboard API +
+toast). Section dan item menunya disembunyikan bila data kosong.
+
+### 5.13 Penutup
+
+Latar senja berwarna dengan selaput navy pekat di tengah supaya teks emas terbaca, siluet
+kelapa, logo, peribahasa Bugis + terjemahan + "Sekali layar terkembang, surut kita berpantang",
+ucapan terima kasih, salam penutup, "Nunu & Aldi", pinisi kecil di cakrawala.
+
+### 5.14 Menu mengambang & musik
+
+- **Menu:** pil di bawah tengah: Pembuka · Mempelai · Acara · Lokasi · Perjalanan · Ucapan · Hadiah.
+  - Item aktif mengikuti section di garis tengah layar (IntersectionObserver `rootMargin -50%`).
+  - Ketuk → scroll halus.
+  - Item untuk section tersembunyi ikut hilang.
+- **Tombol musik** di atas menu; hanya muncul kalau `backsound.mp3` benar-benar bisa diputar.
+
+---
+
+## 6. Jebakan yang sudah pernah terjadi
+
+| Gejala | Penyebab | Solusi |
+|---|---|---|
+| Latar sticky ikut ter-scroll | `overflow: hidden` di pembungkus | `overflow: clip` |
+| Bunga yang dicerminkan melompat | `scale` dipakai untuk mekar sekaligus cermin | cermin pakai `transform`, poros tengah |
+| Potongan bunga kosong / terpotong salah | `sharp.trim()` menebak latar | `trim: false` + `cleanAlpha` |
+| Gyro/musik tidak jalan di iPhone | dipanggil setelah `await` | panggil langsung di handler klik |
+| Animasi intro Section 1 hilang | animasi CSS di elemen yang juga digeser rAF | animasi di elemen anak |
+| Teks tak terbaca di latar ramai | latar berwarna penuh | latar duotone + selaput navy, tanpa kotak |
+| Ruang kosong besar antar-section | zona tumpang tindih + padding ganda | zona bersambung tanpa tumpang tindih |
+| Watermark ikut tampil | aset pratinjau stok | minta versi berlisensi / buat SVG sendiri |
+
+---
+
+## 7. Saran untuk proyek baru
+
+- **Tetap statis & vanilla** (tanpa framework) kecuali ada kebutuhan baru. Ukuran dan
+  kecepatannya sudah sesuai anggaran, dan bisa di-hosting gratis (GitHub Pages / Netlify / Vercel).
+- **Kirim flora sebagai file per objek** sejak awal, supaya `slice.mjs` tidak diperlukan.
+- **Isi dulu data yang masih kosong** (§2.4), terutama link Maps, endpoint ucapan, dan rekening,
+  agar semua section langsung tampil lengkap.
+- **Bawa juga** `prompt-undangan-pinisi.md` (spesifikasi lengkap) dan `CLAUDE.md` ke proyek
+  baru; dokumen ini merangkum keduanya plus semua revisi pemilik.
