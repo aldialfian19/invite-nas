@@ -270,9 +270,10 @@ Judul "Hadiah". Peti terbuka + "Buka Peti" → rekening & alamat kado (Salin + t
 Kosong → section & item menu disembunyikan.
 
 ### SECTION 8 — Penutup · Zona C (senja)
-Pinisi di cakrawala, logo NA, peribahasa Bugis + terjemahan + "SEKALI LAYAR TERKEMBANG,
-SURUT KITA BERPANTANG", ucapan terima kasih, "Wassalamu'alaikum …", "Nunu & Aldi",
-footer. Bingkai: siluet kelapa.
+Logo NA, ucapan terima kasih, "Wassalamu'alaikum …", footer "Kami yang berbahagia, keluarga
+besar kedua mempelai". Pinisi di air dekat pantulan matahari, haluannya menghadap matahari.
+Bingkai: siluet kelapa. (Peribahasa Bugis dan nama "Nunu & Aldi" dihapus atas permintaan
+pemilik, 10 Nov 2026.)
 
 ### PENGECEKAN AKHIR
 - Gerak terus-menerus hanya di Cover & Section 1; section lain hanya kemunculan sekali
@@ -325,5 +326,4 @@ latar polos bertekstur (CSS), og-image
 ```
 
 ### Catatan
-- Ejaan peribahasa Bugis sebaiknya dicek oleh orang tua atau sesepuh sebelum undangan disebar.
 - Terjemahan QS Ar-Rum 21 sebaiknya dicocokkan dengan quran.kemenag.go.id.

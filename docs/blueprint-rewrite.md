@@ -21,7 +21,7 @@ Lokasi     — mercusuar kiri-kanan + Buka Peta
 Perjalanan — 3 titik singgah + peta mini
 Ucapan     — form ucapan & kehadiran         [bingkai sabbe + kipas]
 Hadiah     — peti + rekening (tersembunyi bila data kosong)
-Penutup    — senja, peribahasa Bugis, nama mempelai
+Penutup    — senja, ucapan terima kasih, salam penutup
 ```
 
 Zona latar (berganti seperti panel komik, lihat §5.2):
@@ -135,7 +135,7 @@ Edit **generatornya**, jangan file SVG hasilnya.
 | Deskripsi 1 kalimat × 3 titik Perjalanan | ⏳ masih contoh |
 | Rekening / alamat kado | ⏳ belum (section Hadiah disembunyikan) |
 | URL Google Apps Script untuk ucapan, atau nomor WhatsApp | ⏳ belum (tombol kirim nonaktif) |
-| Ejaan peribahasa Bugis & terjemahan QS Ar-Rum 21 | ⏳ perlu dicek |
+| Terjemahan QS Ar-Rum 21 (cocokkan dengan Kemenag) | ⏳ perlu dicek |
 
 ---
 
@@ -332,8 +332,10 @@ toast). Section dan item menunya disembunyikan bila data kosong.
 ### 5.13 Penutup
 
 Latar senja berwarna dengan selaput navy pekat di tengah supaya teks emas terbaca, siluet
-kelapa, logo, peribahasa Bugis + terjemahan + "Sekali layar terkembang, surut kita berpantang",
-ucapan terima kasih, salam penutup, "Nunu & Aldi", pinisi kecil di cakrawala.
+kelapa, logo, ucapan terima kasih, salam penutup, dan footer keluarga. Tidak ada peribahasa
+atau nama mempelai (keputusan pemilik). Pinisi kecil diletakkan di kanan tengah di atas air dekat
+pantulan matahari, dan karena haluan `kapal-kiri` menghadap kiri, kapal terlihat berlayar menuju
+matahari.
 
 ### 5.14 Menu mengambang & musik
 

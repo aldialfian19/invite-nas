@@ -1101,24 +1101,15 @@ textarea.wf-input { resize:vertical; min-height:110px; }
 /* ---- Penutup (senja) ---- */
 #penutup { padding-bottom:calc(env(safe-area-inset-bottom) + 150px); }   /* tanpa overflow:hidden: pembatas bunga di atasnya */
 .end-logo { display:block; height:60px; width:auto; margin:0 auto 20px; }
-.proverb { margin:0; }
-.pv-bugis { margin:0; font-family:var(--f-body); font-style:italic; font-size:19px; line-height:1.45; color:var(--gold-soft); }
-.pv-arti { margin:10px 0 0; font-size:16.5px; line-height:1.45; color:var(--cream); }
-.pv-motto {
-  margin:14px 0 0; font-family:var(--f-title); font-weight:600;
-  font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold);
-}
-.end-thanks { margin:26px 0 0; font-size:17px; line-height:1.5; color:var(--cream); }
+.end-thanks { margin:6px 0 0; font-size:17px; line-height:1.5; color:var(--cream); }
 .end-salam { margin:18px 0 0; font-family:var(--f-title); font-weight:600; font-size:12px; letter-spacing:.14em; color:var(--gold); }
-.end-names { margin:12px 0 0; font-family:var(--f-script); font-size:52px; line-height:1.1; color:var(--gold); }
-.end-names .amp { margin:0 .2em; font-size:.6em; color:var(--gold-soft); }
 .end-foot {
   margin-top:24px; font-family:var(--f-title); font-size:10px; letter-spacing:.16em;
   text-transform:uppercase; color:var(--gold-soft);
 }
-.end-ship {                              /* pinisi kecil di cakrawala senja */
-  position:absolute; z-index:1; left:50%; bottom:calc(env(safe-area-inset-bottom) + 96px);
-  translate:-50% 0; width:84px; height:auto; opacity:.85; filter:brightness(.45) saturate(.7);
+.end-ship {                              /* pinisi di cakrawala senja, haluan (kiri) menghadap matahari */
+  position:absolute; z-index:1; left:53%; bottom:calc(env(safe-area-inset-bottom) + 96px);
+  width:96px; height:auto; opacity:.85; filter:brightness(.45) saturate(.7);
 }
 
 /* ---- Menu mengambang ---- */

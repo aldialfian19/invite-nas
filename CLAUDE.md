@@ -138,6 +138,9 @@ is the image optimizer you must create as the first task:
   left (`#tripMap`) moves a small pinisi along a dashed path: `initTripMap()` interpolates so
   the ship reaches flag *i* when stop *i* is at mid-screen; it only recalculates on scroll while
   the section is visible (no loop). The old "Kisah", "Satu Kapal" and "Galeri" sections were removed.
+- **Penutup** has no Bugis proverb and no couple names (owner removed them): logo, thanks,
+  closing salam, family footer. The small pinisi sits right of centre on the water so its bow
+  (`kapal-kiri` faces left) points at the sun.
 - **Acara = reception only** (owner removed the akad): `CONFIG.acara` has one item, the
   countdown targets 11.00 WITA, and a single event shows as "Pukul …". `FALLING` in
   `script.js` drives the small leaves that keep falling behind Acara (CSS loop, paused while
