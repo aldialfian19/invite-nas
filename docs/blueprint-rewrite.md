@@ -456,14 +456,40 @@ dulu menjadi gambar (bisa dibuatkan):
 | Peta mini Perjalanan, hitung mundur, .ics, form ucapan, salin rekening | JavaScript | pakai fitur platform (biasanya sudah ada: countdown, RSVP/ucapan, amplop digital, galeri, story) |
 | Font: Pinyon Script, Cinzel, Cormorant Garamond | Google Fonts | pilih font yang sama bila platform mengizinkan font kustom |
 
-### 8.4 Saran untuk platform
+### 8.4 Paket ekspor untuk platform (`npm run export:platform`)
 
-- **Bingkai per halaman sebagai satu gambar.** Platform biasanya menerima satu "frame/ornamen"
-  per section, bukan puluhan potongan. Susunan bunga + pita + ornamen sudut tiap section bisa
-  diekspor dari desain ini menjadi **satu WebP transparan 1080×1920 per section**, tinggal
-  dipasang sebagai lapisan frame.
-- **Latar per section** = `bg-*.webp` / `cover-bg-*.webp` di atas, atau hasil ekspor latar polos
-  di §8.3.
+Platform biasanya menerima **satu gambar bingkai per halaman**, bukan puluhan potongan bunga.
+`tools/export-platform.mjs` menyusun gambar-gambar ini dari resep yang sama dengan situs
+(`FLORA`, `GARLANDS`, `FL_SIZE`, `CONFIG.assets` di `script.js`), jadi hasilnya identik dan bisa
+dibuat ulang kapan saja setelah desain diubah. Hasil ada di **`export/platform/`** (18 file,
+± 2,3 MB; tidak masuk git).
+
+| File | Ukuran | Isi & cara pakai di platform |
+|---|---|---|
+| `bingkai-ayat.webp` | 1080×1920 T | pita sabbe 4 sisi + ornamen sudut + bunga + sepasang kipas → frame halaman Ayat |
+| `bingkai-mempelai.webp` | 1080×1920 T | gugus bunga kiri-kanan → frame halaman Mempelai |
+| `bingkai-acara.webp` | 1080×1920 T | gugus bunga → frame Acara (daun berguguran = efek animasi platform) |
+| `bingkai-lokasi.webp` | 1080×1920 T | daun + dua mercusuar besar di kiri-kanan bawah → frame Lokasi |
+| `bingkai-perjalanan.webp` | 1080×1920 T | bunga di kanan & sudut (sisi kiri dikosongkan) → frame Perjalanan/Love Story |
+| `bingkai-ucapan.webp` | 1080×1920 T | pita sabbe + ornamen sudut + sepasang kipas → frame Ucapan/RSVP |
+| `bingkai-hadiah.webp` | 1080×1920 T | gugus bunga → frame Amplop Digital/Hadiah |
+| `bingkai-penutup.webp` | 1080×1920 T | siluet kelapa + bunga → frame Penutup |
+| `pembatas-1..3.webp` | 1080×400–500 T | rangkaian bunga pembatas antar-section; **garis batas section tepat di tengah tinggi gambar** (pasang menumpang separuh di atas, separuh di bawah) |
+| `latar-polos.webp` | 1080×1920 | navy bertekstur → latar Ayat, Perjalanan, Ucapan, Hadiah |
+| `latar-laut.webp` | 1080×1920 | gradien laut fajar → latar Acara |
+| `latar-pesisir.webp` | 1080×1920 | foto pesisir duotone + selaput navy seperti di situs → latar Mempelai |
+| `latar-dermaga.webp` | 1080×1920 | foto dermaga duotone + selaput → latar Lokasi |
+| `latar-senja.webp` | 1080×1920 | foto senja + selaput gelap di tengah (teks terbaca) → latar Penutup |
+| `bingkai-potret-wanita.webp` | 1140×1140 T | bingkai belah ketupat dengan **jendela foto transparan** + dua kipas → taruh foto/ilustrasi mempelai wanita di belakangnya |
+| `bingkai-potret-pria.webp` | 1140×1140 T | sama, dengan songkok recca + pinisi → mempelai pria |
+
+T = transparan. Halaman 1080×1920 = rasio 9:16; bila platform memakai rasio lain, pilih mode
+"cover"/"fill" untuk latar dan "contain" untuk bingkai. Cover, Section 1, isi teks, dan semua
+animasi tetap memakai fitur platform (lihat §8.3).
+
+### 8.5 Saran untuk platform
+
+- **Urutan lapisan per halaman:** latar → konten platform (teks, foto, tombol) → bingkai.
 - **Jangan biarkan platform mengecilkan lagi** bila ada pilihan "kualitas asli"; file di sini
   sudah dioptimasi (kualitas 78–82).
 - **Data isi** (nama, orang tua, tanggal, jam resepsi, lokasi, ayat, salam penutup) ada di objek

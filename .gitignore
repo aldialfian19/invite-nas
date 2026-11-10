@@ -17,3 +17,6 @@ assets/source/cut/
 *.log
 .vscode/
 .idea/
+
+# Platform export (regenerated via `npm run export:platform`)
+export/

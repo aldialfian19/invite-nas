@@ -36,6 +36,11 @@ There is no build step yet — this is static HTML/CSS/JS served as files. The o
 is the image optimizer you must create as the first task:
 
 - `tools/optimize.mjs` using the `sharp` npm package, run with `npm run optimize`.
+- `tools/export-platform.mjs` (`npm run export:platform`) renders the design as upload-ready
+  images for other invitation platforms into `export/platform/` (gitignored): one transparent
+  1080×1920 frame per section, divider garlands, plain and photo backgrounds with the site's
+  overlay baked in, and diamond portrait frames. It parses `FL_SIZE`/`FLORA`/`GARLANDS`/
+  `CONFIG.assets` straight from `script.js`, so re-run it after changing the flora recipes.
 - `tools/slice.mjs` cuts single elements out of multi-element asset sheets. `npm run slice`
   re-creates the picked cut-outs in `assets/source/cut/` (gitignored); `npm run assets` runs
   slice then optimize. To pick a different element, run
