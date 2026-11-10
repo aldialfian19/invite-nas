@@ -1,8 +1,14 @@
 # Blueprint Rewrite — Undangan "Satu Pelayaran" (Nunu & Aldi)
 
-Dokumen ini merangkum undangan versi sekarang (repo `invite-nas`, commit `37c86da`) supaya bisa
-dibangun ulang di proyek baru: **aset apa yang perlu disiapkan, di folder mana, dan bagaimana
-teknis tiap scene**. Semua keputusan desain di sini sudah disetujui pemilik selama pengerjaan.
+Dokumen ini merangkum undangan versi sekarang (repo `invite-nas`) untuk dua keperluan:
+
+1. **Membangun ulang** di proyek kode baru: aset apa yang perlu disiapkan, di folder mana, dan
+   bagaimana teknis tiap scene (§1–§7).
+2. **Mengadopsi desain ini ke platform undangan digital yang sudah ada**: cukup serahkan file
+   WebP (+ SVG) siap pakai; daftar lengkap & apa saja yang harus ditiru dengan fitur platform
+   ada di **§8**.
+
+Semua keputusan desain di sini sudah disetujui pemilik selama pengerjaan.
 
 ---
 
@@ -24,7 +30,7 @@ Hadiah     — peti + rekening (tersembunyi bila data kosong)
 Penutup    — senja, ucapan terima kasih, salam penutup
 ```
 
-Zona latar (berganti seperti panel komik, lihat §5.2):
+Zona latar (berganti seperti panel komik, lihat §5.5):
 
 | Zona | Latar | Section |
 |---|---|---|
@@ -42,9 +48,9 @@ Zona latar (berganti seperti panel komik, lihat §5.2):
 > **`assets/source/` vs `assets/img/`**
 > - `assets/source/` = file **asli** yang pemilik unduh & bagikan (PNG besar, 18 file + `cut/`, masuk git; semuanya dipakai).
 >   Ini sumber utamanya.
-> - `assets/img/` = **hasil otomatis** `npm run optimize` dari `assets/source/` (WebP kecil, ±57 file,
->   1,7 MB). Folder ini **tidak masuk git** (`.gitignore`), jadi hanya ada di komputer ini.
->   (`s1-bg.webp` di dalamnya adalah sisa versi lama dan tidak dipakai.)
+> - `assets/img/` = **hasil otomatis** `npm run optimize` dari `assets/source/` (WebP kecil, 54 file;
+>   50 di antaranya dipakai halaman, lihat §8.2). Folder ini **tidak masuk git** (`.gitignore`), jadi
+>   hanya ada di komputer ini.
 >
 > Untuk pindah ke proyek baru: salin **`assets/source/`** (wajib, supaya bisa diatur ulang) dan
 > boleh juga salin **`assets/img/`** supaya langsung jalan tanpa menjalankan script. Kalau hanya
@@ -52,8 +58,13 @@ Zona latar (berganti seperti panel komik, lihat §5.2):
 
 ### 2.1 Aturan umum aset
 
-- **Format:** PNG transparan untuk objek, PNG/JPG untuk latar penuh. Resolusi besar tidak masalah
-  karena semuanya dioptimasi ke WebP oleh script.
+- **Format:** WebP (disarankan) atau PNG. Objek harus transparan; latar penuh boleh tanpa alpha.
+  Untuk WebP master pakai **kualitas 90–95 atau lossless**, jangan yang sudah dikompres ~75–80,
+  karena script mengompres sekali lagi untuk web (kualitas turun dua kali). Sebagai gambaran,
+  18 PNG sumber sekarang = 93 MB, sebagai WebP q92 = 20 MB, lossless = 65 MB. Script (`sharp`)
+  membaca WebP; cukup ganti nama file di `tools/optimize.mjs`.
+- **Resolusi:** ± 2× ukuran tampil sudah cukup. Objek 1600–2000 px sisi panjang, latar
+  1080×1920 tegak.
 - **Satu objek per file.** Di versi lama, bunga datang sebagai lembar berisi banyak elemen dan
   harus dipotong dengan `tools/slice.mjs`. Alpha lembar itu juga "berisik" sehingga perlu
   dibersihkan. Kalau tiap bunga/tangkai sudah jadi file sendiri, langkah ini hilang.
@@ -61,7 +72,7 @@ Zona latar (berganti seperti panel komik, lihat §5.2):
   dipakai karena watermark-nya ikut tampil dan biasanya tidak berlisensi.
 - **Gaya:** flat/ilustrasi atau cat air biru-emas, cocok dengan palet navy `#14213D`,
   emas `#C9A96E`, krem `#F5EEDC`.
-- **Nama file:** huruf kecil, tanpa spasi, pakai tanda hubung (`bunga-mawar-biru.png`).
+- **Nama file:** huruf kecil, tanpa spasi, pakai tanda hubung (`bunga-mawar-biru.webp`).
 
 ### 2.2 Daftar aset dari pemilik → `assets/source/`
 
@@ -371,3 +382,90 @@ Jangan pakai kapal tampak samping di sini.
   agar semua section langsung tampil lengkap.
 - **Bawa juga** `prompt-undangan-pinisi.md` (spesifikasi lengkap) dan `CLAUDE.md` ke proyek
   baru; dokumen ini merangkum keduanya plus semua revisi pemilik.
+
+---
+
+## 8. Adopsi ke platform undangan digital yang sudah ada
+
+**Ya, cukup berikan WebP.** Platform hanya butuh gambar jadi. File PNG di `assets/source/`
+adalah master untuk membuat ulang/mengubah gambar; simpan sebagai arsip, tidak perlu diunggah.
+
+### 8.1 Paket yang diserahkan
+
+| Isi | Dari folder | Jumlah | Ukuran |
+|---|---|---|---|
+| Gambar WebP siap pakai | `assets/img/` | 50 file (45 transparan + 5 latar) | ± 1,1 MB |
+| Gambar vektor | `assets/svg/gen/` | 9 file | ± 55 KB |
+| Musik (bila ada) | `assets/audio/backsound.mp3` | 1 | – |
+
+**Jangan ikut diunggah** (ada di folder tapi tidak dipakai desain): `cover-bg.webp`,
+`fb-wide-a.webp`, `fb-wide-c.webp`, `fb-sprig-b.webp`, `sailboat-mini.svg`, `compass.svg`,
+`icons.svg`.
+
+**Bila platform tidak menerima SVG**, 9 file SVG perlu dikonversi ke WebP transparan dulu
+(kipas, ornamen sudut, tirai sabbe, mercusuar, peti, 3 ombak). Ini bisa dibuatkan.
+
+### 8.2 Daftar file per bagian
+
+Ukuran dalam piksel. Semua yang bertanda **T** transparan (dipakai sebagai lapisan di atas latar).
+
+| Bagian | File | Ukuran | Catatan |
+|---|---|---|---|
+| **Cover** | `cover-bg-navy.webp` | 900×1600 | latar (latar0 duotone navy) |
+| | `monogram-na-gold.webp` **T** | 144×240 | logo NA; juga favicon |
+| | `motif-border.webp` **T** | 1642×48 | pita sabbe, diulang mendatar / diputar tegak |
+| | `pinisi-side.webp` **T** | 680×480 | pinisi tampak samping |
+| | `palm-lean`, `palm-curve` **T** | 360×447, 360×466 | kelapa kiri-kanan |
+| | `bloom-cascade`, `bloom-tall`, `bloom-wide` **T** | ±350×450 | buket cat air |
+| | `sprig-berry`, `sprig-stem`, `sprig-branch`, `leaf-bush` **T** | 160–300 | tangkai & semak |
+| **Section 1** | `cover-bg-soft.webp` | 720×1280 | latar0 diburamkan (lapisan jauh) |
+| | `wave-back/mid/front.svg` | 1440×240 | ombak, diulang mendatar |
+| | `sabbe-drape.svg` | 200×230 | tirai sudut kiri (kanan = dicerminkan) |
+| | `pinisi-side.webp`, `monogram-na-gold.webp` **T** | | dipakai ulang |
+| **Ayat** | `corner-ornament.svg` | 140×140 | 4 sudut (dicerminkan) |
+| | `kipas-emas.svg` | 224×130 | sepasang kipas di bawah |
+| **Mempelai** | `bg-pesisir.webp` | 900×1600 | latar duotone navy |
+| | `house-1.webp` **T** | 800×635 | rumah adat; pria = dicerminkan |
+| | `bride-illust.webp`, `groom-illust.webp` **T** | 329×1100, 344×1100 | ilustrasi seluruh badan, ditampilkan sebatas pinggang |
+| | `kipas-merak.svg` | 224×130 | aksen potret wanita (2×) |
+| | `songkok-recca.webp` **T** | 300×225 | aksen potret pria |
+| **Pemisah kapal** | `pinisi-angle.webp` **T** | 900×821 | pinisi serong "siap berangkat" |
+| **Acara** | `fb-leaf-a/b/c`, `tk-leaf-a/b` **T** | ±100–200 | daun kecil yang berguguran |
+| **Lokasi** | `bg-dermaga.webp` | 900×1600 | latar duotone navy |
+| | `lighthouse.svg` | 120×260 | mercusuar kiri (kanan = dicerminkan) |
+| **Hadiah** | `chest-open.svg` | 160×136 | peti terbuka |
+| **Penutup** | `bg-sunset.webp` | 900×1600 | latar senja berwarna |
+| | `pinisi-front.webp` **T** | 240×376 | siluet di pantulan matahari |
+| **Bunga & pembatas** (semua section setelah Section 1) | `fb-*`, `tk-*`, `leaf-*`, `bloom-*`, `sprig-*`, `palm-*` **T** | 80–420 lebar | ± 35 potongan; susunan per section ada di tabel `FLORA` & `GARLANDS` di `script.js` |
+
+### 8.3 Yang dibuat dengan kode, bukan gambar
+
+Bagian ini tidak ada filenya; di platform harus ditiru dengan fitur platform, atau diekspor
+dulu menjadi gambar (bisa dibuatkan):
+
+| Elemen | Cara dibuat sekarang | Pilihan di platform |
+|---|---|---|
+| Langit fajar, matahari & sinar Section 1 | gradien CSS + animasi | ekspor jadi satu latar WebP |
+| Latar polos bertekstur (Ayat, Perjalanan, Ucapan, Hadiah) & gradien laut (Acara) | gradien CSS + noise SVG | ekspor jadi latar WebP 900×1600 |
+| Pita kotak-kotak lipa' sabbe di bingkai Ayat & Ucapan | gradien CSS | ekspor jadi bingkai WebP transparan |
+| Bingkai belah ketupat potret mempelai | `clip-path` + gradien CSS | ekspor jadi bingkai WebP transparan (lubang di tengah untuk foto) |
+| Susunan bunga di tiap section & rangkaian pembatas | dirangkai kode dari ± 35 potongan | **ekspor jadi satu bingkai WebP per section** (lihat §8.4) |
+| Garis emas + belah ketupat di bawah judul | CSS | ekspor kecil WebP, atau garis bawaan platform |
+| Parallax ombak & kapal mengikuti gyro, transisi sinematik Cover | JavaScript | pakai animasi bawaan platform (fade/slide/zoom) |
+| Animasi mekar, bunga bergoyang, kipas berkibas, daun gugur, judul per huruf | CSS | pakai animasi bawaan platform; daun gugur bisa diganti efek partikel/GIF platform |
+| Peta mini Perjalanan, hitung mundur, .ics, form ucapan, salin rekening | JavaScript | pakai fitur platform (biasanya sudah ada: countdown, RSVP/ucapan, amplop digital, galeri, story) |
+| Font: Pinyon Script, Cinzel, Cormorant Garamond | Google Fonts | pilih font yang sama bila platform mengizinkan font kustom |
+
+### 8.4 Saran untuk platform
+
+- **Bingkai per halaman sebagai satu gambar.** Platform biasanya menerima satu "frame/ornamen"
+  per section, bukan puluhan potongan. Susunan bunga + pita + ornamen sudut tiap section bisa
+  diekspor dari desain ini menjadi **satu WebP transparan 1080×1920 per section**, tinggal
+  dipasang sebagai lapisan frame.
+- **Latar per section** = `bg-*.webp` / `cover-bg-*.webp` di atas, atau hasil ekspor latar polos
+  di §8.3.
+- **Jangan biarkan platform mengecilkan lagi** bila ada pilihan "kualitas asli"; file di sini
+  sudah dioptimasi (kualitas 78–82).
+- **Data isi** (nama, orang tua, tanggal, jam resepsi, lokasi, ayat, salam penutup) ada di objek
+  `CONFIG` di `script.js` dan di §2.4.
+
