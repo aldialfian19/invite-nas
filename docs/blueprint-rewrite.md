@@ -39,6 +39,17 @@ Zona latar (berganti seperti panel komik, lihat §5.2):
 
 ## 2. Aset yang perlu diberikan
 
+> **`assets/source/` vs `assets/img/`**
+> - `assets/source/` = file **asli** yang pemilik unduh & bagikan (PNG besar, 24 file, masuk git).
+>   Ini sumber utamanya.
+> - `assets/img/` = **hasil otomatis** `npm run optimize` dari `assets/source/` (WebP kecil, ±57 file,
+>   1,7 MB). Folder ini **tidak masuk git** (`.gitignore`), jadi hanya ada di komputer ini.
+>   (`s1-bg.webp` di dalamnya adalah sisa versi lama dan tidak dipakai.)
+>
+> Untuk pindah ke proyek baru: salin **`assets/source/`** (wajib, supaya bisa diatur ulang) dan
+> boleh juga salin **`assets/img/`** supaya langsung jalan tanpa menjalankan script. Kalau hanya
+> `source/` yang dibawa, jalankan `npm install` lalu `npm run assets` untuk membuat ulang `img/`.
+
 ### 2.1 Aturan umum aset
 
 - **Format:** PNG transparan untuk objek, PNG/JPG untuk latar penuh. Resolusi besar tidak masalah
