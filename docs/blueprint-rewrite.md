@@ -462,7 +462,7 @@ Platform biasanya menerima **satu gambar bingkai per halaman**, bukan puluhan po
 `tools/export-platform.mjs` menyusun gambar-gambar ini dari resep yang sama dengan situs
 (`FLORA`, `GARLANDS`, `FL_SIZE`, `CONFIG.assets` di `script.js`), jadi hasilnya identik dan bisa
 dibuat ulang kapan saja setelah desain diubah. Hasil ada di **`export/platform/`** (18 file,
-± 2,3 MB; tidak masuk git).
+± 2,5 MB; tidak masuk git).
 
 | File | Ukuran | Isi & cara pakai di platform |
 |---|---|---|
