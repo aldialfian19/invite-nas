@@ -45,9 +45,7 @@ const Q_STEP = 2;
  *                     colour image (a partial grade, unlike `duotone` which replaces it)
  */
 const JOBS = [
-  // Cover background: full-bleed photo, no trim, cover-crop to portrait.
-  { src: 'latar0.png', out: 'cover-bg.webp', width: 1080, height: 1920, capKB: 200, trim: false },
-  // Soft/blurred derivative of the same source (Sections 1 & 9 backdrop).
+  // latar0: soft/blurred derivative (Section 1's far layer).
   { src: 'latar0.png', out: 'cover-bg-soft.webp', width: 720, capKB: 70, trim: false, blur: 3 },
   // Cover backdrop toned to a single navy duotone so coloured foreground assets pop.
   // Section 2–selesai backdrops. Pesisir & dermaga are greyed to the same navy duotone as
@@ -92,9 +90,7 @@ const JOBS = [
     alphaQuality: 80, modulate: { saturation: 0.7, brightness: 0.85 } },
   // Section frames (Section 2 onward): more of the owner's sheets, so each section's frame
   // uses different pieces. Flat blue flowers (bunga-biru-kecil), more blue sprigs, green leaves.
-  { src: 'cut/bunga-biru-kecil-01.png', out: 'fb-wide-a.webp',   width: 420, capKB: 18, trim: false, cleanAlpha: true, alphaQuality: 80 },
   { src: 'cut/bunga-biru-kecil-02.png', out: 'fb-wide-b.webp',   width: 420, capKB: 18, trim: false, cleanAlpha: true, alphaQuality: 80 },
-  { src: 'cut/bunga-biru-kecil-03.png', out: 'fb-wide-c.webp',   width: 420, capKB: 18, trim: false, cleanAlpha: true, alphaQuality: 80 },
   { src: 'cut/bunga-biru-kecil-04.png', out: 'fb-wide-d.webp',   width: 420, capKB: 20, trim: false, cleanAlpha: true, alphaQuality: 80 },
   { src: 'cut/bunga-biru-kecil-05.png', out: 'fb-corner-a.webp', width: 340, capKB: 18, trim: false, cleanAlpha: true, alphaQuality: 80 },
   { src: 'cut/bunga-biru-kecil-06.png', out: 'fb-corner-b.webp', width: 300, capKB: 18, trim: false, cleanAlpha: true, alphaQuality: 80 },
@@ -102,7 +98,6 @@ const JOBS = [
   { src: 'cut/bunga-biru-kecil-08.png', out: 'fb-single-a.webp', width: 140, capKB: 8,  trim: false, cleanAlpha: true, alphaQuality: 80 },
   { src: 'cut/bunga-biru-kecil-16.png', out: 'fb-single-b.webp', width: 140, capKB: 8,  trim: false, cleanAlpha: true, alphaQuality: 80 },
   { src: 'cut/bunga-biru-kecil-11.png', out: 'fb-sprig-a.webp',  height: 340, capKB: 10, trim: false, cleanAlpha: true, alphaQuality: 80 },
-  { src: 'cut/bunga-biru-kecil-12.png', out: 'fb-sprig-b.webp',  height: 340, capKB: 8,  trim: false, cleanAlpha: true, alphaQuality: 80 },
   { src: 'cut/bunga-biru-kecil-13.png', out: 'fb-sprig-c.webp',  height: 340, capKB: 10, trim: false, cleanAlpha: true, alphaQuality: 80 },
   { src: 'cut/bunga-biru-kecil-09.png', out: 'fb-single-c.webp', width: 120, capKB: 6, trim: false, cleanAlpha: true, alphaQuality: 80 },
   { src: 'cut/bunga-biru-kecil-19.png', out: 'fb-single-d.webp', width: 140, capKB: 6, trim: false, cleanAlpha: true, alphaQuality: 80 },

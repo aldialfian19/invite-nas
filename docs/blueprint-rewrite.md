@@ -2,13 +2,36 @@
 
 Dokumen ini merangkum undangan versi sekarang (repo `invite-nas`) untuk dua keperluan:
 
-1. **Membangun ulang** di proyek kode baru: aset apa yang perlu disiapkan, di folder mana, dan
-   bagaimana teknis tiap scene (§1–§7).
-2. **Mengadopsi desain ini ke platform undangan digital yang sudah ada**: cukup serahkan file
-   WebP (+ SVG) siap pakai; daftar lengkap & apa saja yang harus ditiru dengan fitur platform
-   ada di **§8**.
+1. **Mengadopsi desain ini ke platform undangan digital yang sudah ada**: mulai dari **§0**
+   (file mana yang diambil), lalu **§8** (daftar file & cara pakai di platform).
+2. **Membangun ulang** di proyek kode baru: aset, folder, dan teknis tiap scene (§1–§7).
 
 Semua keputusan desain di sini sudah disetujui pemilik selama pengerjaan.
+
+---
+
+## 0. Untuk tim yang mengadopsi desain — mulai di sini
+
+**Semua gambar yang dipakai sudah WebP (atau SVG) dan sudah dioptimasi.** File PNG di repo ini
+hanya master resolusi penuh; tidak perlu diambil.
+
+| Folder / file | Status | Isi & kegunaan |
+|---|---|---|
+| **`export/platform/`** | ✅ **AMBIL — paket utama** | 18 WebP siap unggah (± 2,5 MB): 8 bingkai halaman 1080×1920 transparan, 3 rangkaian bunga pembatas, 5 latar, 2 bingkai potret belah ketupat. Cara pakai: §8.4 |
+| **`assets/img/`** | ✅ **AMBIL bila perlu potongan satuan** | 50 WebP (± 1,1 MB) yang dipakai situs: logo NA, pinisi (samping/serong/depan), ilustrasi mempelai, rumah adat, songkok, latar Cover, dan ± 35 potongan bunga satu per satu. Daftar per bagian: §8.2 |
+| **`assets/svg/gen/`** | ✅ **AMBIL** | 9 SVG: kipas (2), ornamen sudut, tirai sabbe, mercusuar, peti, ombak (3). Bila platform tidak menerima SVG, minta versi WebP |
+| `index.html`, `style.css`, `script.js` | 👀 **REFERENSI** | situs aslinya: contoh tata letak, animasi, dan perilaku. Data isi (nama, tanggal, lokasi) ada di objek `CONFIG` di awal `script.js` |
+| `docs/blueprint-rewrite.md` | 📖 **BACA** | dokumen ini |
+| `assets/source/` | 🗄️ **MASTER — tidak perlu diambil** | 18 PNG asli resolusi penuh (± 93 MB). Hanya untuk membuat ulang atau mengubah gambar di `assets/img/` |
+| `tools/`, `package.json` | 🗄️ **MASTER — tidak perlu diambil** | script pembuat gambar (`optimize`, `slice`, `export:platform`, generator SVG) dan backend ucapan Google Apps Script |
+| `prompt-undangan-pinisi.md`, `CLAUDE.md` | 🗄️ **ARSIP** | spesifikasi awal & catatan teknis pengembang |
+
+**Melihat desain aslinya:** jalankan server lokal di folder repo (`npx serve .`), buka
+`http://localhost:3000/?to=Nama+Tamu` di mode tampilan ponsel, lalu tekan **Buka Undangan**.
+Situs ini statis, tanpa proses build.
+
+**Yang tidak bisa diambil sebagai gambar** (animasi, parallax, hitung mundur, form ucapan,
+dsb.) harus ditiru dengan fitur platform; daftarnya di §8.3.
 
 ---
 
@@ -46,15 +69,16 @@ Zona latar (berganti seperti panel komik, lihat §5.5):
 ## 2. Aset yang perlu diberikan
 
 > **`assets/source/` vs `assets/img/`**
-> - `assets/source/` = file **asli** yang pemilik unduh & bagikan (PNG besar, 18 file + `cut/`, masuk git; semuanya dipakai).
->   Ini sumber utamanya.
-> - `assets/img/` = **hasil otomatis** `npm run optimize` dari `assets/source/` (WebP kecil, 54 file;
->   50 di antaranya dipakai halaman, lihat §8.2). Folder ini **tidak masuk git** (`.gitignore`), jadi
->   hanya ada di komputer ini.
+> - `assets/source/` = **master**: file asli yang pemilik unduh & bagikan (PNG besar, 18 file,
+>   ± 93 MB; semuanya dipakai sebagai bahan). Tidak di-deploy.
+> - `assets/img/` = **hasil** `npm run optimize` dari `assets/source/`: 50 WebP kecil (± 1,1 MB),
+>   **semuanya dipakai halaman** (§8.2). Masuk git, jadi bisa langsung dipakai.
+> - `assets/source/cut/` (potongan sementara dari lembar bunga) dibuat ulang oleh
+>   `npm run slice` dan tidak masuk git.
 >
-> Untuk pindah ke proyek baru: salin **`assets/source/`** (wajib, supaya bisa diatur ulang) dan
-> boleh juga salin **`assets/img/`** supaya langsung jalan tanpa menjalankan script. Kalau hanya
-> `source/` yang dibawa, jalankan `npm install` lalu `npm run assets` untuk membuat ulang `img/`.
+> Untuk proyek baru: salin `assets/img/` + `assets/svg/gen/` supaya langsung jalan. Bawa juga
+> `assets/source/` bila ingin bisa mengubah ukuran/warna gambar (`npm install` lalu
+> `npm run assets`).
 
 ### 2.1 Aturan umum aset
 
@@ -130,7 +154,8 @@ yang berguguran di Acara).
 | `kipas-merak.svg`, `kipas-emas.svg` | `tools/make-kipas.mjs` | potret wanita, Ayat, Ucapan |
 | `corner-ornament.svg` | tulis tangan | sudut bingkai Ayat & Ucapan |
 | `lighthouse.svg`, `chest-open.svg` | tulis tangan | Lokasi, Hadiah |
-| `icons.svg` + sprite di `index.html` | tulis tangan | ikon menu, tombol |
+
+Ikon menu & tombol berupa sprite SVG di dalam `index.html` (bukan file terpisah).
 
 Edit **generatornya**, jangan file SVG hasilnya.
 
@@ -160,11 +185,13 @@ Edit **generatornya**, jangan file SVG hasilnya.
 │   ├── optimize.mjs        ← sumber → WebP (lihat §4)
 │   ├── slice.mjs           ← hanya bila aset datang sebagai lembar
 │   ├── make-waves.mjs · make-sabbe.mjs · make-kipas.mjs
+│   ├── export-platform.mjs     ← paket gambar untuk platform lain (§8.4)
 │   └── ucapan-apps-script.gs   ← backend ucapan (Google Sheet)
+├── export/platform/       ← hasil export:platform (di-commit)
 └── assets/
     ├── source/            ← file asli besar (TIDAK di-deploy)
     │   └── flora/         ← satu bunga/tangkai per file
-    ├── img/               ← hasil WebP (dibuat ulang; boleh di .gitignore)
+    ├── img/               ← hasil WebP (dibuat ulang oleh optimize; di-commit)
     ├── svg/gen/           ← SVG buatan Claude
     ├── photos/            ← foto asli (opsional)
     ├── audio/backsound.mp3
@@ -398,9 +425,7 @@ adalah master untuk membuat ulang/mengubah gambar; simpan sebagai arsip, tidak p
 | Gambar vektor | `assets/svg/gen/` | 9 file | ± 55 KB |
 | Musik (bila ada) | `assets/audio/backsound.mp3` | 1 | – |
 
-**Jangan ikut diunggah** (ada di folder tapi tidak dipakai desain): `cover-bg.webp`,
-`fb-wide-a.webp`, `fb-wide-c.webp`, `fb-sprig-b.webp`, `sailboat-mini.svg`, `compass.svg`,
-`icons.svg`.
+Kedua folder hanya berisi file yang dipakai desain (file tak terpakai sudah dibersihkan).
 
 **Bila platform tidak menerima SVG**, 9 file SVG perlu dikonversi ke WebP transparan dulu
 (kipas, ornamen sudut, tirai sabbe, mercusuar, peti, 3 ombak). Ini bisa dibuatkan.
@@ -440,16 +465,16 @@ Ukuran dalam piksel. Semua yang bertanda **T** transparan (dipakai sebagai lapis
 
 ### 8.3 Yang dibuat dengan kode, bukan gambar
 
-Bagian ini tidak ada filenya; di platform harus ditiru dengan fitur platform, atau diekspor
-dulu menjadi gambar (bisa dibuatkan):
+Bagian ini dibuat dengan kode. Sebagian sudah diekspor menjadi gambar di `export/platform/`
+(§8.4); sisanya harus ditiru dengan fitur platform:
 
 | Elemen | Cara dibuat sekarang | Pilihan di platform |
 |---|---|---|
-| Langit fajar, matahari & sinar Section 1 | gradien CSS + animasi | ekspor jadi satu latar WebP |
-| Latar polos bertekstur (Ayat, Perjalanan, Ucapan, Hadiah) & gradien laut (Acara) | gradien CSS + noise SVG | ekspor jadi latar WebP 900×1600 |
-| Pita kotak-kotak lipa' sabbe di bingkai Ayat & Ucapan | gradien CSS | ekspor jadi bingkai WebP transparan |
-| Bingkai belah ketupat potret mempelai | `clip-path` + gradien CSS | ekspor jadi bingkai WebP transparan (lubang di tengah untuk foto) |
-| Susunan bunga di tiap section & rangkaian pembatas | dirangkai kode dari ± 35 potongan | **ekspor jadi satu bingkai WebP per section** (lihat §8.4) |
+| Langit fajar, matahari & sinar Section 1 | gradien CSS + animasi | belum diekspor; bisa dibuatkan satu latar WebP bila perlu |
+| Latar polos bertekstur (Ayat, Perjalanan, Ucapan, Hadiah) & gradien laut (Acara) | gradien CSS + noise SVG | ✅ sudah: `latar-polos.webp`, `latar-laut.webp` |
+| Pita kotak-kotak lipa' sabbe di bingkai Ayat & Ucapan | gradien CSS | ✅ sudah, di dalam `bingkai-ayat/ucapan.webp` |
+| Bingkai belah ketupat potret mempelai | `clip-path` + gradien CSS | ✅ sudah: `bingkai-potret-wanita/pria.webp` (jendela foto transparan) |
+| Susunan bunga di tiap section & rangkaian pembatas | dirangkai kode dari ± 35 potongan | ✅ sudah: `bingkai-<section>.webp`, `pembatas-1..3.webp` |
 | Garis emas + belah ketupat di bawah judul | CSS | ekspor kecil WebP, atau garis bawaan platform |
 | Parallax ombak & kapal mengikuti gyro, transisi sinematik Cover | JavaScript | pakai animasi bawaan platform (fade/slide/zoom) |
 | Animasi mekar, bunga bergoyang, kipas berkibas, daun gugur, judul per huruf | CSS | pakai animasi bawaan platform; daun gugur bisa diganti efek partikel/GIF platform |
@@ -462,7 +487,8 @@ Platform biasanya menerima **satu gambar bingkai per halaman**, bukan puluhan po
 `tools/export-platform.mjs` menyusun gambar-gambar ini dari resep yang sama dengan situs
 (`FLORA`, `GARLANDS`, `FL_SIZE`, `CONFIG.assets` di `script.js`), jadi hasilnya identik dan bisa
 dibuat ulang kapan saja setelah desain diubah. Hasil ada di **`export/platform/`** (18 file,
-± 2,5 MB; tidak masuk git).
+± 2,5 MB; masuk git). Setelah mengubah resep bunga, jalankan ulang `npm run export:platform`
+dan commit hasilnya.
 
 | File | Ukuran | Isi & cara pakai di platform |
 |---|---|---|

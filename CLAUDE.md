@@ -37,7 +37,8 @@ is the image optimizer you must create as the first task:
 
 - `tools/optimize.mjs` using the `sharp` npm package, run with `npm run optimize`.
 - `tools/export-platform.mjs` (`npm run export:platform`) renders the design as upload-ready
-  images for other invitation platforms into `export/platform/` (gitignored): one transparent
+  images for other invitation platforms into `export/platform/` (committed, like `assets/img/`,
+  because an adopting design team uses both directly — re-run and commit after changes): one transparent
   1080×1920 frame per section, divider garlands, plain and photo backgrounds with the site's
   overlay baked in, and diamond portrait frames. It parses `FL_SIZE`/`FLORA`/`GARLANDS`/
   `CONFIG.assets` straight from `script.js`, so re-run it after changing the flora recipes.

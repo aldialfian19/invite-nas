@@ -4,8 +4,9 @@
 # Dependencies
 node_modules/
 
-# Optimizer output (regenerated from assets/source/ via `npm run optimize`)
-assets/img/
+# assets/img/ (optimizer output) and export/platform/ (platform package) ARE committed:
+# the design team uses them directly. Regenerate with `npm run optimize` /
+# `npm run export:platform` and commit the result.
 assets/og-image.jpg
 
 # Masked cut-outs of the asset sheets (regenerated via `npm run slice`)
@@ -18,5 +19,3 @@ assets/source/cut/
 .vscode/
 .idea/
 
-# Platform export (regenerated via `npm run export:platform`)
-export/

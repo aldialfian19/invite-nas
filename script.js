@@ -77,7 +77,7 @@ const CONFIG = {
 
   /* ---- Semua path aset di satu tempat ---- */
   assets: {
-    coverBg:     "assets/img/cover-bg-navy.webp",  // duotone navy; versi berwarna: cover-bg.webp
+    coverBg:     "assets/img/cover-bg-navy.webp",  // latar0 duotone navy
     coverBgSoft: "assets/img/cover-bg-soft.webp",
     // Latar zona Section 2 – selesai (pesisir & dermaga abu-abu, senja untuk Penutup; zona lain polos CSS)
     bgPesisir:   "assets/img/bg-pesisir.webp",
@@ -102,9 +102,7 @@ const CONFIG = {
     sprigBranch:  "assets/img/sprig-branch.webp",
     leafBush:     "assets/img/leaf-bush.webp",
     // Bingkai Section 2 dst.: potongan lain dari lembar aset pemilik (tools/slice.mjs)
-    fbWideA:      "assets/img/fb-wide-a.webp",
     fbWideB:      "assets/img/fb-wide-b.webp",
-    fbWideC:      "assets/img/fb-wide-c.webp",
     fbWideD:      "assets/img/fb-wide-d.webp",
     fbCornerA:    "assets/img/fb-corner-a.webp",
     fbCornerB:    "assets/img/fb-corner-b.webp",
@@ -112,7 +110,6 @@ const CONFIG = {
     fbSingleA:    "assets/img/fb-single-a.webp",
     fbSingleB:    "assets/img/fb-single-b.webp",
     fbSprigA:     "assets/img/fb-sprig-a.webp",
-    fbSprigB:     "assets/img/fb-sprig-b.webp",
     fbSprigC:     "assets/img/fb-sprig-c.webp",
     tkFlower:     "assets/img/tk-flower.webp",
     tkFern:       "assets/img/tk-fern.webp",
@@ -137,14 +134,11 @@ const CONFIG = {
     songkokRecca: "assets/img/songkok-recca.webp",   // aksen potret mempelai pria
     cornerOrnament: "assets/svg/gen/corner-ornament.svg", // sudut bingkai tiap section
     sabbeDrape:  "assets/svg/gen/sabbe-drape.svg", // tirai lipa' sabbe Section 1 (tools/make-sabbe.mjs)
-    sailboatMini:"assets/svg/gen/sailboat-mini.svg", // aksen perahu kecil (cadangan)
-    compass:     "assets/svg/gen/compass.svg",       // Section 6
     lighthouse:  "assets/svg/gen/lighthouse.svg",    // Section 6
     chestOpen:   "assets/svg/gen/chest-open.svg",    // Section 8
     waveBack:    "assets/svg/gen/wave-back.svg",   // ombak Section 1 (tools/make-waves.mjs)
     waveMid:     "assets/svg/gen/wave-mid.svg",
     waveFront:   "assets/svg/gen/wave-front.svg",
-    icons:       "assets/svg/gen/icons.svg",
     music:       "assets/audio/backsound.mp3",
   },
 };
@@ -860,10 +854,10 @@ const FL_SIZE = {
   bloomCascade: [380, 461], bloomTall: [340, 505], bloomWide: [400, 366], sprigBerry: [160, 413],
   sprigStem: [220, 427], sprigBranch: [300, 257], leafBush: [280, 284], palmLean: [360, 447],
   palmCurve: [360, 466], lighthouse: [120, 260],
-  fbWideA: [420, 207], fbWideB: [420, 218], fbWideC: [420, 145], fbWideD: [420, 218],
+  fbWideB: [420, 218], fbWideD: [420, 218],
   fbCornerA: [340, 208], fbCornerB: [300, 295], fbCornerC: [300, 277],
   fbSingleA: [140, 136], fbSingleB: [140, 143], fbSingleC: [120, 130], fbSingleD: [140, 141],
-  fbSprigA: [138, 340], fbSprigB: [78, 340], fbSprigC: [90, 340], fbBerry: [126, 300],
+  fbSprigA: [138, 340], fbSprigC: [90, 340], fbBerry: [126, 300],
   fbLeafA: [98, 260], fbLeafB: [98, 260], fbLeafC: [97, 260],
   tkFlower: [140, 132], tkFern: [280, 376], tkTulip: [260, 397], tkBranch: [260, 394],
   tkStar: [160, 155], tkBloom: [120, 106], tkLeafA: [200, 139], tkLeafB: [200, 115],
