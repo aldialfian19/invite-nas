@@ -40,7 +40,7 @@ Zona latar (berganti seperti panel komik, lihat §5.2):
 ## 2. Aset yang perlu diberikan
 
 > **`assets/source/` vs `assets/img/`**
-> - `assets/source/` = file **asli** yang pemilik unduh & bagikan (PNG besar, 17 file + `cut/`, masuk git; semuanya dipakai).
+> - `assets/source/` = file **asli** yang pemilik unduh & bagikan (PNG besar, 18 file + `cut/`, masuk git; semuanya dipakai).
 >   Ini sumber utamanya.
 > - `assets/img/` = **hasil otomatis** `npm run optimize` dari `assets/source/` (WebP kecil, ±57 file,
 >   1,7 MB). Folder ini **tidak masuk git** (`.gitignore`), jadi hanya ada di komputer ini.
@@ -75,6 +75,7 @@ Zona latar (berganti seperti panel komik, lihat §5.2):
 | `latar-sunset.png` | sumber 3:2 | Penutup | dipotong tegak di tengah (matahari + pantulannya) |
 | `kapal-kiri.png` | ≥ 1400 lebar | Cover, Section 1, peta mini, Penutup, potret pria | pinisi tampak samping |
 | `kapal-serong.png` | ≥ 1400 lebar | pemisah sebelum Acara | pinisi serong "siap berangkat" |
+| `kapal-depan.png` | ≥ 1000 lebar | Penutup | pinisi tampak depan, jadi siluet di pantulan matahari |
 | `rumah-adat1.png` | ≥ 1600 lebar | latar potret kedua mempelai | versi pria dicerminkan menghadap kanan |
 | `mempelai_wanita.png`, `mempelai_pria.png` | tinggi ≥ 2000 | potret Mempelai | ilustrasi seluruh badan; ditampilkan sebatas pinggang |
 | `NA-emas.png` | ≥ 600 tinggi | logo Cover, Section 1, Ayat, Penutup, favicon | |
@@ -107,8 +108,7 @@ yang berguguran di Acara).
 | `og-image.jpg` | `assets/` | 1200×630 untuk pratinjau WhatsApp (bisa dibuatkan) |
 
 **Tidak perlu lagi** (sudah dihapus dari `assets/source/`, masih ada di riwayat git):
-`frame0.png`, `latar-frame0.png` (gerbang), `rumah-adat2.png`, `kapal-depan.png`,
-`icon-mempelai-NA.png`, `referensi-*.png`, serta `kipas1.png`/`kipas2.png` (watermark).
+`frame0.png`, `latar-frame0.png` (gerbang), `rumah-adat2.png`, `icon-mempelai-NA.png`, `referensi-*.png`, serta `kipas1.png`/`kipas2.png` (watermark).
 
 ### 2.3 Dibuat Claude (tidak perlu disiapkan) → `assets/svg/gen/`
 
@@ -333,9 +333,9 @@ toast). Section dan item menunya disembunyikan bila data kosong.
 
 Latar senja berwarna dengan selaput navy pekat di tengah supaya teks emas terbaca, siluet
 kelapa, logo, ucapan terima kasih, salam penutup, dan footer keluarga. Tidak ada peribahasa
-atau nama mempelai (keputusan pemilik). Pinisi kecil diletakkan di kanan tengah di atas air dekat
-pantulan matahari, dan karena haluan `kapal-kiri` menghadap kiri, kapal terlihat berlayar menuju
-matahari.
+atau nama mempelai (keputusan pemilik). Pinisi **tampak depan** (`kapal-depan`) dibuat siluet
+gelap dan diletakkan di tengah pantulan matahari, sehingga terlihat berlayar menuju matahari.
+Jangan pakai kapal tampak samping di sini.
 
 ### 5.14 Menu mengambang & musik
 

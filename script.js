@@ -86,6 +86,7 @@ const CONFIG = {
     monogram:    "assets/img/monogram-na-gold.webp",
     motifBorder: "assets/img/motif-border.webp",
     pinisiSide:  "assets/img/pinisi-side.webp",
+    pinisiFront: "assets/img/pinisi-front.webp",  // tampak depan — Penutup, di pantulan matahari
     pinisiAngle: "assets/img/pinisi-angle.webp",
     house1:      "assets/img/house-1.webp",
     brideIllust: "assets/img/bride-illust.webp",

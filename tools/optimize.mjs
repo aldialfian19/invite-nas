@@ -66,6 +66,8 @@ const JOBS = [
   // 680 (spec: 900): shown at most ~336 css px wide, and it is part of the Cover's initial load.
   { src: 'kapal-kiri.png', out: 'pinisi-side.webp', width: 680, capKB: 75, trim: true },
   { src: 'kapal-serong.png', out: 'pinisi-angle.webp', width: 900, capKB: 100, trim: true },
+  // front view: the small silhouette sailing on the sun's reflection in Penutup
+  { src: 'kapal-depan.png', out: 'pinisi-front.webp', width: 240, capKB: 24, trim: true },
 
   // Bugis house (behind both portraits; mirrored for the groom).
   { src: 'rumah-adat1.png', out: 'house-1.webp', width: 800, capKB: 80, trim: true },

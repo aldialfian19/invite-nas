@@ -1107,9 +1107,9 @@ textarea.wf-input { resize:vertical; min-height:110px; }
   margin-top:24px; font-family:var(--f-title); font-size:10px; letter-spacing:.16em;
   text-transform:uppercase; color:var(--gold-soft);
 }
-.end-ship {                              /* pinisi di cakrawala senja, haluan (kiri) menghadap matahari */
-  position:absolute; z-index:1; left:53%; bottom:calc(env(safe-area-inset-bottom) + 96px);
-  width:96px; height:auto; opacity:.85; filter:brightness(.45) saturate(.7);
+.end-ship {                              /* pinisi tampak depan di pantulan matahari: berlayar ke arah matahari */
+  position:absolute; z-index:1; left:50%; bottom:calc(env(safe-area-inset-bottom) + 92px);
+  translate:-50% 0; width:62px; height:auto; opacity:.9; filter:brightness(.4) saturate(.6);
 }
 
 /* ---- Menu mengambang ---- */

@@ -139,8 +139,9 @@ is the image optimizer you must create as the first task:
   the ship reaches flag *i* when stop *i* is at mid-screen; it only recalculates on scroll while
   the section is visible (no loop). The old "Kisah", "Satu Kapal" and "Galeri" sections were removed.
 - **Penutup** has no Bugis proverb and no couple names (owner removed them): logo, thanks,
-  closing salam, family footer. The small pinisi sits right of centre on the water so its bow
-  (`kapal-kiri` faces left) points at the sun.
+  closing salam, family footer. The ship is the FRONT view (`kapal-depan` → `pinisi-front`),
+  a dark silhouette centred on the sun's reflection so it reads as sailing toward the sun —
+  the owner wants it seen from the front/back, not from the side.
 - **Acara = reception only** (owner removed the akad): `CONFIG.acara` has one item, the
   countdown targets 11.00 WITA, and a single event shows as "Pukul …". `FALLING` in
   `script.js` drives the small leaves that keep falling behind Acara (CSS loop, paused while
@@ -154,8 +155,9 @@ is the image optimizer you must create as the first task:
   longer used now that pesisir is duotoned.
 - **`assets/source/` holds only files that are used**: every file there feeds a job in
   `tools/optimize.mjs` or the `slice` script. Unused sources (gate `frame0`/`latar-frame0`,
-  `icon-mempelai-NA`, `kapal-depan`, `rumah-adat2`, `referensi-*`) were removed on 10 Nov 2026
-  along with their jobs and `CONFIG.assets` keys; they remain in git history.
+  `icon-mempelai-NA`, `rumah-adat2`, `referensi-*`) were removed on 10 Nov 2026 along with
+  their jobs and `CONFIG.assets` keys; they remain in git history. `kapal-depan` was removed
+  by mistake and restored for Penutup — ask the owner before deleting their assets.
 - **The Cover deliberately diverges from the spec**: no gate, a navy duotone backdrop (`cover-bg-navy.webp`, made by the
   `duotone` option in `tools/optimize.mjs`), a gold NA logo with a pulsing halo, `motif-border`
   rotated into vertical sabbe ribbons, and a frame of the owner's own art around the names.

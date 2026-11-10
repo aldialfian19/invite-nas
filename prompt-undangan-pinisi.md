@@ -271,7 +271,8 @@ Kosong → section & item menu disembunyikan.
 
 ### SECTION 8 — Penutup · Zona C (senja)
 Logo NA, ucapan terima kasih, "Wassalamu'alaikum …", footer "Kami yang berbahagia, keluarga
-besar kedua mempelai". Pinisi di air dekat pantulan matahari, haluannya menghadap matahari.
+besar kedua mempelai".
+Pinisi TAMPAK DEPAN (siluet) di tengah pantulan matahari, berlayar ke arah matahari.
 Bingkai: siluet kelapa. (Peribahasa Bugis dan nama "Nunu & Aldi" dihapus atas permintaan
 pemilik, 10 Nov 2026.)
 
@@ -293,15 +294,15 @@ pemilik, 10 Nov 2026.)
 | latardermaga.png | bg-dermaga (duotone abu-abu navy) | Acara · Lokasi |
 | latar-sunset.png | bg-sunset (potongan tegak bagian tengah) | Penutup |
 | NA-emas.png | monogram-na-gold | Cover, Section 1, 9, favicon |
-| kapal-kiri / serong.png | pinisi-side / angle | Cover, Section 1, pemisah Acara, Penutup |
+| kapal-kiri / serong / depan.png | pinisi-side / angle / front | Cover, Section 1, pemisah Acara, Penutup (depan) |
 | rumah-adat1.png | house-1 | Mempelai (pria: dicerminkan) |
 | mempelai_wanita/pria.png | bride/groom-illust | Section 2 |
 | kumpulan-pohon-kelapa, bunga-biru-emas, tangkai-biru, daun-hijau | palm-*, bloom-*, sprig-*, leaf-* (dipotong tools/slice.mjs) | Cover |
 | motif-border.png | pita sabbe | Cover, tiket |
 | songkok-recca.png | songkok-recca | potret mempelai pria |
 
-Dihapus 10 Nov 2026 karena tidak dipakai: frame0, latar-frame0, icon-mempelai-NA, kapal-depan,
-rumah-adat2, referensi-* (masih ada di riwayat git).
+Dihapus 10 Nov 2026 karena tidak dipakai: frame0, latar-frame0, icon-mempelai-NA, rumah-adat2,
+referensi-* (masih ada di riwayat git). kapal-depan dipulihkan untuk Penutup.
 
 ### 🛠 Dibuat Claude (bisa diganti aset pemilik kapan saja)
 ombak ×3 (tools/make-waves.mjs), tirai lipa' sabbe (tools/make-sabbe.mjs), sailboat-mini,
