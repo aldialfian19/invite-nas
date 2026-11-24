@@ -78,8 +78,10 @@ is the image optimizer you must create as the first task:
   sabbe drapes drawn back from the top corners (`sabbe-drape.svg` from
   `node tools/make-sabbe.mjs`, right one mirrored, both swaying; the centre pennant and top
   gold line are separate static elements so the out-of-phase sway never splits them), only the
-  NA logo + Bismillah above the ship, the salam + `CONFIG.s1.undangan` line (no box) over the
-  front wave (raised to 33% so the text sits below its crest), and a "Gulir ke bawah" cue — Section 2 is reached by plain scrolling. Owner's calls: no flowers,
+  NA logo + "UNDANGAN PERNIKAHAN" label + couple first names horizontal (`CONFIG.bride/groom.panggilan`,
+  big Pinyon Script in a flex row) + date pill (`CONFIG.tanggalPanjang`) in the upper portion
+  (`.s1-head`), all pushed high — no bismillah, no salam, no undangan text box. A "Gulir ke bawah"
+  cue sits at the bottom. Section 2 is reached by plain scrolling. Owner's calls: no flowers,
   no small boats and no rectangular frame in Section 1.
   **Ship hand-off (owner's request: the small Cover ship becomes the big Section 1 ship):**
   `heroShip()` clones the Cover pinisi into a fixed `.hero-ship` above the dark curtain
@@ -90,7 +92,7 @@ is the image optimizer you must create as the first task:
   `#s1.is-intro` (added at the swap, never removed) is a one-off entrance: (camera crane from
   the water and the pinisi sailing in from the right only when NOT coming from the Cover),
   waves rise, sun rises behind the ship, drapes
-  sweep in, logo/Bismillah, the salam + invitation line, then the scroll cue. Entrance animations sit
+  sweep in, logo, label, couple names, date pill, then the scroll cue. Entrance animations sit
   on child elements, never on `.s1-layer` wrappers, because the rAF loop writes `translate` on
   the wrappers and a CSS animation would override it. ONE rAF loop (`startS1`) moves every `#s1 [data-depth]` layer by
   gyro (pointer fallback) + slow auto-sway and bobs/tilts the ship; it starts at the swap and

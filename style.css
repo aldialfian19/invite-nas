@@ -465,56 +465,59 @@ body.is-locked { overflow:hidden; height:100svh; }
   filter:drop-shadow(0 3px 5px rgba(10,18,38,.4));
 }
 
-/* ---- Di atas kapal: logo NA, Bismillah, salam ---- */
+/* ---- Di atas kapal: logo NA, label, nama mempelai horizontal, tanggal ---- */
 .s1-head {
   z-index:6;
   display:flex; flex-direction:column; align-items:center;
-  padding:calc(env(safe-area-inset-top) + 13vw + 6px) 30px 0;   /* di bawah bendera tengah */
-  text-align:center;
+  padding:calc(env(safe-area-inset-top) + 7vw + 4px) 24px 0;
+  text-align:center; gap:0;
 }
-.s1-head::before {                 /* bayang navy lembut agar tulisan emas terbaca di langit */
-  content:""; position:absolute; z-index:-1; left:6%; right:6%; top:0; height:34%;
-  background:radial-gradient(ellipse 60% 55% at 50% 45%, rgba(20,33,61,.55), rgba(20,33,61,0));
+.s1-head::before {                 /* bayang navy lembut agar tulisan terbaca di langit */
+  content:""; position:absolute; z-index:-1; left:4%; right:4%; top:0; height:52%;
+  background:radial-gradient(ellipse 70% 60% at 50% 40%, rgba(20,33,61,.6), rgba(20,33,61,0));
 }
 .s1-logo {
-  display:block; height:clamp(46px,13vw,60px); width:auto;
+  display:block; height:clamp(44px,11vw,56px); width:auto;
 }
-.s1-basmalah {
-  margin:20px 0 0; font-family:"Amiri", "Traditional Arabic", serif;
-  font-size:clamp(22px,6.6vw,28px); line-height:1.5; color:var(--gold);
-  text-shadow:0 2px 10px rgba(10,18,38,.7);
+.s1-label {
+  margin:12px 0 0;
+  font-family:var(--f-title); font-size:clamp(8.5px,2.3vw,10.5px);
+  letter-spacing:.26em; text-transform:uppercase;
+  color:var(--gold); text-shadow:0 1px 6px rgba(10,18,38,.7);
 }
-
-/* ---- Di bawah: salam + kalimat undangan di atas ombak depan, tanpa kotak ---- */
-.s1-quote {
-  z-index:6;
-  display:flex; justify-content:center; align-items:flex-end;
-  padding:0 24px calc(env(safe-area-inset-bottom) + 44px);       /* ruang petunjuk gulir */
+.s1-couple {
+  display:flex; align-items:baseline; justify-content:center;
+  gap:.25em; margin:10px 0 0; flex-wrap:wrap; line-height:1;
 }
-.s1-greet { position:relative; max-width:350px; text-align:center; }
-.s1-greet::before {                    /* bayang navy lembut di belakang teks */
-  content:""; position:absolute; z-index:-1; inset:-24px -30px;
-  background:radial-gradient(closest-side, rgba(14,23,44,.7), rgba(14,23,44,0));
+.s1-bride-name, .s1-groom-name {
+  font-family:"Pinyon Script", cursive;
+  font-size:clamp(44px,11.5vw,58px);
+  color:var(--cream); text-shadow:0 2px 14px rgba(10,18,38,.85);
 }
-.s1-salam {
-  margin:0; font-family:var(--f-title); font-weight:600;
-  font-size:clamp(11px,3.2vw,12.5px); letter-spacing:.14em; line-height:1.55; text-transform:uppercase;
-  color:var(--gold); text-shadow:0 1px 8px rgba(10,18,38,.8);
+.s1-amp {
+  font-family:"Pinyon Script", cursive;
+  font-size:clamp(22px,5.5vw,28px);
+  color:var(--gold); text-shadow:0 1px 8px rgba(10,18,38,.7);
+  align-self:center;
 }
-.s1-invite {
-  margin:10px 0 0; font-family:var(--f-body); font-style:italic;
-  font-size:clamp(14.5px,4vw,16.5px); line-height:1.45; color:var(--cream);
-  text-shadow:0 1px 8px rgba(10,18,38,.85);
+.s1-date-pill {
+  margin:10px 0 0;
+  font-family:var(--f-title); font-size:clamp(9px,2.4vw,11px);
+  letter-spacing:.12em; color:var(--cream);
+  background:rgba(20,33,61,.5); backdrop-filter:blur(6px);
+  padding:4px 14px; border-radius:30px;
+  border:1px solid rgba(226,200,143,.28);
+  text-shadow:0 1px 5px rgba(10,18,38,.7);
 }
 
 /* Layar pendek: teks dipadatkan */
 @media (max-height: 720px) {
-  .s1-head { padding-top:calc(env(safe-area-inset-top) + 13vw + 4px); }
-  .s1-quote { padding-bottom:calc(env(safe-area-inset-bottom) + 46px); }
-  .s1-logo { height:44px; }
-  .s1-basmalah { font-size:21px; margin-top:14px; }
-  .s1-salam { font-size:10.5px; }
-  .s1-invite { font-size:14.5px; margin-top:6px; }
+  .s1-head { padding-top:calc(env(safe-area-inset-top) + 5vw + 4px); }
+  .s1-logo { height:42px; }
+  .s1-label { font-size:8px; margin-top:8px; }
+  .s1-bride-name, .s1-groom-name { font-size:38px; }
+  .s1-amp { font-size:20px; }
+  .s1-date-pill { font-size:9px; margin-top:7px; }
 }
 
 /* ---- Petunjuk lanjut: cukup gulir ke bawah ke Section 2 ---- */
@@ -569,11 +572,12 @@ body.is-locked { overflow:hidden; height:100svh; }
 @keyframes drape-in   { from { translate:var(--from); } }
 @keyframes pennant-in { from { translate:-50% -110%; } }
 
-#s1.is-intro .s1-head::before { animation:fade-in 1s ease 3.2s both; }   /* bayang teks ikut muncul */
-#s1.is-intro .s1-logo     { animation:logo-in 1s cubic-bezier(.2,.7,.2,1) 3.3s both; }
-#s1.is-intro .s1-basmalah { animation:text-in .7s ease 3.7s both; }
-#s1.is-intro .s1-greet    { animation:text-in .8s ease 5.2s both; }
-#s1.is-intro .s1-cue      { animation:fade-in .8s ease 6.8s both; }
+#s1.is-intro .s1-head::before { animation:fade-in 1s ease 3.2s both; }
+#s1.is-intro .s1-logo      { animation:logo-in 1s cubic-bezier(.2,.7,.2,1) 3.3s both; }
+#s1.is-intro .s1-label     { animation:text-in .6s ease 3.7s both; }
+#s1.is-intro .s1-couple    { animation:text-in .8s ease 4.2s both; }
+#s1.is-intro .s1-date-pill { animation:fade-in .7s ease 4.9s both; }
+#s1.is-intro .s1-cue       { animation:fade-in .8s ease 5.9s both; }
 @keyframes logo-in { from { opacity:0; scale:.82; } }
 @keyframes text-in { from { opacity:0; translate:0 16px; } }
 @keyframes fade-in { from { opacity:0; } }

@@ -416,10 +416,12 @@ const S1 = {
 };
 
 function initS1() {
-  const c = CONFIG.s1;
-  $("#s1Basmalah").textContent = c.basmalah;
-  $("#s1Salam").textContent = c.salam;
-  $("#s1Undangan").textContent = c.undangan;
+  const br = document.getElementById("s1Bride");
+  const gr = document.getElementById("s1Groom");
+  const dp = document.getElementById("s1DatePill");
+  if (br) br.textContent = CONFIG.bride.panggilan;
+  if (gr) gr.textContent = CONFIG.groom.panggilan;
+  if (dp) dp.textContent = CONFIG.tanggalPanjang;
 
   S1.layers = [...document.querySelectorAll("#s1 [data-depth]")]
     .map((el) => ({ el, depth: parseFloat(el.dataset.depth) }));
