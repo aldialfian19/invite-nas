@@ -18,6 +18,7 @@ Baca **[docs/blueprint-rewrite.md](docs/blueprint-rewrite.md)**, mulai dari §0.
 | `assets/source/` | master PNG resolusi penuh (± 93 MB), hanya untuk membuat ulang gambar |
 | `tools/`, `package.json` | script pembuat gambar & backend ucapan |
 | `prompt-undangan-pinisi.md`, `CLAUDE.md` | arsip spesifikasi & catatan pengembang |
+| `docs/changelog-*.md` | catatan perubahan per hari (terbaru: [24 Nov 2026](docs/changelog-2026-11-24.md) — Cover baru, kapal membesar) |
 
 ## Melihat desain aslinya
 

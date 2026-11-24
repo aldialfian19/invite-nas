@@ -25,6 +25,7 @@ hanya master resolusi penuh; tidak perlu diambil.
 | `assets/source/` | 🗄️ **MASTER — tidak perlu diambil** | 18 PNG asli resolusi penuh (± 93 MB). Hanya untuk membuat ulang atau mengubah gambar di `assets/img/` |
 | `tools/`, `package.json` | 🗄️ **MASTER — tidak perlu diambil** | script pembuat gambar (`optimize`, `slice`, `export:platform`, generator SVG) dan backend ucapan Google Apps Script |
 | `prompt-undangan-pinisi.md`, `CLAUDE.md` | 🗄️ **ARSIP** | spesifikasi awal & catatan teknis pengembang |
+| `docs/changelog-2026-11-24.md` | 📖 **BACA** | catatan perubahan terbaru: Cover baru dengan foto mempelai, kapal membesar, daftar aset yang dipakai |
 
 **Melihat desain aslinya:** jalankan server lokal di folder repo (`npx serve .`), buka
 `http://localhost:3000/?to=Nama+Tamu` di mode tampilan ponsel, lalu tekan **Buka Undangan**.
