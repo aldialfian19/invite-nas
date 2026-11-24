@@ -289,3 +289,44 @@ Dilakukan di browser bawaan (Chromium):
 
 5 commit di atas `origin/main` (`f4e8bfb`): 4 commit fitur di atas + 1 commit catatan ini.
 **Belum di-push** saat catatan ini dibuat.
+
+---
+
+## Pembaruan Sesi Lanjutan — 24 November 2026 (Section 1 Redesign)
+
+### Ringkasan
+
+| Commit | Deskripsi |
+|--------|-----------|
+| `f453553` | feat(s1): redesign Section 1 header — horizontal names, label, date pill |
+
+### Perubahan Section 1
+
+**Sebelum:** Logo NA → Bismillah → (kapal) → Salam + kalimat undangan di bagian bawah.
+
+**Sesudah:** Logo NA → "UNDANGAN PERNIKAHAN" (label kecil) → **Nunu & Aldi** berdampingan dalam Pinyon Script → pill tanggal kecil — semua di area atas layar (`.s1-head`). Tidak ada lagi teks bismillah, salam, dan kalimat undangan di Section 1.
+
+### File yang diubah
+
+| File | Perubahan |
+|------|-----------|
+| `index.html` | `s1-head`: hapus `s1-basmalah`, tambah `.s1-label`, `.s1-couple` (flex row), `.s1-bride-name`/`.s1-groom-name`/`.s1-amp`, `.s1-date-pill`; hapus seluruh `s1-quote` div |
+| `style.css` | Kurangi `padding-top` s1-head (`13vw` → `7vw`), hapus style `.s1-basmalah/.s1-quote/.s1-greet/.s1-salam/.s1-invite`, tambah style untuk `.s1-label`, `.s1-couple`, `.s1-bride-name`, `.s1-groom-name`, `.s1-amp`, `.s1-date-pill`; retiming animasi intro (label 3.7s, nama 4.2s, tanggal 4.9s, cue 5.9s) |
+| `script.js` | `initS1()`: ganti populasi `s1Basmalah/s1Salam/s1Undangan` dengan `s1Bride` ← `CONFIG.bride.panggilan`, `s1Groom` ← `CONFIG.groom.panggilan`, `s1DatePill` ← `CONFIG.tanggalPanjang` |
+| `CLAUDE.md` | Perbarui deskripsi Section 1 agar mencerminkan layout baru |
+
+### CSS baru utama
+
+```css
+.s1-label          { font-size: clamp(8.5px,2.3vw,10.5px); letter-spacing:.26em; color: var(--gold); }
+.s1-couple         { display:flex; align-items:baseline; gap:.25em; flex-wrap:wrap; }
+.s1-bride-name,
+.s1-groom-name     { font-family:"Pinyon Script"; font-size: clamp(44px,11.5vw,58px); color: var(--cream); }
+.s1-amp            { font-family:"Pinyon Script"; font-size: clamp(22px,5.5vw,28px); color: var(--gold); }
+.s1-date-pill      { font-size: clamp(9px,2.4vw,11px); background: rgba(20,33,61,.5);
+                     padding:4px 14px; border-radius:30px; border:1px solid rgba(226,200,143,.28); }
+```
+
+### Status git
+
+Commit `f453553` di-push ke `origin/main`. Working tree bersih.
