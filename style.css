@@ -555,9 +555,6 @@ body.is-locked { overflow:hidden; height:100svh; }
 #s1.is-intro .wave-front { --in:.9s; }
 @keyframes rise-in { from { translate:0 55%; } }
 
-#s1.is-intro .s1-sun  { animation:sun-rise 2.8s cubic-bezier(.25,.6,.3,1) .4s both; }
-@keyframes sun-rise { from { translate:0 130px; opacity:.15; } }
-#s1.is-intro .s1-rays { animation:rays-turn 90s linear infinite, fade-in 1.6s ease 1.4s both; }
 
 #s1.is-intro .s1-ship { animation:ship-in 2.6s cubic-bezier(.25,.7,.25,1) .9s both; }
 @keyframes ship-in { from { translate:120% 3%; } }
@@ -568,9 +565,7 @@ body.is-locked { overflow:hidden; height:100svh; }
 #s1.is-intro .drape-wrap.is-l { animation:drape-in 1.2s cubic-bezier(.2,.7,.2,1) 2.6s both; --from:-55% -60%; }
 #s1.is-intro .drape-wrap.is-r { animation:drape-in 1.2s cubic-bezier(.2,.7,.2,1) 2.7s both; --from:55% -60%; }
 #s1.is-intro .s1-drapes::before { animation:fade-in .6s ease 2.9s both; }
-#s1.is-intro .drape-pennant   { animation:pennant-in .8s cubic-bezier(.3,.8,.3,1.2) 3s both; }
-@keyframes drape-in   { from { translate:var(--from); } }
-@keyframes pennant-in { from { translate:-50% -110%; } }
+@keyframes drape-in { from { translate:var(--from); } }
 
 #s1.is-intro .s1-head::before { animation:fade-in 1s ease 3.2s both; }
 #s1.is-intro .s1-logo      { animation:logo-in 1s cubic-bezier(.2,.7,.2,1) 3.3s both; }
