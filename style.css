@@ -99,8 +99,8 @@ body.is-locked { overflow:hidden; height:100svh; }
   -webkit-mask:linear-gradient(transparent, #000 15%, #000 85%, transparent);
           mask:linear-gradient(transparent, #000 15%, #000 85%, transparent);
 }
-.edge-motif.is-l { left:10px; }
-.edge-motif.is-r { right:10px; }
+.edge-motif.is-l { left:3px; }
+.edge-motif.is-r { right:3px; }
 
 /* Bunga kecil di empat sudut. Pembungkus .deco diposisikan (dicerminkan lewat .is-r);
    <img> di dalamnya yang bergoyang pelan dari pangkalnya. */
@@ -123,7 +123,8 @@ body.is-locked { overflow:hidden; height:100svh; }
 
 /* ---- Kartu kaca: foto + nama ---- */
 .cover-card {
-  --pw:min(68vw, 284px, calc(41svh * .8));   /* lebar foto (4:5, dibatasi tinggi layar) */
+  --pw0:min(68vw, 284px, calc(41svh * .8)); /* lebar foto ala 4:5, dibatasi tinggi layar: menentukan TINGGI foto */
+  --pw:calc(var(--pw0) * 1.2);              /* lebar foto & kartu +20% (nama panjang), tinggi tetap */
   position:relative; z-index:6; flex:none;
   width:calc(var(--pw) + 24px); margin:calc(env(safe-area-inset-top) + 4.5svh + 8px) auto 0;
   padding:12px 12px 14px; border-radius:20px;
@@ -132,7 +133,7 @@ body.is-locked { overflow:hidden; height:100svh; }
   box-shadow:inset 0 0 0 1px rgba(226,200,143,.38), 0 22px 44px rgba(5,10,24,.5);
 }
 .cc-photo {
-  display:block; width:var(--pw); aspect-ratio:4 / 5; border-radius:12px; overflow:hidden;
+  display:block; width:var(--pw); height:calc(var(--pw0) * 1.25); border-radius:12px; overflow:hidden;
   background:#2E4170;
 }
 .cc-photo img { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 20%; }
@@ -148,6 +149,10 @@ body.is-locked { overflow:hidden; height:100svh; }
   white-space:nowrap;
 }
 .g-names .amp { font-size:.56em; color:var(--gold-soft); }
+.g-names.is-stacked { display:block; line-height:1.08; }       /* nama sangat panjang: dua baris */
+.g-names.is-stacked > span { display:inline-block; }
+.g-names.is-stacked .amp { margin-left:.2em; }
+.g-names.is-stacked #nameGroom { display:block; }
 .g-date {
   margin:0; font-family:var(--f-title); color:var(--cream);
   font-size:clamp(11px,3.2vw,14px); letter-spacing:.34em; padding-left:.34em;
@@ -200,7 +205,7 @@ body.is-locked { overflow:hidden; height:100svh; }
 
 /* Layar pendek (mis. iPhone SE): foto & jarak dipadatkan */
 @media (max-height: 700px) {
-  .cover-card { --pw:min(63vw, 252px, calc(36svh * .8)); margin-top:calc(env(safe-area-inset-top) + 3svh + 6px); padding:10px 10px 12px; }
+  .cover-card { --pw0:min(63vw, 252px, calc(36svh * .8)); margin-top:calc(env(safe-area-inset-top) + 3svh + 6px); padding:10px 10px 12px; }
   .g-names { font-size:clamp(32px,10vw,44px); }
   .cover-bottom { gap:16px; padding-bottom:calc(40px + env(safe-area-inset-bottom)); }
   .pinisi { max-height:62%; }                 /* kapal sedikit lebih kecil: lega di atas & bawah */

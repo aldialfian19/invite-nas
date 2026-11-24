@@ -247,11 +247,15 @@ pinisi ≤ 100 KB. **Anggaran:** muatan awal < 500 KB, total tanpa foto < 1,5 MB
 
 - **Modern & minimalis, layak dijadikan story (9:16):** `cover-bg-navy` (latar0 duotone) di
   bawah selaput navy tenang → **kartu kaca** (navy transparan + blur, garis emas tipis) berisi
-  foto kedua mempelai 4:5 + "THE WEDDING OF", nama, tanggal → pinisi kecil di garis cakrawala →
+  foto kedua mempelai (24:25, kartu 20% lebih lebar dari jendela 4:5 agar muat nama panjang) + "THE WEDDING OF", nama, tanggal → pinisi kecil di garis cakrawala →
   nama tamu sebagai teks → tombol **Buka Undangan**.
 - **Aksen hanya di tepi:** pita sabbe (`motif-border`) di atas & bawah, kolom belah ketupat
   (`motif-ketupat.svg`) di kiri-kanan, buket cat air kecil di empat sudut yang bergoyang pelan.
   Tanpa bingkai ornamen dan tanpa kelapa (keputusan pemilik).
+- **Nama panjang:** `fitCoupleNames()` (script.js) mengecilkan font nama sampai 34px agar muat satu
+  baris; bila masih tak muat, nama dipecah dua baris ("Nama &" / "Nama", kelas `.is-stacked`) dan
+  dikecilkan sampai 26px. Kartu hanya melebar (tinggi foto tetap) sehingga jarak ke kapal dan tombol
+  tidak berubah.
 - **Foto:** `foto-mempelai.jpg` (foto studio) dipotong ke pasangan dan di-tone tipis navy-emas
   oleh `optimize.mjs` (opsi `crop` + `tone`). Dipilih **di dalam bingkai/kartu, bukan dipotong
   transparan**: latar studio ramai (payung emas, tirai hijau), kain organza tipis, dan hiasan
@@ -450,7 +454,7 @@ Ukuran dalam piksel. Semua yang bertanda **T** transparan (dipakai sebagai lapis
 | Bagian | File | Ukuran | Catatan |
 |---|---|---|---|
 | **Cover** | `cover-bg-navy.webp` | 900×1600 | latar (latar0 duotone navy) |
-| | `foto-mempelai.webp` | 720×900 | foto kedua mempelai (4:5) di kartu kaca |
+| | `foto-mempelai.webp` | 864×900 | foto kedua mempelai (24:25) di kartu kaca |
 | | `motif-border.webp` **T** | 1642×48 | pita sabbe di tepi atas & bawah |
 | | `motif-ketupat.svg` | 16×48 | kolom belah ketupat di kiri-kanan (diulang ke bawah) |
 | | `bloom-cascade`, `bloom-wide` **T** | ±400×450 | buket kecil di empat sudut |

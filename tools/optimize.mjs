@@ -48,9 +48,10 @@ const Q_STEP = 2;
 const JOBS = [
   // Couple photo for the Cover window (owner's studio photo): cropped to the couple (drops the
   // gold parasol and most of the green drapes), lightly toned so the white wall sits in the
-  // navy-gold palette without greying the skin. 4:5, shown ~280 css px wide.
-  { src: 'foto-mempelai.jpg', out: 'foto-mempelai.webp', crop: { left: 430, top: 300, width: 1290, height: 1612 },
-    width: 720, height: 900, capKB: 90, trim: false, modulate: { saturation: 0.97, brightness: 1 },
+  // navy-gold palette without greying the skin. 24:25 (a little wider than tall: the card is
+  // 20% wider than a 4:5 window so long names fit), shown ~320 css px wide.
+  { src: 'foto-mempelai.jpg', out: 'foto-mempelai.webp', crop: { left: 350, top: 300, width: 1548, height: 1612 },
+    width: 864, height: 900, capKB: 90, trim: false, modulate: { saturation: 0.97, brightness: 1 },
     tone: { lo: '#14213D', hi: '#F3E3C2', amount: 0.14 } },
   // latar0: soft/blurred derivative (Section 1's far layer).
   { src: 'latar0.png', out: 'cover-bg-soft.webp', width: 720, capKB: 70, trim: false, blur: 3 },

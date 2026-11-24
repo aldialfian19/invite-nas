@@ -171,6 +171,29 @@ function fitGuestName(el) {
   el.style.webkitLineClamp = "2";
 }
 
+/* Nama mempelai di kartu Cover: satu baris, dikecilkan sampai 34px agar muat lebar kartu;
+   bila masih tak muat (nama sangat panjang) dipecah dua baris ("Nama &" / "Nama") dan
+   dikecilkan lagi sampai 26px. */
+function fitCoupleNames(el) {
+  el.classList.remove("is-stacked");
+  el.style.fontSize = "";
+  const fits = () => {
+    if (!el.classList.contains("is-stacked")) return el.scrollWidth <= el.clientWidth + 1;
+    const [bride, amp, groom] = el.children;       // baris 1 = nama pertama + "&", baris 2 = nama kedua
+    const line1 = amp.getBoundingClientRect().right - bride.getBoundingClientRect().left;
+    return line1 <= el.clientWidth + 1 && groom.getBoundingClientRect().width <= el.clientWidth + 1;
+  };
+  const shrink = (min) => {
+    let size = Math.round(parseFloat(getComputedStyle(el).fontSize)) || 48;
+    for (; size > min && !fits(); size--) el.style.fontSize = size - 1 + "px";
+  };
+  shrink(34);
+  if (fits()) return;
+  el.classList.add("is-stacked");
+  el.style.fontSize = "";
+  shrink(26);
+}
+
 /* ------------------------------ cover init ------------------------------ */
 const guestName = guestNameFromURL();
 
@@ -198,6 +221,11 @@ function initCover() {
   $("#nameBride").textContent = CONFIG.bride.panggilan;
   $("#nameGroom").textContent = CONFIG.groom.panggilan;
   $("#coverDate").textContent = CONFIG.tanggalCover;
+
+  const names = $(".g-names");
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitCoupleNames(names));
+  else fitCoupleNames(names);
+  addEventListener("resize", () => fitCoupleNames(names));
 
   const g = $("#guestName");
   g.textContent = guestName;

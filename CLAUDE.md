@@ -182,6 +182,9 @@ is the image optimizer you must create as the first task:
   text. Backdrop is still `cover-bg-navy.webp` under a calm navy overlay. The owner judged a
   framed photo better than a cut-out (busy studio background, sheer fabrics, hair ornaments).
   Short screens (≤ 700px tall) shrink the card so the ship never disappears behind the text.
+  The card is 20% wider than a 4:5 window (`--pw` = `--pw0` × 1.2, photo height still `--pw0` × 1.25,
+  photo re-cropped to 24:25) so long couple names fit; `fitCoupleNames()` shrinks the names to 34px
+  and, if still too wide, stacks them on two lines (`.is-stacked`) down to 26px.
 - **Owner-supplied art replaces the Claude-made flora.** Palms, blue-gold bouquets, blue sprigs
   and green leaves are cut from sheets in `assets/source/` with `tools/slice.mjs`
   (masked exports land in `assets/source/cut/`, then `optimize.mjs` jobs with `cleanAlpha`
