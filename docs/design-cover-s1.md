@@ -280,7 +280,6 @@ Section 1 adalah laut hidup berparalaks, dengan gyro (ponsel) atau pointer (desk
 
 ```
 ┌──────────────────────────────┐
-│ ⛵ pennant lipa' sabbe ⛵    │  .drape-pennant (SVG inline)
 │ 🧵 tirai kiri        kanan 🧵│  .drape-wrap.is-l / .is-r
 │                              │
 │           [LOGO NA]          │  .s1-logo
@@ -288,7 +287,6 @@ Section 1 adalah laut hidup berparalaks, dengan gyro (ponsel) atau pointer (desk
 │       Nunu    &    Aldi      │  .s1-couple (.s1-bride-name, .s1-amp, .s1-groom-name)
 │    Sabtu, 19 Desember 2026   │  .s1-date-pill
 │                              │
-│           ☀ matahari        │  .s1-sun (.s1-disc + .s1-rays)
 │         ~~~~~ ombak ~~~~     │  .wave-back
 │        ⛵ KAPAL PINISI ⛵    │  .s1-ship
 │       ~~~~~~ ombak ~~~~~~    │  .wave-mid
