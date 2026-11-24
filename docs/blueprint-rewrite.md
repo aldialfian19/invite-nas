@@ -18,8 +18,8 @@ hanya master resolusi penuh; tidak perlu diambil.
 | Folder / file | Status | Isi & kegunaan |
 |---|---|---|
 | **`export/platform/`** | ✅ **AMBIL — paket utama** | 18 WebP siap unggah (± 2,5 MB): 8 bingkai halaman 1080×1920 transparan, 3 rangkaian bunga pembatas, 5 latar, 2 bingkai potret belah ketupat. Cara pakai: §8.4 |
-| **`assets/img/`** | ✅ **AMBIL bila perlu potongan satuan** | 50 WebP (± 1,1 MB) yang dipakai situs: logo NA, pinisi (samping/serong/depan), ilustrasi mempelai, rumah adat, songkok, latar Cover, dan ± 35 potongan bunga satu per satu. Daftar per bagian: §8.2 |
-| **`assets/svg/gen/`** | ✅ **AMBIL** | 9 SVG: kipas (2), ornamen sudut, tirai sabbe, mercusuar, peti, ombak (3). Bila platform tidak menerima SVG, minta versi WebP |
+| **`assets/img/`** | ✅ **AMBIL bila perlu potongan satuan** | 51 WebP (± 1,2 MB) yang dipakai situs: foto mempelai, logo NA, pinisi (samping/serong/depan), ilustrasi mempelai, rumah adat, songkok, latar Cover, dan ± 35 potongan bunga satu per satu. Daftar per bagian: §8.2 |
+| **`assets/svg/gen/`** | ✅ **AMBIL** | 10 SVG: kipas (2), ornamen sudut, motif belah ketupat, tirai sabbe, mercusuar, peti, ombak (3). Bila platform tidak menerima SVG, minta versi WebP |
 | `index.html`, `style.css`, `script.js` | 👀 **REFERENSI** | situs aslinya: contoh tata letak, animasi, dan perilaku. Data isi (nama, tanggal, lokasi) ada di objek `CONFIG` di awal `script.js` |
 | `docs/blueprint-rewrite.md` | 📖 **BACA** | dokumen ini |
 | `assets/source/` | 🗄️ **MASTER — tidak perlu diambil** | 18 PNG asli resolusi penuh (± 93 MB). Hanya untuk membuat ulang atau mengubah gambar di `assets/img/` |
@@ -71,7 +71,7 @@ Zona latar (berganti seperti panel komik, lihat §5.5):
 > **`assets/source/` vs `assets/img/`**
 > - `assets/source/` = **master**: file asli yang pemilik unduh & bagikan (PNG besar, 18 file,
 >   ± 93 MB; semuanya dipakai sebagai bahan). Tidak di-deploy.
-> - `assets/img/` = **hasil** `npm run optimize` dari `assets/source/`: 50 WebP kecil (± 1,1 MB),
+> - `assets/img/` = **hasil** `npm run optimize` dari `assets/source/`: 51 WebP kecil (± 1,2 MB),
 >   **semuanya dipakai halaman** (§8.2). Masuk git, jadi bisa langsung dipakai.
 > - `assets/source/cut/` (potongan sementara dari lembar bunga) dibuat ulang oleh
 >   `npm run slice` dan tidak masuk git.
@@ -121,7 +121,7 @@ Zona latar (berganti seperti panel komik, lihat §5.5):
 
 | Kelompok | Asal lembar lama | Jumlah dipakai | Peran |
 |---|---|---|---|
-| Kelapa | `kumpulan-pohon-kelapa.png` | 2 | bingkai Cover, siluet Penutup |
+| Kelapa | `kumpulan-pohon-kelapa.png` | 2 | siluet Penutup |
 | Buket cat air biru-emas | `bunga-biru-emas.png` | 3 | sudut besar (Cover, Mempelai, Hadiah, pembatas) |
 | Bunga flat biru kecil | `bunga-biru-kecil.png` | 18 | buket lebar, buket sudut, bunga tunggal, tangkai beri, daun |
 | Tangkai biru flat | `tangkai-biru.png` | 11 | pakis, tulip, ranting, bunga bintang, daun |
@@ -153,6 +153,7 @@ yang berguguran di Acara).
 | `sabbe-drape.svg` | `tools/make-sabbe.mjs` | tirai lipa' sabbe Section 1 |
 | `kipas-merak.svg`, `kipas-emas.svg` | `tools/make-kipas.mjs` | potret wanita, Ayat, Ucapan |
 | `corner-ornament.svg` | tulis tangan | sudut bingkai Ayat & Ucapan |
+| `motif-ketupat.svg` | tulis tangan | kolom belah ketupat di sisi Cover |
 | `lighthouse.svg`, `chest-open.svg` | tulis tangan | Lokasi, Hadiah |
 
 Ikon menu & tombol berupa sprite SVG di dalam `index.html` (bukan file terpisah).
@@ -244,11 +245,17 @@ pinisi ≤ 100 KB. **Anggaran:** muatan awal < 500 KB, total tanpa foto < 1,5 MB
 
 ### 5.1 Cover
 
-- **Lapisan:** `cover-bg-navy` (latar0 duotone) → pita sabbe tegak (`motif-border` diputar
-  90°, bergeser pelan) → bingkai flora pemilik (2 kelapa, 3 buket, 3 tangkai, semak) yang
-  bergoyang CSS → pinisi terayun → logo NA emas dengan halo berdenyut → nama mempelai →
-  tiket ("Kepada Yth.", nama tamu, "Mohon maaf apabila ada kesalahan penulisan nama / gelar")
-  → tombol **Buka Undangan**.
+- **Modern & minimalis, layak dijadikan story (9:16):** `cover-bg-navy` (latar0 duotone) di
+  bawah selaput navy tenang → **kartu kaca** (navy transparan + blur, garis emas tipis) berisi
+  foto kedua mempelai 4:5 + "THE WEDDING OF", nama, tanggal → pinisi kecil di garis cakrawala →
+  nama tamu sebagai teks → tombol **Buka Undangan**.
+- **Aksen hanya di tepi:** pita sabbe (`motif-border`) di atas & bawah, kolom belah ketupat
+  (`motif-ketupat.svg`) di kiri-kanan, buket cat air kecil di empat sudut yang bergoyang pelan.
+  Tanpa bingkai ornamen dan tanpa kelapa (keputusan pemilik).
+- **Foto:** `foto-mempelai.jpg` (foto studio) dipotong ke pasangan dan di-tone tipis navy-emas
+  oleh `optimize.mjs` (opsi `crop` + `tone`). Dipilih **di dalam bingkai/kartu, bukan dipotong
+  transparan**: latar studio ramai (payung emas, tirai hijau), kain organza tipis, dan hiasan
+  rambut akan terlihat kasar bila dipotong; jendela kartu juga tetap rapi bila foto diganti.
 - **Nama tamu panjang:** `fitGuestName()` mengecilkan font 24→15 px sampai muat 2 baris.
 - **Hemat baterai:** `#cover.is-paused` (IntersectionObserver) menghentikan semua animasi.
 
@@ -421,14 +428,14 @@ adalah master untuk membuat ulang/mengubah gambar; simpan sebagai arsip, tidak p
 
 | Isi | Dari folder | Jumlah | Ukuran |
 |---|---|---|---|
-| Gambar WebP siap pakai | `assets/img/` | 50 file (45 transparan + 5 latar) | ± 1,1 MB |
-| Gambar vektor | `assets/svg/gen/` | 9 file | ± 55 KB |
+| Gambar WebP siap pakai | `assets/img/` | 51 file (45 transparan + 5 latar + foto mempelai) | ± 1,2 MB |
+| Gambar vektor | `assets/svg/gen/` | 10 file | ± 55 KB |
 | Musik (bila ada) | `assets/audio/backsound.mp3` | 1 | – |
 
 Kedua folder hanya berisi file yang dipakai desain (file tak terpakai sudah dibersihkan).
 
-**Bila platform tidak menerima SVG**, 9 file SVG perlu dikonversi ke WebP transparan dulu
-(kipas, ornamen sudut, tirai sabbe, mercusuar, peti, 3 ombak). Ini bisa dibuatkan.
+**Bila platform tidak menerima SVG**, 10 file SVG perlu dikonversi ke WebP transparan dulu
+(kipas, ornamen sudut, motif belah ketupat, tirai sabbe, mercusuar, peti, 3 ombak). Ini bisa dibuatkan.
 
 ### 8.2 Daftar file per bagian
 
@@ -437,12 +444,12 @@ Ukuran dalam piksel. Semua yang bertanda **T** transparan (dipakai sebagai lapis
 | Bagian | File | Ukuran | Catatan |
 |---|---|---|---|
 | **Cover** | `cover-bg-navy.webp` | 900×1600 | latar (latar0 duotone navy) |
-| | `monogram-na-gold.webp` **T** | 144×240 | logo NA; juga favicon |
-| | `motif-border.webp` **T** | 1642×48 | pita sabbe, diulang mendatar / diputar tegak |
-| | `pinisi-side.webp` **T** | 680×480 | pinisi tampak samping |
-| | `palm-lean`, `palm-curve` **T** | 360×447, 360×466 | kelapa kiri-kanan |
-| | `bloom-cascade`, `bloom-tall`, `bloom-wide` **T** | ±350×450 | buket cat air |
-| | `sprig-berry`, `sprig-stem`, `sprig-branch`, `leaf-bush` **T** | 160–300 | tangkai & semak |
+| | `foto-mempelai.webp` | 720×900 | foto kedua mempelai (4:5) di kartu kaca |
+| | `motif-border.webp` **T** | 1642×48 | pita sabbe di tepi atas & bawah |
+| | `motif-ketupat.svg` | 16×48 | kolom belah ketupat di kiri-kanan (diulang ke bawah) |
+| | `bloom-cascade`, `bloom-wide` **T** | ±400×450 | buket kecil di empat sudut |
+| | `pinisi-side.webp` **T** | 680×480 | pinisi kecil di cakrawala (berlayar ke kiri saat dibuka) |
+| | `monogram-na-gold.webp` **T** | 144×240 | logo NA (Section 1, Ayat, Penutup); juga favicon |
 | **Section 1** | `cover-bg-soft.webp` | 720×1280 | latar0 diburamkan (lapisan jauh) |
 | | `wave-back/mid/front.svg` | 1440×240 | ombak, diulang mendatar |
 | | `sabbe-drape.svg` | 200×230 | tirai sudut kiri (kanan = dicerminkan) |

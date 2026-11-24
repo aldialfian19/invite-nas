@@ -181,12 +181,16 @@ Acuan gaya Section 2 ke bawah: tema satu.love "Dandelion Quartz – Celeste" (se
 latar lembut yang berganti, bingkai tumbuhan di kiri-kanan yang masuk dari tepi, teks tanpa
 kotak yang muncul berurutan) — diterapkan dengan palet navy/emas dan aset pelayaran kita.
 
-### ✅ SECTION 0 — Cover (sudah dibangun)
-Latar latar0 duotone navy; tanpa gerbang. Bingkai aset pemilik: kelapa, buket biru-emas,
-tangkai biru, daun; pita sabbe tegak (motif-border); pinisi terayun; logo NA emas; nama tamu
-di kartu tiket ("Kepada Yth." + nama + "Mohon maaf apabila ada kesalahan penulisan nama /
-gelar"); tombol "Buka Undangan". Tombol membuka transisi sinematik: tulisan & tumbuhan keluar,
-kamera mendorong, letterbox, kapal berlayar ke kiri, layar meredup ke gelap → Section 1.
+### ✅ SECTION 0 — Cover (revisi 24 Nov 2026: modern & minimalis, layak jadi story)
+Latar latar0 duotone navy dengan selaput tenang. Pusatnya kartu kaca navy berisi FOTO kedua
+mempelai (foto studio pemilik, dipotong & di-tone ringan) + "THE WEDDING OF", "Nunu & Aldi",
+tanggal. Aksen hanya di tepi: pita sabbe (motif-border) di atas & bawah, kolom belah ketupat
+kecil di kiri-kanan, buket biru-emas kecil di keempat sudut (bergoyang pelan). Pinisi kecil di
+garis cakrawala; nama tamu sebagai teks ("Kepada Yth." + nama + "Mohon maaf apabila ada
+kesalahan penulisan nama / gelar"); tombol "Buka Undangan". Tanpa bingkai ornamen & tanpa
+kelapa (keputusan pemilik). Foto dalam bingkai, bukan dipotong transparan. Tombol membuka
+transisi sinematik: kartu foto & teks keluar, kamera mendorong, letterbox, kapal berlayar ke
+kiri, layar meredup → Section 1.
 
 ### ✅ SECTION 1 — Laut yang Hidup
 Lapisan laut fajar: langit CSS, latar0 blur, matahari terbit, awan, camar, 3 ombak, pinisi

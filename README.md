@@ -10,8 +10,8 @@ Baca **[docs/blueprint-rewrite.md](docs/blueprint-rewrite.md)**, mulai dari §0.
 | Ambil | Isi |
 |---|---|
 | **`export/platform/`** | paket utama: 18 WebP siap unggah — bingkai per halaman, pembatas bunga, latar, bingkai potret |
-| **`assets/img/`** | 50 WebP yang dipakai situs (logo, pinisi, mempelai, rumah adat, potongan bunga satuan) |
-| **`assets/svg/gen/`** | 9 SVG (kipas, ornamen sudut, tirai sabbe, mercusuar, peti, ombak) |
+| **`assets/img/`** | 51 WebP yang dipakai situs (foto mempelai, logo, pinisi, mempelai, rumah adat, potongan bunga satuan) |
+| **`assets/svg/gen/`** | 10 SVG (kipas, ornamen sudut, motif belah ketupat, tirai sabbe, mercusuar, peti, ombak) |
 
 | Tidak perlu diambil | Isi |
 |---|---|

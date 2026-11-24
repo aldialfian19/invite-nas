@@ -26,12 +26,9 @@
 
   <!-- Preload Cover assets only -->
   <link rel="preload" as="image" href="assets/img/cover-bg-navy.webp">
+  <link rel="preload" as="image" href="assets/img/foto-mempelai.webp" fetchpriority="high">
   <link rel="preload" as="image" href="assets/img/pinisi-side.webp">
-  <link rel="preload" as="image" href="assets/img/monogram-na-gold.webp">
-  <link rel="preload" as="image" href="assets/img/palm-lean.webp">
-  <link rel="preload" as="image" href="assets/img/palm-curve.webp">
   <link rel="preload" as="image" href="assets/img/bloom-cascade.webp">
-  <link rel="preload" as="image" href="assets/img/bloom-tall.webp">
   <link rel="preload" as="image" href="assets/img/bloom-wide.webp">
 
   <link rel="stylesheet" href="style.css">
@@ -70,58 +67,45 @@
         <img class="cover-bg" data-asset="coverBg" alt="" aria-hidden="true" decoding="async">
         <div class="cover-overlay" aria-hidden="true"></div>
 
-        <!-- Pita motif lipa' sabbe (motif-border diputar tegak, mengalir pelan ke atas) -->
-        <div class="sabbe" aria-hidden="true"></div>
-        <div class="sabbe is-r" aria-hidden="true"></div>
+        <!-- Aksen minimalis di tepi: pita sabbe atas & bawah, kolom belah ketupat di sisi,
+             semburat bunga kecil di empat sudut (pembungkus .is-r = cermin; <img> yang bergoyang). -->
+        <span class="edge-band is-top" aria-hidden="true"></span>
+        <span class="edge-band is-bottom" aria-hidden="true"></span>
+        <span class="edge-motif is-l" aria-hidden="true"></span>
+        <span class="edge-motif is-r" aria-hidden="true"></span>
+        <div class="deco cv-corner c-tl" aria-hidden="true"><img data-asset="bloomCascade" alt="" width="380" height="461" decoding="async"></div>
+        <div class="deco cv-corner c-tr is-r" aria-hidden="true"><img data-asset="bloomCascade" alt="" width="380" height="461" decoding="async"></div>
+        <div class="deco cv-corner c-bl" aria-hidden="true"><img data-asset="bloomWide" alt="" width="400" height="366" decoding="async"></div>
+        <div class="deco cv-corner c-br is-r" aria-hidden="true"><img data-asset="bloomWide" alt="" width="400" height="366" decoding="async"></div>
 
-        <!-- Dekorasi melambai. Pembungkus .is-r = cermin; <img> di dalamnya yang bergoyang.
-             width/height = ukuran file, supaya tata letak benar sebelum gambar termuat. -->
-        <div class="deco palm palm-l" aria-hidden="true"><img data-asset="palmLean" alt="" width="360" height="447" decoding="async"></div>
-        <div class="deco palm palm-r is-r" aria-hidden="true"><img data-asset="palmCurve" alt="" width="360" height="466" decoding="async"></div>
+        <!-- Kartu kaca: foto kedua mempelai + nama (dibuat untuk dibagikan sebagai story 9:16) -->
+        <figure class="cover-card">
+          <span class="cc-photo">
+            <img data-asset="couplePhoto" alt="Foto kedua mempelai, Nunu dan Aldi, berbusana adat Bugis" width="720" height="900" decoding="async" fetchpriority="high">
+          </span>
+          <figcaption class="cover-names">
+            <p class="g-pre">The Wedding Of</p>
+            <h1 class="g-names"><span id="nameBride">Nunu</span><span class="amp">&amp;</span><span id="nameGroom">Aldi</span></h1>
+            <p class="g-date" id="coverDate">19 · 12 · 2026</p>
+          </figcaption>
+        </figure>
 
-        <!-- Tulisan -->
-        <div class="cover-top">
-          <div class="monogram-wrap">
-            <img class="monogram" data-asset="monogram" alt="" aria-hidden="true" width="144" height="240" decoding="async">
-          </div>
-          <p class="g-pre">The Wedding Of</p>
-          <h1 class="g-names"><span id="nameBride">Nunu</span><span class="amp">&amp;</span><span id="nameGroom">Aldi</span></h1>
-          <p class="g-date" id="coverDate">19 · 12 · 2026</p>
-        </div>
-
-        <!-- Kapal pinisi berlayar di depan cahaya cakrawala -->
+        <!-- Kapal pinisi di cakrawala: berlayar ke kiri saat "Buka Undangan" ditekan -->
         <div class="cover-mid" aria-hidden="true">
           <img class="pinisi" data-asset="pinisiSide" alt="" width="680" height="480" decoding="async">
         </div>
 
-        <!-- Rumpun bawah: daun, tangkai, buket -->
-        <div class="deco leaf leaf-l" aria-hidden="true"><img data-asset="leafBush" alt="" width="280" height="284" decoding="async"></div>
-        <div class="deco leaf leaf-r is-r" aria-hidden="true"><img data-asset="leafBush" alt="" width="280" height="284" decoding="async"></div>
-        <div class="deco sprig sprig-stem" aria-hidden="true"><img data-asset="sprigStem" alt="" width="220" height="427" decoding="async"></div>
-        <div class="deco sprig sprig-berry" aria-hidden="true"><img data-asset="sprigBerry" alt="" width="160" height="413" decoding="async"></div>
-        <div class="deco bloom bloom-wide-l" aria-hidden="true"><img data-asset="bloomWide" alt="" width="400" height="366" decoding="async"></div>
-        <div class="deco bloom bloom-wide-r is-r" aria-hidden="true"><img data-asset="bloomWide" alt="" width="400" height="366" decoding="async"></div>
-
-        <!-- Rumpun atas: tangkai menjulur + buket menjuntai -->
-        <div class="deco sprig sprig-branch-l" aria-hidden="true"><img data-asset="sprigBranch" alt="" width="300" height="257" decoding="async"></div>
-        <div class="deco sprig sprig-branch-r is-r" aria-hidden="true"><img data-asset="sprigBranch" alt="" width="300" height="257" decoding="async"></div>
-        <div class="deco bloom bloom-cascade" aria-hidden="true"><img data-asset="bloomCascade" alt="" width="380" height="461" decoding="async"></div>
-        <div class="deco bloom bloom-tall" aria-hidden="true"><img data-asset="bloomTall" alt="" width="340" height="505" decoding="async"></div>
-
-        <!-- Isi bawah: tiket penumpang + tombol -->
+        <!-- Nama tamu + tombol -->
         <div class="cover-bottom">
-          <div class="ticket" role="group" aria-label="Nama tamu undangan">
-            <p class="ticket-to">Kepada Yth. Bapak/Ibu/Saudara/i</p>
-            <p class="ticket-name" id="guestName">Tamu Undangan</p>
-            <p class="ticket-note">Mohon maaf apabila ada kesalahan penulisan nama / gelar</p>
+          <div class="guest" role="group" aria-label="Nama tamu undangan">
+            <p class="guest-to">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+            <p class="guest-name" id="guestName">Tamu Undangan</p>
+            <p class="guest-note">Mohon maaf apabila ada kesalahan penulisan nama / gelar</p>
           </div>
-
-          <div class="cover-actions">
-            <button type="button" class="btn-board" id="btnBoard">
-              <svg class="ico" aria-hidden="true"><use href="#i-anchor"/></svg>
-              <span>Buka Undangan</span>
-            </button>
-          </div>
+          <button type="button" class="btn-board" id="btnBoard">
+            <svg class="ico" aria-hidden="true"><use href="#i-anchor"/></svg>
+            <span>Buka Undangan</span>
+          </button>
         </div>
       </section>
 

@@ -78,6 +78,7 @@ const CONFIG = {
   /* ---- Semua path aset di satu tempat ---- */
   assets: {
     coverBg:     "assets/img/cover-bg-navy.webp",  // latar0 duotone navy
+    couplePhoto: "assets/img/foto-mempelai.webp",  // foto mempelai di Cover (dipotong & di-tone oleh optimize.mjs)
     coverBgSoft: "assets/img/cover-bg-soft.webp",
     // Latar zona Section 2 – selesai (pesisir & dermaga abu-abu, senja untuk Penutup; zona lain polos CSS)
     bgPesisir:   "assets/img/bg-pesisir.webp",
@@ -91,7 +92,7 @@ const CONFIG = {
     house1:      "assets/img/house-1.webp",
     brideIllust: "assets/img/bride-illust.webp",
     groomIllust: "assets/img/groom-illust.webp",
-    // Bingkai Cover (dipotong dari lembar aset oleh tools/slice.mjs)
+    // Potongan dari lembar aset pemilik (tools/slice.mjs): kelapa (Penutup), buket (sudut Cover & bingkai section)
     palmLean:     "assets/img/palm-lean.webp",
     palmCurve:    "assets/img/palm-curve.webp",
     bloomCascade: "assets/img/bloom-cascade.webp",
@@ -133,6 +134,7 @@ const CONFIG = {
     kipasEmas:    "assets/svg/gen/kipas-emas.svg",
     songkokRecca: "assets/img/songkok-recca.webp",   // aksen potret mempelai pria
     cornerOrnament: "assets/svg/gen/corner-ornament.svg", // sudut bingkai tiap section
+    motifKetupat: "assets/svg/gen/motif-ketupat.svg",   // kolom belah ketupat di sisi Cover
     sabbeDrape:  "assets/svg/gen/sabbe-drape.svg", // tirai lipa' sabbe Section 1 (tools/make-sabbe.mjs)
     lighthouse:  "assets/svg/gen/lighthouse.svg",    // Section 6
     chestOpen:   "assets/svg/gen/chest-open.svg",    // Section 8
@@ -153,10 +155,11 @@ function guestNameFromURL() {
   return name || "Tamu Undangan";
 }
 
-/* Kecilkan font nama tamu bila melebihi 2 baris (maks 24px → min 15px) */
+/* Kecilkan font nama tamu bila melebihi 2 baris (mulai dari ukuran CSS, min 15px) */
 function fitGuestName(el) {
   const maxLines = 2, minSize = 15;
-  let size = 24;
+  el.style.fontSize = "";
+  let size = Math.round(parseFloat(getComputedStyle(el).fontSize)) || 24;
   el.style.webkitLineClamp = "unset";
   el.style.fontSize = size + "px";
   for (; size > minSize; size--) {
@@ -179,9 +182,10 @@ function initCover() {
     img.src = A[img.dataset.asset];
   });
 
-  // Gambar latar CSS (pita motif di tiket & pita sabbe)
+  // Gambar latar CSS: pita motif sabbe (tepi atas/bawah Cover) & kolom belah ketupat
   const root = document.documentElement.style;
   root.setProperty("--motif-img", `url("${A.motifBorder}")`);
+  root.setProperty("--ketupat-img", `url("${A.motifKetupat}")`);
 
   // Hentikan animasi Cover saat tidak terlihat
   if ("IntersectionObserver" in window) {

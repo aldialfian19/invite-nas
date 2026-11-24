@@ -31,6 +31,7 @@ const Q_STEP = 2;
 
 /**
  * Jobs. Each: src (file in assets/source), out (file in assets/img), and a target.
+ *   crop            — { left, top, width, height } in source px, cut out before resizing
  *   width / height  — target size in px (both ⇒ cover-crop, otherwise keep aspect)
  *   capKB           — budget from the spec
  *   trim            — trim transparent margins first (off for backgrounds & tiles)
@@ -45,6 +46,12 @@ const Q_STEP = 2;
  *                     colour image (a partial grade, unlike `duotone` which replaces it)
  */
 const JOBS = [
+  // Couple photo for the Cover window (owner's studio photo): cropped to the couple (drops the
+  // gold parasol and most of the green drapes), lightly toned so the white wall sits in the
+  // navy-gold palette without greying the skin. 4:5, shown ~280 css px wide.
+  { src: 'foto-mempelai.jpg', out: 'foto-mempelai.webp', crop: { left: 430, top: 300, width: 1290, height: 1612 },
+    width: 720, height: 900, capKB: 90, trim: false, modulate: { saturation: 0.97, brightness: 1 },
+    tone: { lo: '#14213D', hi: '#F3E3C2', amount: 0.14 } },
   // latar0: soft/blurred derivative (Section 1's far layer).
   { src: 'latar0.png', out: 'cover-bg-soft.webp', width: 720, capKB: 70, trim: false, blur: 3 },
   // Cover backdrop toned to a single navy duotone so coloured foreground assets pop.
@@ -135,6 +142,7 @@ const GALLERY_RE = /^gallery-.+\.(png|jpe?g|webp)$/i;
 
 function buildPipeline(sharp, srcPath, job) {
   let img = sharp(srcPath, { failOn: 'none' });
+  if (job.crop) img = img.extract(job.crop);
   if (job.trim) img = img.trim();
   if (job.width && job.height) {
     img = img.resize(job.width, job.height, { fit: 'cover', position: job.position ?? 'centre' });

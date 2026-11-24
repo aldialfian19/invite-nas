@@ -61,10 +61,10 @@ is the image optimizer you must create as the first task:
   `requestAnimationFrame` loop that stops when Section 1 scrolls out of view and resumes when
   it returns. Every other section is static except a one-time fade+translateY reveal via
   `IntersectionObserver`. Animate `transform`/`opacity` only. Honor `prefers-reduced-motion`.
-  **Exception (owner's decision): the Cover** has CSS-only swaying flora, a bobbing pinisi and
-  drifting sabbe bands; `#cover.is-paused` (toggled by an IntersectionObserver) pauses them.
-  Pressing "Buka Undangan" plays a ~4.8 s cinematic: `#cover.is-opening` (text, ticket and flora
-  exit, camera push-in with tilt, the pinisi sails out left) and `#app.is-opening` (letterbox
+  **Exception (owner's decision): the Cover** has CSS-only swaying corner flowers and a bobbing
+  pinisi; `#cover.is-paused` (toggled by an IntersectionObserver) pauses them.
+  Pressing "Buka Undangan" plays a ~4.8 s cinematic: `#cover.is-opening` (photo card, guest text,
+  edge bands and corner flowers exit, camera push-in with tilt, the pinisi sails out left) and `#app.is-opening` (letterbox
   bars + vignette in `.cin-frame`); then the `#cinFade` curtain dims to dark, the Cover is
   swapped for the real Section 1 behind it, and the curtain lifts while `#s1.is-intro` plays
   Section 1's entrance (see below) and `#app.is-arriving` retracts the bars.
@@ -164,9 +164,17 @@ is the image optimizer you must create as the first task:
   `icon-mempelai-NA`, `rumah-adat2`, `referensi-*`) were removed on 10 Nov 2026 along with
   their jobs and `CONFIG.assets` keys; they remain in git history. `kapal-depan` was removed
   by mistake and restored for Penutup — ask the owner before deleting their assets.
-- **The Cover deliberately diverges from the spec**: no gate, a navy duotone backdrop (`cover-bg-navy.webp`, made by the
-  `duotone` option in `tools/optimize.mjs`), a gold NA logo with a pulsing halo, `motif-border`
-  rotated into vertical sabbe ribbons, and a frame of the owner's own art around the names.
+- **The Cover is a modern, minimal story-friendly page** (owner's reference was a satu.love-style
+  cover; owner rejected an ornate frame and the palms): the couple's studio photo
+  (`foto-mempelai.jpg` → `foto-mempelai.webp`, cropped & lightly toned by the `crop`/`tone`
+  options in `tools/optimize.mjs`) in a frosted navy glass card with "The Wedding Of", names and
+  date under it; edges only — a `motif-border` sabbe band top & bottom, a slim column of
+  `motif-ketupat.svg` diamonds on each side, small watercolour bouquets in the four corners
+  (`.cv-corner`; NOT `.corner`, which is the Ayat/Ucapan frame ornament and starts hidden);
+  a small pinisi on a hairline horizon (it still sails out left on open); guest name as plain
+  text. Backdrop is still `cover-bg-navy.webp` under a calm navy overlay. The owner judged a
+  framed photo better than a cut-out (busy studio background, sheer fabrics, hair ornaments).
+  Short screens (≤ 700px tall) shrink the card so the ship never disappears behind the text.
 - **Owner-supplied art replaces the Claude-made flora.** Palms, blue-gold bouquets, blue sprigs
   and green leaves are cut from sheets in `assets/source/` with `tools/slice.mjs`
   (masked exports land in `assets/source/cut/`, then `optimize.mjs` jobs with `cleanAlpha`
