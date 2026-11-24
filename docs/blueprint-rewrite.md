@@ -263,11 +263,17 @@ pinisi ≤ 100 KB. **Anggaran:** muatan awal < 500 KB, total tanpa foto < 1,5 MB
 
 1. **Di dalam klik, sebelum `await` apa pun:** minta izin gyro (`DeviceOrientationEvent.requestPermission`)
    dan putar musik. iOS menolak keduanya bila dipanggil setelah jeda.
-2. `#cover.is-opening`: teks, tiket & flora keluar, kamera mendorong + miring, pinisi berlayar
-   ke kiri. `#app.is-opening`: bar letterbox + vinyet.
+2. `#cover.is-opening`: kartu foto, nama tamu, aksen tepi & bunga sudut keluar, kamera
+   mendorong + miring. `#app.is-opening`: bar letterbox + vinyet.
+   **Kapal membesar:** `heroShip()` menyalin pinisi Cover ke elemen `.hero-ship` (fixed, di atas
+   tirai gelap) dan membesarkannya (Web Animations, ± 2,6 dtk) tepat ke posisi & ukuran pinisi
+   Section 1 yang diukur saat itu.
 3. `DIM_MS = 2200`: tirai `#cinFade` meredup ke gelap.
 4. `SWAP_MS = 2800`: di balik gelap, Cover disembunyikan, Section 1 dipasang, loop rAF mulai.
 5. Tirai terangkat sementara `#s1.is-intro` memainkan intro; `#app.is-arriving` menarik bar.
+   Karena datang dari Cover (`#s1.from-cover`), kamera tidak crane dan kapal tidak masuk dari
+   kanan; kapal asli sudah berada tepat di bawah salinan. 1,1 dtk kemudian salinan memudar dan
+   kapal asli tampak (cross-fade 0,6 dtk).
 6. `END_MS = 7600`: scroll dibuka. Menu mengambang **baru muncul saat tamu menggulir ≥ 24 px**.
 
 Angka `DIM_MS/SWAP_MS/END_MS` harus sama dengan durasi CSS.
@@ -448,7 +454,7 @@ Ukuran dalam piksel. Semua yang bertanda **T** transparan (dipakai sebagai lapis
 | | `motif-border.webp` **T** | 1642×48 | pita sabbe di tepi atas & bawah |
 | | `motif-ketupat.svg` | 16×48 | kolom belah ketupat di kiri-kanan (diulang ke bawah) |
 | | `bloom-cascade`, `bloom-wide` **T** | ±400×450 | buket kecil di empat sudut |
-| | `pinisi-side.webp` **T** | 680×480 | pinisi kecil di cakrawala (berlayar ke kiri saat dibuka) |
+| | `pinisi-side.webp` **T** | 680×480 | pinisi kecil di cakrawala (membesar jadi kapal Section 1 saat dibuka) |
 | | `monogram-na-gold.webp` **T** | 144×240 | logo NA (Section 1, Ayat, Penutup); juga favicon |
 | **Section 1** | `cover-bg-soft.webp` | 720×1280 | latar0 diburamkan (lapisan jauh) |
 | | `wave-back/mid/front.svg` | 1440×240 | ombak, diulang mendatar |

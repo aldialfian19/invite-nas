@@ -189,8 +189,9 @@ kecil di kiri-kanan, buket biru-emas kecil di keempat sudut (bergoyang pelan). P
 garis cakrawala; nama tamu sebagai teks ("Kepada Yth." + nama + "Mohon maaf apabila ada
 kesalahan penulisan nama / gelar"); tombol "Buka Undangan". Tanpa bingkai ornamen & tanpa
 kelapa (keputusan pemilik). Foto dalam bingkai, bukan dipotong transparan. Tombol membuka
-transisi sinematik: kartu foto & teks keluar, kamera mendorong, letterbox, kapal berlayar ke
-kiri, layar meredup → Section 1.
+transisi sinematik: kartu foto & teks keluar, kamera mendorong, letterbox, layar meredup
+sementara kapal kecil di Cover MEMBESAR (tetap terlihat di atas gelap) tepat ke posisi & ukuran
+pinisi Section 1; laut Section 1 lalu muncul di sekeliling kapal itu → Section 1.
 
 ### ✅ SECTION 1 — Laut yang Hidup
 Lapisan laut fajar: langit CSS, latar0 blur, matahari terbit, awan, camar, 3 ombak, pinisi

@@ -287,12 +287,19 @@ body.is-locked { overflow:hidden; height:100svh; }
 #app.is-arriving .cin-bar.is-bottom { translate:0 100%;  transition:translate .8s cubic-bezier(.65,0,.35,1) 1.9s; }
 
 /* 4. Pinisi berlayar ke tepi kiri, mengecil seolah menjauh (ayunan ombak tetap jalan) */
-#cover.is-opening .pinisi {
-  translate:-260% 4%; scale:.8; rotate:-2deg;
-  transition:translate 3s cubic-bezier(.55,0,.7,.55) .15s,
-             scale 3s ease-in .15s,
-             rotate 1.4s ease-out .15s;
+/* 4. Pinisi Cover tidak berlayar keluar: salinannya (.hero-ship, dibuat script.js) membesar
+      di atas tirai gelap menjadi pinisi Section 1 */
+.hero-ship {
+  position:fixed; z-index:52; height:auto; pointer-events:none;
+  transform-origin:0 0; will-change:transform, opacity;
+  filter:drop-shadow(0 6px 8px rgba(10,18,38,.3));
 }
+#s1 .s1-ship.is-handoff { opacity:0; }
+#s1 .s1-ship { transition:opacity .6s ease; }
+/* Tiba dari Cover: kamera tidak crane & kapal tidak masuk dari kanan, karena kapalnya sudah
+   ditempatkan oleh .hero-ship; ombak, matahari, tirai sabbe & teks tetap muncul berurutan */
+#s1.from-cover.is-intro .s1-scene,
+#s1.from-cover.is-intro .s1-ship { animation:none; }
 
 /* ---- Tombol ---- */
 .cover-actions { display:flex; flex-direction:column; align-items:center; gap:9px; }

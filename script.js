@@ -268,6 +268,43 @@ function loadDeferred() {
   s1Ready = probe.decode().catch(() => {});
 }
 
+// Kapal Cover "tumbuh" menjadi kapal Section 1: salinan kapal (di atas tirai gelap) membesar
+// dari posisinya di Cover ke posisi & ukuran pinisi Section 1. Section 1 datang tanpa kamera
+// crane dan tanpa kapal masuk dari kanan (#s1.from-cover), jadi kapalnya diam di tempat yang
+// sama; setelah tirai tersingkap salinan memudar dan kapal asli tampak.
+function heroShip() {
+  const from = $("#cover .pinisi");
+  const ship = $("#s1 .s1-ship");
+  const s1r = $("#s1").getBoundingClientRect();
+  const r = ship.getBoundingClientRect();
+  const start = from.getBoundingClientRect();
+  if (!r.width || !start.width) return null;
+  // Posisi kapal Section 1 setelah Cover disembunyikan (Section 1 naik ke atas layar)
+  const rest = { left: r.left, top: r.top - s1r.top, width: r.width };
+  const el = new Image();
+  el.src = from.currentSrc || from.src;
+  el.alt = "";
+  el.className = "hero-ship";
+  el.setAttribute("aria-hidden", "true");
+  Object.assign(el.style, { left: rest.left + "px", top: rest.top + "px", width: rest.width + "px" });
+  document.body.append(el);
+  const place = (R) => `translate(${R.left - rest.left}px, ${R.top - rest.top}px) scale(${R.width / rest.width})`;
+  from.style.visibility = "hidden";
+  ship.classList.add("is-handoff");
+  el.animate([{ transform: place(start) }, { transform: "none" }],
+    { duration: SWAP_MS - 200, easing: "cubic-bezier(.45,0,.25,1)", fill: "both" });
+  return {
+    // dipanggil saat tirai mulai tersingkap: tukar ke kapal asli dengan memudar
+    handOff(delay) {
+      setTimeout(() => {
+        ship.classList.remove("is-handoff");
+        el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, easing: "ease", fill: "forwards" })
+          .finished.then(() => el.remove());
+      }, delay);
+    },
+  };
+}
+
 function openInvitation() {
   const btn = $("#btnBoard");
   if (btn.disabled) return;
@@ -286,6 +323,8 @@ function openInvitation() {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
+  const hero = reduce ? null : heroShip();
+  if (hero) s1.classList.add("from-cover");
   cover.classList.add("is-opening");
   app.classList.add("is-opening");
 
@@ -319,6 +358,7 @@ function openInvitation() {
     s1.classList.add("is-intro");                 // intro Section 1 (tetap terpasang: QS menyusul)
     app.classList.add("is-arriving");             // vignette mereda, letterbox ditarik
     curtain.classList.remove("is-on");            // gelap tersingkap pelan
+    if (hero) hero.handOff(1100);                 // kapal salinan → kapal asli saat laut terlihat
     await wait(END_MS - SWAP_MS);
     finish();
   })();

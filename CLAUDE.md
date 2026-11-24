@@ -64,7 +64,7 @@ is the image optimizer you must create as the first task:
   **Exception (owner's decision): the Cover** has CSS-only swaying corner flowers and a bobbing
   pinisi; `#cover.is-paused` (toggled by an IntersectionObserver) pauses them.
   Pressing "Buka Undangan" plays a ~4.8 s cinematic: `#cover.is-opening` (photo card, guest text,
-  edge bands and corner flowers exit, camera push-in with tilt, the pinisi sails out left) and `#app.is-opening` (letterbox
+  edge bands and corner flowers exit, camera push-in with tilt) and `#app.is-opening` (letterbox
   bars + vignette in `.cin-frame`); then the `#cinFade` curtain dims to dark, the Cover is
   swapped for the real Section 1 behind it, and the curtain lifts while `#s1.is-intro` plays
   Section 1's entrance (see below) and `#app.is-arriving` retracts the bars.
@@ -81,8 +81,15 @@ is the image optimizer you must create as the first task:
   NA logo + Bismillah above the ship, the salam + `CONFIG.s1.undangan` line (no box) over the
   front wave (raised to 33% so the text sits below its crest), and a "Gulir ke bawah" cue — Section 2 is reached by plain scrolling. Owner's calls: no flowers,
   no small boats and no rectangular frame in Section 1.
-  `#s1.is-intro` (added at the swap, never removed) is a one-off entrance: camera crane from
-  the water, waves rise, sun rises behind the ship, the pinisi sails in from the right, drapes
+  **Ship hand-off (owner's request: the small Cover ship becomes the big Section 1 ship):**
+  `heroShip()` clones the Cover pinisi into a fixed `.hero-ship` above the dark curtain
+  (z-index 52) and grows it (WAAPI, ~2.6 s) to the measured rest rect of `#s1 .s1-ship`; Section 1
+  then arrives with `#s1.from-cover`, which disables the camera crane and the ship sail-in so the
+  real ship sits exactly under the clone (kept at opacity 0 via `.is-handoff`); 1.1 s after the
+  curtain starts lifting the clone fades out and the real ship fades in. Reduced motion skips it.
+  `#s1.is-intro` (added at the swap, never removed) is a one-off entrance: (camera crane from
+  the water and the pinisi sailing in from the right only when NOT coming from the Cover),
+  waves rise, sun rises behind the ship, drapes
   sweep in, logo/Bismillah, the salam + invitation line, then the scroll cue. Entrance animations sit
   on child elements, never on `.s1-layer` wrappers, because the rAF loop writes `translate` on
   the wrappers and a CSS animation would override it. ONE rAF loop (`startS1`) moves every `#s1 [data-depth]` layer by
@@ -171,7 +178,7 @@ is the image optimizer you must create as the first task:
   date under it; edges only — a `motif-border` sabbe band top & bottom, a slim column of
   `motif-ketupat.svg` diamonds on each side, small watercolour bouquets in the four corners
   (`.cv-corner`; NOT `.corner`, which is the Ayat/Ucapan frame ornament and starts hidden);
-  a small pinisi on a hairline horizon (it still sails out left on open); guest name as plain
+  a small pinisi on a hairline horizon (on open it grows into the Section 1 ship); guest name as plain
   text. Backdrop is still `cover-bg-navy.webp` under a calm navy overlay. The owner judged a
   framed photo better than a cut-out (busy studio background, sheer fabrics, hair ornaments).
   Short screens (≤ 700px tall) shrink the card so the ship never disappears behind the text.
